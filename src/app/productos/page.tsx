@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { totalAccesorios, totalSistemas } from '@/lib/sistemas-accesorios'
 import { ArrowRight } from 'lucide-react'
 import FondoIA from '@/components/FondoIA'
 
@@ -140,9 +141,9 @@ const grupos = [
         href: '/productos/accesorios-pel',
         num: '12',
         title: 'Repuestos de persianas',
-        sub: '11 líneas · 259 referencias',
-        desc: 'Catálogo completo de accesorios e insumos: tubos, cenefas, controles, soportes, rieles, rodachinas, bastones y más para enrollables, panel japonés, romana, vertical, Hanna, Flexiriel y Riel Luxury.',
-        tag: '259 referencias',
+        sub: `${totalSistemas} sistemas · ${totalAccesorios} referencias`,
+        desc: 'Encuentre controles, soportes, tubos, topes y rodachinas por sistema, función o referencia. Compare las piezas para enrollables, Sheer Elegance, panel japonés, verticales, romanas y rieles.',
+        tag: `${totalAccesorios} referencias`,
         features: ['Enrollable · Panel Japonés · Romana', 'Rieles · Macromadera · Vertical', 'Hanna · Flexiriel · Riel Luxury', 'Sheer Elegance'],
       },
       {

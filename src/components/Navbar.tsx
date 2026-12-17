@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { totalAccesorios, totalSistemas } from '@/lib/sistemas-accesorios'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { Menu, X, ChevronDown } from 'lucide-react'
@@ -30,7 +31,7 @@ const submenuGrupos = [
   {
     titulo: 'Repuestos & Rieles · Accesorios de persianas',
     items: [
-      { href: '/productos/accesorios-pel', label: 'Repuestos de persianas', sub: '259 referencias · 11 sistemas' },
+      { href: '/productos/accesorios-pel', label: 'Repuestos de persianas', sub: `${totalAccesorios} referencias · ${totalSistemas} sistemas` },
       { href: '/productos/riel-cortina',   label: 'Riel para cortina',    sub: 'Super · Pesado · Luxury · Flexi' },
     ],
   },
