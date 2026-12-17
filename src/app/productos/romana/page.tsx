@@ -8,8 +8,6 @@ const modelos = [
     sub: 'Sistema clásico de módulos plegables',
     desc: 'Sistema clásico con módulos plegables que brindan funcionalidad y simetría en su apertura o cierre. Diseño limpio y atemporal que se adapta a cualquier tipo de espacio.',
     specs: [
-      { label: 'Cobro mínimo', value: '1.0 m²' },
-      { label: 'Cobro mínimo alto', value: '1.0 m²' },
       { label: 'Sistema', value: 'Manual' },
       { label: 'Cabezal', value: 'Estándar' },
     ],
@@ -20,8 +18,6 @@ const modelos = [
     sub: 'Apertura inversa · Cabezal metálico',
     desc: 'Versión Premium con apertura Top Down: la persiana se abre desde arriba hacia abajo, permitiendo privacidad en la parte baja y entrada de luz natural desde la parte superior. Cabezal metálico incluido.',
     specs: [
-      { label: 'Cobro mínimo', value: '1.0 m²' },
-      { label: 'Cobro mínimo alto', value: '1.0 m²' },
       { label: 'Sistema', value: 'Manual' },
       { label: 'Cabezal', value: 'Metálico Premium' },
     ],

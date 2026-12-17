@@ -64,15 +64,15 @@ function Counter({ to, prefix = '', suffix = '' }: { to: number; prefix?: string
 
 /* ─── DATA ESTÁTICA ─────────────────────────────── */
 const stats = [
-  { prefix: '',  to: 7,   suffix: ' años',   label: 'Garantía en enrollables' },
+  { prefix: '',  to: 3,   suffix: ' años',   label: 'Garantía en tela Screen Solar' },
   { prefix: '+', to: 500, suffix: '',         label: 'Instalaciones exitosas' },
   { prefix: '',  to: 14,  suffix: ' líneas',  label: 'Catálogo 2026' },
-  { prefix: '',  to: 5,   suffix: '',         label: 'Ciudades de cobertura' },
+  { prefix: '',  to: 4,   suffix: '',         label: 'Municipios de cobertura' },
 ]
 
 const smart = [
   { Icon: Smartphone, label: 'App móvil',      desc: 'Controla desde cualquier lugar' },
-  { Icon: Mic,        label: 'Control por voz', desc: 'Alexa, Google, Siri' },
+  { Icon: Mic,        label: 'Control por voz', desc: 'Alexa y Google' },
   { Icon: Sun,        label: 'Sensor de luz',   desc: 'Apertura automática según el sol' },
   { Icon: Clock,      label: 'Temporizadores',  desc: 'Programación horaria personalizada' },
 ]
@@ -80,17 +80,15 @@ const smart = [
 const certs = [
   { name: 'OEKO-TEX 100',   desc: 'Sin químicos tóxicos',       logo: '/certs/oeko-tex.svg',      bg: '#FFFFFF' },
   { name: 'GREENGUARD Gold', desc: 'Control de VOC certificado', logo: '/certs/greenguard.png',    bg: '#FFFFFF' },
-  { name: 'SGS ISO 9001',   desc: 'Calidad certificada',        logo: '/certs/iso9001.svg',       bg: '#FFFFFF' },
   { name: 'REACH NPS',      desc: 'Sin sustancias peligrosas',  logo: '/certs/reach.svg',         bg: '#003399' },
   { name: 'NFPA 701',       desc: 'Resistente al fuego',        logo: '/certs/nfpa.svg',          bg: '#CC0000' },
   { name: 'Lead-Free',      desc: 'Sin plomo certificado',      logo: '/certs/leadfree.svg',      bg: '#1A7A4A' },
   { name: 'BSCI / amfori',  desc: 'Producción ética auditada',  logo: '/certs/bsci.svg',          bg: '#FFFFFF' },
   { name: 'SGS Grado 8',    desc: 'Máx. solidez del color',     logo: '/certs/sgs-grade8.svg',    bg: '#FFFFFF' },
-  { name: 'Anti-insecto',   desc: 'Inhibe ácaros e insectos',   logo: '/certs/anti-insecto.svg',  bg: '#FFFFFF' },
 ]
 
 const pilares = [
-  { Icon: Shield, t: 'Garantía 7 años',         d: 'La mayor garantía del mercado en sistemas enrollables.' },
+  { Icon: Shield, t: 'Garantía por escrito',    d: 'Tela Screen Solar 3 años; perfilería, motores e instalación 1 año.' },
   { Icon: Award,  t: 'Certificaciones premium',  d: 'Materiales libres de tóxicos, ignífugos y anti-bacterias.' },
   { Icon: Zap,    t: 'Motorización inteligente', d: 'Compatible con todos los ecosistemas smart del hogar.' },
   { Icon: MapPin, t: 'Cobertura regional',       d: 'Girardot · Melgar · Ricaurte · Flandes · Bogotá.' },
@@ -101,10 +99,10 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
   const p = cfg.productos_portada
 
   const productos = [
-    { title: 'Enrollables',    sub: 'Blackout · Screen · Panel Japonés · Premium', desc: 'Control total de luz y privacidad. Estándar y Premium con cabezal metálico. Telas certificadas OEKO-TEX y GREENGUARD Gold.', href: '/productos/enrollables',   tag: '7 años garantía', img: p['enrollables']    || '/galeria/blackout/IMG-20170802-WA0185.jpg' },
+    { title: 'Enrollables',    sub: 'Blackout · Screen · Panel Japonés · Premium', desc: 'Control total de luz y privacidad. Estándar y Premium con cabezal metálico. Telas certificadas OEKO-TEX y GREENGUARD Gold.', href: '/productos/enrollables',   tag: 'Garantía por escrito', img: p['enrollables']    || '/galeria/blackout/IMG-20170802-WA0185.jpg' },
     { title: 'Sheer Elegance', sub: 'Triple acción · Franjas opacas + traslúcida', desc: 'Sistema doble función: franjas opacas y malla traslúcida. Cerrado, semi abierto o totalmente abierto.',                      href: '/productos/sheer-elegance', tag: 'Premium',          img: p['sheer-elegance'] || '/galeria/sheer/IMG-20170802-WA0001.jpg' },
     { title: 'Verticales',     sub: 'Lamas 9 cm · Riel aluminio · Hasta 6.0 m',   desc: 'Lengüetas traslapadas en riel de aluminio. Hasta 6.0 m de ancho y 3.20 m de alto. Irregular combinada disponible.',           href: '/productos/verticales',    tag: 'Hasta 6.0 m',     img: p['verticales']     || '/galeria/verticales/IMG20260117095207.jpg' },
-    { title: 'Motorización',   sub: 'Wi-Fi · App · Alexa · Google · Siri',         desc: 'Motores silenciosos con Wi-Fi integrado. Compatible con todos los sistemas del catálogo. Sin hub adicional.',                 href: '/productos/motorizacion',  tag: 'Smart Home',      img: p['motorizacion']   || '/safra/enrollables/sunpro-y101.jpg', featured: true },
+    { title: 'Motorización',   sub: 'Wi-Fi · App · Alexa · Google',         desc: 'Motores silenciosos con Wi-Fi integrado. Compatible con todos los sistemas del catálogo. Sin hub adicional.',                 href: '/productos/motorizacion',  tag: 'Smart Home',      img: p['motorizacion']   || '/safra/enrollables/sunpro-y101.jpg', featured: true },
   ]
 
   const otrosProductos = [
@@ -159,7 +157,7 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                 variants={fadeUp}
                 style={{ fontSize: 'clamp(17px, 1.5vw, 19px)', lineHeight: 1.65, color: 'var(--text-2)', maxWidth: '520px', fontWeight: 400 }}
               >
-                La próxima generación en persianas y cortinas motorizadas para Girardot y la región. Domótica integrada, estética premium y la mayor garantía del mercado.
+                La próxima generación en persianas y cortinas motorizadas para Girardot y la región. Domótica integrada, estética premium y garantía por escrito.
               </motion.p>
 
               <motion.div variants={fadeUp} style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -413,10 +411,10 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                 Motorización<br /><span className="text-gold-gradient">inteligente</span>
               </h2>
               <p style={{ fontSize: '16px', color: 'var(--text-2)', lineHeight: 1.75, marginBottom: '28px' }}>
-                Controla todas tus persianas desde el teléfono, con voz o con sensores automáticos según la luz del sol. Compatible con Alexa, Google Home y Apple HomeKit.
+                Controla todas tus persianas desde el teléfono, con voz o con sensores automáticos según la luz del sol. Compatible con Alexa y Google Home por la app Tuya.
               </p>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '32px' }}>
-                {['Alexa', 'Google Home', 'Apple HomeKit', 'SmartThings'].map((e) => (
+                {['Alexa', 'Google Home', 'App Tuya'].map((e) => (
                   <motion.span key={e} className="tag" style={{ fontSize: '14px' }} whileHover={{ scale: 1.06 }}>{e}</motion.span>
                 ))}
               </div>
@@ -470,7 +468,7 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                 Materiales con <span className="text-gold-gradient">certificaciones</span> internacionales
               </h2>
               <p style={{ fontSize: '15px', color: 'var(--text-3)', lineHeight: 1.7 }}>
-                Todos nuestros productos cumplen los más altos estándares internacionales de calidad, seguridad y respeto al medio ambiente.
+                Cada tela trae sus propias certificaciones, indicadas en su ficha técnica. Se las mostramos en la visita.
               </p>
             </Reveal>
 
@@ -520,104 +518,6 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
         </section>
       </Reveal>
 
-      {/* ══════════ RESEÑAS GOOGLE ══════════ */}
-      <section className="section" style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="container-site">
-          <Reveal>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: '40px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-                <svg width="22" height="22" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                </svg>
-                <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-2)' }}>Reseñas de Google</span>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                <span style={{ fontSize: '42px', fontWeight: 700, color: 'var(--text)', lineHeight: 1 }}>4.9</span>
-                <div>
-                  <div style={{ display: 'flex', gap: '3px', marginBottom: '4px' }}>
-                    {[1,2,3,4,5].map(i => (
-                      <svg key={i} width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                    ))}
-                  </div>
-                  <p style={{ fontSize: '13px', color: 'var(--text-3)' }}>
-                    Basado en reseñas de Google
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href="https://www.google.com/search?q=Fabrica+de+Cortinas+Girardot"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ fontSize: '13px', color: 'var(--gold)', textDecoration: 'none', fontWeight: 600 }}
-              >
-                Ver todas las reseñas en Google →
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '16px' }}>
-              {[
-                {
-                  nombre: 'Carolina Mendoza',
-                  fecha: 'hace 2 semanas',
-                  texto: 'Excelente servicio, llegaron puntual a tomar medidas y la instalación quedó perfecta. Las persianas blackout quedaron impecables en el cuarto. 100% recomendados.',
-                  producto: 'Persiana Enrollable Blackout',
-                },
-                {
-                  nombre: 'Andrés Romero',
-                  fecha: 'hace 1 mes',
-                  texto: 'Muy profesionales desde el primer contacto. El Sheer Elegance que instalaron transformó la sala por completo. La calidad de los materiales es excelente y el precio muy justo.',
-                  producto: 'Sheer Elegance',
-                },
-                {
-                  nombre: 'Marcela Torres',
-                  fecha: 'hace 3 semanas',
-                  texto: 'Instalaron panel japonés en toda la oficina. El resultado fue increíble, moderno y muy funcional. La atención al cliente es de primera y cumplieron con el tiempo prometido.',
-                  producto: 'Panel Japonés',
-                },
-              ].map((r) => (
-                <div key={r.nombre} className="card-glass" style={{ padding: '24px 26px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
-                    <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <span style={{ fontSize: '16px', fontWeight: 700, color: '#fff' }}>{r.nombre[0]}</span>
-                    </div>
-                    <div>
-                      <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)', marginBottom: '1px' }}>{r.nombre}</p>
-                      <p style={{ fontSize: '12px', color: 'var(--text-3)' }}>{r.fecha}</p>
-                    </div>
-                    <svg width="16" height="16" viewBox="0 0 48 48" style={{ marginLeft: 'auto', flexShrink: 0 }}>
-                      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                    </svg>
-                  </div>
-                  <div style={{ display: 'flex', gap: '2px', marginBottom: '10px' }}>
-                    {[1,2,3,4,5].map(i => (
-                      <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                    ))}
-                  </div>
-                  <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.65, marginBottom: '12px' }}>"{r.texto}"</p>
-                  <span style={{ fontSize: '11px', padding: '3px 10px', borderRadius: '20px', background: 'rgba(184,145,42,0.1)', color: 'var(--gold-dark)', fontWeight: 600 }}>
-                    {r.producto}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* ══════════ CTA FINAL ══════════ */}
       <section className="section" style={{ borderTop: '1px solid var(--border)' }}>
         <div className="container-site">
@@ -634,7 +534,7 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                   ¿Listo para transformar <span className="text-gold-gradient">tu espacio?</span>
                 </h2>
                 <p style={{ fontSize: '16px', color: 'var(--text-3)', lineHeight: 1.65 }}>
-                  Visitamos tu hogar, tomamos medidas y te entregamos la cotización sin ningún costo. Respondemos en menos de 2 horas.
+                  Visitamos tu hogar, tomamos medidas y te entregamos la cotización sin ningún costo. Respondemos el mismo día en horario de atención.
                 </p>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: '180px' }}>

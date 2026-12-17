@@ -3,7 +3,7 @@ import { ArrowRight, Shield, Award, MapPin, Phone } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
 
 const valores = [
-  { Icon: Shield, t: 'Calidad certificada',  d: 'Materiales con OEKO-TEX, GREENGUARD Gold e ISO 9001. Sin tóxicos, ignífugos y anti-bacterias.' },
+  { Icon: Shield, t: 'Calidad certificada',  d: 'Telas con certificaciones como OEKO-TEX y GREENGUARD, indicadas en la ficha de cada una.' },
   { Icon: Award,  t: 'Experiencia probada',  d: 'Más de 500 instalaciones exitosas en toda la zona de Girardot y alrededores.' },
   { Icon: MapPin, t: 'Cobertura regional',   d: 'Girardot, Melgar, Ricaurte, Flandes y en expansión a Bogotá.' },
   { Icon: Phone,  t: 'Soporte completo',     d: 'Desde la medición inicial hasta el mantenimiento preventivo anual.' },
@@ -20,9 +20,9 @@ const zonas = [
 const certs = [
   { name: 'OEKO-TEX Standard 100', logo: '/certs/oeko-tex.svg',     bg: '#FFFFFF' },
   { name: 'GREENGUARD Gold',       logo: '/certs/greenguard.png',   bg: '#FFFFFF' },
-  { name: 'SGS ISO 9001',          logo: '/certs/iso9001.svg',      bg: '#FFFFFF' },
+  { name: 'SGS',          logo: '/certs/iso9001.svg',      bg: '#FFFFFF' },
   { name: 'REACH NPS',             logo: '/certs/reach.svg',        bg: '#003399' },
-  { name: 'NFPA Ignífugo',         logo: '/certs/nfpa.svg',         bg: '#CC0000' },
+  { name: 'NFPA 701 (según tela)',         logo: '/certs/nfpa.svg',         bg: '#CC0000' },
   { name: 'Anti-bacterias',        logo: '/certs/antibacterial.svg',bg: '#0066CC' },
 ]
 

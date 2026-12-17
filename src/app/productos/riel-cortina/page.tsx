@@ -105,7 +105,7 @@ export default async function RielCortinePage() {
 
         {/* Header */}
         <div style={{ marginBottom: '48px', maxWidth: '680px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Catálogo SAFRA · Vendido por ML</span>
+          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Vendido por metro lineal</span>
           <h1 style={{ fontSize: 'clamp(26px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '16px' }}>
             Riel Armado <span className="text-gold-gradient">Cortina</span>
           </h1>
@@ -202,8 +202,6 @@ export default async function RielCortinePage() {
         {/* Nota */}
         <div style={{ padding: '18px 24px', borderRadius: '12px', background: 'rgba(184,145,42,0.05)', border: '1px solid rgba(184,145,42,0.15)', marginBottom: '32px' }}>
           <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.7 }}>
-            <strong style={{ color: 'var(--text)' }}>Precio antes de IVA.</strong>{' '}
-            Producto soportado en la carta de garantías Safra. Lista de precios sujeta a cambios sin previo aviso.
             Incluye rodachinas, topes laterales y cruzadores según configuración seleccionada.
           </p>
         </div>

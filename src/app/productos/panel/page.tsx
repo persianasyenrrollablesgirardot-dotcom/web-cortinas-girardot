@@ -11,8 +11,6 @@ const sistemas = [
     sub: 'Un riel · Telos deslizantes',
     desc: 'Telos individuales que se deslizan sobre un riel. Variedad de agrupamiento: apilado a la izquierda, derecha o al centro. Cenefa metálica o en tela según el ambiente.',
     specs: [
-      { label: 'Cobro mínimo', value: '1.30 m²' },
-      { label: 'Cobro mínimo alto', value: '1.0 m²' },
       { label: 'Cenefa', value: 'Metálica o en Tela' },
     ],
     tag: 'Clásico',
@@ -22,8 +20,6 @@ const sistemas = [
     sub: 'Doble capa · Blackout + Translúcido',
     desc: 'Sistema con dos capas de paneles independientes. Combina una capa translúcida para el día con una blackout para total oscuridad en la noche. Un solo sistema, dos funciones.',
     specs: [
-      { label: 'Cobro mínimo', value: '1.30 m²' },
-      { label: 'Cobro mínimo alto', value: '1.0 m²' },
       { label: 'Cenefa', value: 'Metálica o en Tela' },
     ],
     tag: 'Doble capa',
@@ -44,7 +40,7 @@ const rieles = [
   },
   {
     tipo: 'Riel Armado Panel 6 Vías',
-    desc: 'El riel de mayor capacidad del catálogo. Hasta 6 telos para grandes formatos.',
+    desc: 'Hasta 6 telos para grandes formatos. También hay riel de 7 vías.',
     perfiles: ['Perfil Estándar', 'Perfil Cuadrado', 'Perfil de Lujo'],
     destacado: true,
   },
@@ -57,7 +53,7 @@ const rieles = [
 ]
 
 const perfilesDesc = [
-  { nombre: 'Perfil Estándar', desc: 'Acabado clean y funcional. La opción de mayor relación calidad-precio.' },
+  { nombre: 'Perfil Estándar', desc: 'Acabado clean y funcional. Sencillo y resistente.' },
   { nombre: 'Perfil Cuadrado', desc: 'Diseño geométrico y moderno. Líneas rectas que aportan carácter arquitectónico.' },
   { nombre: 'Perfil de Lujo',  desc: 'El acabado más refinado del catálogo. Para proyectos de diseño de alto nivel.', destacado: true },
 ]

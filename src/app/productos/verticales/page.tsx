@@ -24,7 +24,7 @@ const caracteristicas = [
   { titulo: 'Versátil y funcional', desc: 'Adaptable a variedad de espacios y ambientes residenciales y comerciales.' },
   { titulo: 'Desplazamiento uniforme', desc: 'Lengüetas traslapadas con movimiento equidistante y fluido en todo el recorrido.' },
   { titulo: 'Bloqueo y dirección de luz', desc: 'Bloqueo efectivo de la luz y direccionamiento variable según la posición de las lamas.' },
-  { titulo: 'Combinadas disponibles', desc: 'Vertical irregular combinada con aumento del 30%. Mínimo irregular: 0.40 m.' },
+  { titulo: 'Combinadas disponibles', desc: 'Vertical irregular combinada disponible. Ancho mínimo irregular: 0.40 m.' },
 ]
 
 export default async function VerticalesPage() {
@@ -104,7 +104,7 @@ export default async function VerticalesPage() {
         {/* Nota combinada */}
         <div className="surface" style={{ padding: '20px 28px', marginBottom: '36px', borderLeft: '3px solid var(--gold)' }}>
           <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.65 }}>
-            <strong style={{ color: 'var(--gold)' }}>Persiana Vertical Irregular Combinada:</strong> Combina diferentes tipos de lamas (opacas y traslúcidas) en el mismo sistema. Recargo del +30% sobre el precio base. Ancho mínimo para versión irregular: 0.40 m.
+            <strong style={{ color: 'var(--gold)' }}>Persiana Vertical Irregular Combinada:</strong> Combina diferentes tipos de lamas (opacas y traslúcidas) en el mismo sistema. Ancho mínimo para versión irregular: 0.40 m.
           </p>
         </div>
 

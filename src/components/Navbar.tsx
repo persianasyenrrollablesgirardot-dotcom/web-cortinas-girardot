@@ -23,8 +23,8 @@ const submenuGrupos = [
   {
     titulo: 'Smart Shade · Motorización y domótica',
     items: [
-      { href: '/productos/motorizacion',   label: 'Persianas motorizadas · Wi-Fi y voz', sub: 'App · Alexa · Google · sin hub' },
-      { href: '/productos/riel-motor',     label: 'Cortinas motorizadas · Riel con motor', sub: 'Cortina y panel · motor Safra' },
+      { href: '/productos/motorizacion',   label: 'Persianas motorizadas · Wi-Fi y voz', sub: 'App · Alexa · Google' },
+      { href: '/productos/riel-motor',     label: 'Cortinas motorizadas · Riel con motor', sub: 'Cortina y panel con motor' },
     ],
   },
   {
@@ -98,7 +98,6 @@ const links = [
   { href: '/estructuras', label: 'Estructuras' },
   { href: '/proyectos', label: 'Proyectos' },
   { href: '/nosotros',  label: 'Nosotros' },
-  { href: '/blog',      label: 'Blog' },
   { href: '/contacto',  label: 'Contacto' },
 ]
 
@@ -229,7 +228,7 @@ export default function Navbar() {
 
                     {/* Footer del mega-menu */}
                     <div style={{ marginTop: '8px', paddingTop: '12px', borderTop: '1px solid rgba(0,0,0,0.07)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <p style={{ fontSize: '12px', color: 'var(--text-3)' }}>16 líneas de producto · Catálogo 2026</p>
+                      <p style={{ fontSize: '12px', color: 'var(--text-3)' }}>Catálogo 2026</p>
                       <Link href="/productos" onClick={() => setSubOpen(false)} style={{ fontSize: '12px', fontWeight: 600, color: 'var(--gold)', textDecoration: 'none' }}>
                         Ver catálogo completo →
                       </Link>

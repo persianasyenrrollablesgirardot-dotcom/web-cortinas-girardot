@@ -7,7 +7,7 @@ const categorias = ['Todos', 'Enrollables', 'Sheer Elegance', 'Verticales', 'Mot
 const stats = [
   { num: '+500', label: 'Proyectos instalados' },
   { num: '4',    label: 'Ciudades de cobertura' },
-  { num: '7',    label: 'Años de garantía' },
+  { num: '3',    label: 'Años de garantía en tela Screen Solar' },
   { num: '100%', label: 'Instalación profesional' },
 ]
 

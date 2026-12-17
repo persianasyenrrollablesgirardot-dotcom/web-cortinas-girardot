@@ -4,8 +4,8 @@ import { getImagesConfig } from '@/lib/getImagesConfig'
 
 const specs = [
   { Icon: Sun,      label: 'Material cubierta',       value: 'Lona acrílica de alta resistencia UV' },
-  { Icon: Settings, label: 'Herraje',                  value: 'Blanco estándar · Negro +15% recargo' },
-  { Icon: Zap,      label: 'Accionamiento',             value: 'Manual con cordón · Motor Safra 50/12' },
+  { Icon: Settings, label: 'Herraje',                  value: 'Blanco estándar · Negro disponible' },
+  { Icon: Zap,      label: 'Accionamiento',             value: 'Manual con cordón o con motor' },
   { Icon: Ruler,    label: 'Altura máx. de bases',     value: '2.80 m' },
   { Icon: Wind,     label: 'Proyección máxima',        value: 'Hasta 7 m (según estructura disponible)' },
   { Icon: Home,     label: 'Accesorio disponible',     value: 'Tejadillo aluminio 20 cm × 2.44 m' },
@@ -21,7 +21,7 @@ const tipos = [
     items: [
       'Ancho desde 1.50 m hasta 5.75 m',
       'Altura (proyección) desde 2.00 m hasta 5.75 m',
-      'Motor Safra 50/12 disponible (no asistido)',
+      'Motor disponible',
       'Tejadillo aluminio como complemento',
     ],
   },
@@ -34,7 +34,7 @@ const tipos = [
     items: [
       'Ancho desde 1.50 m hasta 5.75 m',
       'Altura (proyección) desde 2.00 m hasta 5.75 m',
-      'Motor Safra 50/12 disponible (no asistido)',
+      'Motor disponible',
       'Tejadillo aluminio como complemento',
     ],
     destacado: true,
@@ -48,7 +48,7 @@ const tipos = [
     items: [
       'Ancho desde 1.50 m hasta 5.75 m',
       'Altura (proyección) desde 2.00 m hasta 5.75 m',
-      'Motor Safra 50/12 disponible (no asistido)',
+      'Motor disponible',
       'Tejadillo aluminio como complemento',
     ],
   },
@@ -61,11 +61,11 @@ const caracteristicas = [
   },
   {
     titulo: 'Herraje en Aluminio Blanco',
-    desc: 'Estructura de aluminio anodizado blanco que resiste la corrosión y la intemperie. Disponible en color negro con un recargo del 15% sobre el precio base.',
+    desc: 'Estructura de aluminio anodizado blanco que resiste la corrosión y la intemperie. También disponible en color negro.',
   },
   {
     titulo: 'Accionamiento manual o motorizado',
-    desc: 'La lona se abre y cierra mediante cordón manual o con motor eléctrico Safra 50/12 (no asistido). Opción ideal para pérgolas de mayor tamaño donde el manejo manual puede resultar pesado.',
+    desc: 'La lona se abre y cierra mediante cordón manual o con motor eléctrico. Opción ideal para pérgolas de mayor tamaño donde el manejo manual puede resultar pesado.',
   },
   {
     titulo: 'Tejadillo de Aluminio',
@@ -168,7 +168,7 @@ export default async function PergolasPage() {
           <img src={heroImg} alt="Pérgola Palillería" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.85) 0%, rgba(8,14,26,0.5) 60%, rgba(8,14,26,0.1) 100%)' }} />
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 56px' }}>
-            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>Pérgolas Palillería · Safra 2026</p>
+            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>Pérgolas Palillería · 2026</p>
             <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF', marginBottom: '12px' }}>
               Cubierta para exteriores<br /><span style={{ color: 'var(--gold-light)', fontWeight: 500 }}>con lona acrílica retráctil</span>
             </h1>
@@ -186,10 +186,10 @@ export default async function PergolasPage() {
               Protección solar para <span className="text-gold-gradient">espacios exteriores</span>
             </h2>
             <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7, marginBottom: '16px' }}>
-              Las Pérgolas Palillería de Safra combinan estructura de aluminio de alta resistencia con lona acrílica retráctil, ofreciendo sombra y protección en terrazas, patios, jardines y zonas sociales al aire libre.
+              Las Pérgolas Palillería combinan estructura de aluminio de alta resistencia con lona acrílica retráctil, ofreciendo sombra y protección en terrazas, patios, jardines y zonas sociales al aire libre.
             </p>
             <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.65, marginBottom: '24px' }}>
-              Color herraje blanco estándar. Disponible en negro con 15% de recargo. Accionamiento manual con cordón. Motor Safra 50/12 disponible (no asistido). Altura máxima de las bases: 2.80 m.
+              Color herraje blanco estándar. Disponible en negro. Accionamiento manual con cordón o con motor. Altura máxima de las bases: 2.80 m.
             </p>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
               Cotizar pérgola <ArrowRight size={14} />

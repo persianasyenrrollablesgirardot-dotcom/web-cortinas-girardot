@@ -52,7 +52,7 @@ const controles = [
 ]
 
 const fichaTecnica = [
-  { label: 'Tipo de motor',          value: 'Motor tubular Safra 50NW / 100NW' },
+  { label: 'Tipo de motor',          value: 'Motor tubular 50NW / 100NW' },
   { label: 'Control incluido',       value: 'Monocanal estándar (configurable)' },
   { label: 'Material del riel',      value: 'Aluminio extruido' },
   { label: 'Color estándar',         value: 'Blanco' },
@@ -76,7 +76,7 @@ const ventajas = [
   {
     Icon: Zap,
     titulo: 'Motor silencioso',
-    desc: 'Los motores del catálogo Safra operan de forma silenciosa, sin vibraciones perceptibles en el riel.',
+    desc: 'Los motores operan de forma silenciosa, sin vibraciones perceptibles en el riel.',
   },
   {
     Icon: Layers,
@@ -102,7 +102,7 @@ export default async function RielMotorPage() {
 
         {/* Header */}
         <div style={{ marginBottom: '48px', maxWidth: '680px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Catálogo SAFRA · Vendido por ML</span>
+          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Vendido por metro lineal</span>
           <h1 style={{ fontSize: 'clamp(26px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '16px' }}>
             Riel Motor <span className="text-gold-gradient">Cortina y Panel</span>
           </h1>
@@ -115,7 +115,7 @@ export default async function RielMotorPage() {
         {/* Ficha rápida */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '8px', marginBottom: '48px' }}>
           {[
-            { Icon: Zap,        label: 'Motor',       value: 'Safra 50NW / 100NW' },
+            { Icon: Zap,        label: 'Motor',       value: '50NW / 100NW' },
             { Icon: Ruler,      label: 'Venta',        value: 'Metro lineal (ML)' },
             { Icon: Layers,     label: 'Compatible',   value: 'Cortina y Panel Japonés' },
             { Icon: Smartphone, label: 'Control',      value: 'RF Monocanal / Multicanal' },
@@ -213,8 +213,7 @@ export default async function RielMotorPage() {
         {/* Nota */}
         <div style={{ padding: '18px 24px', borderRadius: '12px', background: 'rgba(184,145,42,0.05)', border: '1px solid rgba(184,145,42,0.15)', marginBottom: '32px' }}>
           <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.7 }}>
-            <strong style={{ color: 'var(--text)' }}>Precio antes de IVA.</strong>{' '}
-            Producto soportado en la carta de garantías Safra. Para configuraciones de domótica Wi-Fi o Zigbee, consulta disponibilidad con tu asesor.
+            Para configuraciones de domótica Wi-Fi o Zigbee, consulta disponibilidad con tu asesor.
             El sistema de riel motor incluye todos los componentes de la estructura mecánica y el motor. Las telas no están incluidas.
           </p>
         </div>

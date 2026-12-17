@@ -68,7 +68,7 @@ const sistemasGrupos = [
 
 const beneficios = [
   { Icon: CheckCircle, t: 'Sin costo',        d: 'La cotización y visita de medición son completamente gratuitas.' },
-  { Icon: Clock,       t: 'Respuesta rápida', d: 'Te contactamos en menos de 2 horas en horario de atención.' },
+  { Icon: Clock,       t: 'Respuesta rápida', d: 'Te contactamos el mismo día en horario de atención.' },
   { Icon: MapPin,      t: 'Visita a domicilio', d: 'Vamos a tu hogar u oficina en Girardot, Melgar y toda la zona.' },
   { Icon: Phone,       t: 'Sin compromiso',   d: 'Recibes la cotización detallada. Tú decides sin presiones.' },
 ]
@@ -90,7 +90,7 @@ export default async function CotizarPage({ searchParams }: { searchParams: Prom
             Solicita tu <span className="text-gold-gradient">cotización</span>
           </h1>
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7 }}>
-            Completa el formulario y te contactamos en menos de 2 horas. Visitamos tu espacio, tomamos medidas y te entregamos la cotización sin ningún costo.
+            Completa el formulario y te contactamos el mismo día en horario de atención. Visitamos tu espacio, tomamos medidas y te entregamos la cotización sin ningún costo.
           </p>
         </div>
 

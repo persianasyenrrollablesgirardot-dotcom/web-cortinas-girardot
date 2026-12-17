@@ -7,11 +7,11 @@ import { getImagesConfig } from '@/lib/getImagesConfig'
 import GaleriaFotos from '@/components/GaleriaFotos'
 
 const specs = [
-  { Icon: Ruler,       label: 'Ancho máximo manual',  value: 'Hasta 3.00 m (recargo R24 > 3 m)' },
-  { Icon: Ruler,       label: 'Ancho motorizado',      value: 'Sin límite práctico (recargo > 351 cm)' },
-  { Icon: Shield,      label: 'Garantía',               value: '7 años — la mayor del mercado' },
+  { Icon: Ruler,       label: 'Ancho máximo manual',  value: 'Hasta 3,00 m' },
+  { Icon: Ruler,       label: 'Ancho motorizado',      value: 'Según medida y motor; se define en la visita' },
+  { Icon: Shield,      label: 'Garantía',               value: 'Tela Screen Solar 3 años · blackout, perfilería y motor 1 año' },
   { Icon: Layers,      label: 'Telas disponibles',      value: 'Blackout · Screen · Traslúcida · Panel Japonés' },
-  { Icon: Thermometer, label: 'Certificaciones',        value: 'OEKO-TEX · GREENGUARD Gold · REACH NPS · BSCI/amfori · SGS · ISO 9001' },
+  { Icon: Thermometer, label: 'Certificaciones',        value: 'Según la tela: OEKO-TEX · GREENGUARD · REACH · SGS (ver ficha)' },
   { Icon: Star,        label: 'Versión Premium',        value: 'Cabezal metálico de alta sofisticación' },
 ]
 
@@ -19,15 +19,15 @@ const versiones = [
   {
     nombre: 'Enrollable Estándar',
     sub: 'Sistema clásico',
-    desc: 'El sistema de persiana enrollable de referencia del mercado. Mecánica robusta y confiable. Compatible con todo tipo de telas. Ideal para cualquier ambiente residencial o comercial.',
-    recargos: ['Manual ancho > 3 m: +15% (mecanismo R24 + tubo 2")', 'Motorizado ancho > 351 cm: +15% (tubo 2½")'],
+    desc: 'Mecánica robusta y confiable. Compatible con todo tipo de telas. Ideal para cualquier ambiente residencial o comercial.',
+    recargos: ['Manual: hasta 3 m de ancho', 'Motorizado: para anchos mayores, se define en la visita'],
     tag: 'Más vendido',
   },
   {
     nombre: 'Enrollable Premium',
     sub: 'Cabezal metálico',
     desc: 'Versión de alta sofisticación con cabezal metálico que eleva la estética de cualquier espacio. Mismas telas certificadas del sistema Estándar con acabado arquitectónico superior.',
-    recargos: ['Manual ancho > 3 m: +15% (mecanismo R24 + tubo 2")', 'Motorizado ancho > 351 cm: +15% (tubo 2½")'],
+    recargos: ['Manual: hasta 3 m de ancho', 'Motorizado: para anchos mayores, se define en la visita'],
     tag: 'Premium',
     destacado: true,
   },
@@ -109,10 +109,10 @@ export default async function EnrollablesPage() {
               Control total de <span className="text-gold-gradient">luz y privacidad</span>
             </h1>
             <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7, marginBottom: '20px' }}>
-              La solución más versátil y durable del mercado. Disponible en versión Estándar y Premium con cabezal metálico. Fabricadas con telas certificadas internacionalmente y con la mayor garantía disponible: <strong style={{ color: 'var(--gold)' }}>7 años</strong>.
+              Disponible en versión Estándar y Premium con cabezal metálico. Fabricadas con telas certificadas internacionalmente y con garantía por escrito: <strong style={{ color: 'var(--gold)' }}>3 años en tela Screen Solar</strong>.
             </p>
             <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.65, marginBottom: '24px' }}>
-              Cobro mínimo: alto 1 m². Estampados con imágenes y vectores disponibles — consulta con tu asesor.
+              Estampados con imágenes y vectores disponibles — consulta con tu asesor.
             </p>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
               Cotizar enrollables <ArrowRight size={14} />
@@ -147,7 +147,7 @@ export default async function EnrollablesPage() {
               </div>
               <p style={{ fontSize: '15px', color: 'var(--text-3)', lineHeight: 1.65, marginBottom: '16px' }}>{v.desc}</p>
               <div style={{ borderTop: '1px solid var(--border)', paddingTop: '14px' }}>
-                <p style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Recargos adicionales</p>
+                <p style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Medidas</p>
                 {v.recargos.map((r) => (
                   <div key={r} style={{ display: 'flex', alignItems: 'flex-start', gap: '7px', marginBottom: '5px' }}>
                     <div style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--gold)', flexShrink: 0, marginTop: '7px' }} />
@@ -246,12 +246,11 @@ export default async function EnrollablesPage() {
               { cert: 'OEKO-TEX® Standard 100', desc: 'Libre de sustancias nocivas para la salud. Cada componente del producto ha sido testado y certificado por el instituto Hohenstein.' },
               { cert: 'GREENGUARD Gold', desc: 'Bajas emisiones de compuestos orgánicos volátiles (VOC). Certificación para ambientes sensibles: escuelas, hospitales y hogares.' },
               { cert: 'REACH NPS', desc: 'Cumple con el Reglamento Europeo REACH. Sin sustancias químicas peligrosas (cancerígenas, mutágenas o tóxicas) en la composición de la tela.' },
-              { cert: 'SGS Grado 8 — Solidez del color', desc: 'Grado máximo (8/8) en la escala ISO de resistencia al decoloramiento por luz. Verificado por SGS, el laboratorio más reconocido del mundo.' },
+              { cert: 'SGS Grado 8 — Solidez del color', desc: 'Grado máximo (8/8) en la escala ISO de resistencia al decoloramiento por luz. Verificado por SGS.' },
               { cert: 'AATCC 16 — Class 4.5', desc: 'Estándar americano de solidez del color a la luz. Class 4.5 sobre 5 indica mínimo desvanecimiento tras larga exposición solar.' },
               { cert: 'AATCC 183 — UV 99.9%', desc: 'Mide la transmitancia UV a través de la tela. Un resultado de 99.9% confirma bloqueo casi total de radiación ultravioleta UV-A y UV-B.' },
               { cert: 'ISO 105-B02', desc: 'Norma ISO de solidez del color frente a luz artificial (lámpara xenón). Complementa al AATCC 16 para validación internacional cruzada.' },
               { cert: 'BSCI / amfori', desc: 'Auditoría de responsabilidad social de la cadena de producción. Verifica condiciones laborales justas, sin trabajo infantil ni forzado en el fabricante.' },
-              { cert: 'Tratamiento Anti-insecto', desc: 'Las telas screen incorporan acabado que inhibe la proliferación de ácaros e insectos. Especialmente recomendado para personas con alergias.' },
               { cert: 'Ignifugación', desc: 'Tratamiento que dificulta la ignición y la propagación de llamas. Cumple con normas NFPA 701 y estándares equivalentes para textiles de interior.' },
               { cert: 'Lead-Free (Pb)', desc: 'Verificado sin plomo en ningún componente. El ícono Pb tachado en las fichas técnicas confirma este cumplimiento mediante análisis de laboratorio.' },
             ].map((item) => (

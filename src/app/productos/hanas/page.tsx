@@ -11,11 +11,10 @@ const fichaTecnica = [
   { label: 'Ancho máximo',        value: '6.0 m' },
   { label: 'Alto mínimo',         value: '0.40 m' },
   { label: 'Alto máximo',         value: '3.00 m' },
-  { label: 'Cobro mínimo alto',   value: '2.20 m' },
   { label: 'Sistema',             value: 'Manual y motorizado' },
   { label: 'Tipo de recogida',    value: 'Laterales, a los extremos o al centro (siempre lado izquierdo)' },
   { label: 'Cenefa',              value: 'PVC (ml adicional)' },
-  { label: 'Con blackout',        value: '+15% sobre el precio base' },
+  { label: 'Con blackout',        value: 'Disponible' },
 ]
 
 const colecciones = [

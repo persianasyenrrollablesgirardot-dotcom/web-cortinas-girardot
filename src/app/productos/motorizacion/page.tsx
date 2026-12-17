@@ -68,7 +68,7 @@ const controles = [
 
 const features = [
   { Icon: Smartphone, t: 'App Tuya',          d: 'Controla desde cualquier lugar. iOS y Android. Sin límite de distancia.' },
-  { Icon: Mic,        t: 'Control por voz',   d: 'Compatible con Alexa, Google Assistant y Apple Siri. Solo di la orden.' },
+  { Icon: Mic,        t: 'Control por voz',   d: 'Compatible con Alexa y Google Assistant por la app Tuya.' },
   { Icon: Sun,        t: 'Sensor de luz',     d: 'Apertura y cierre automáticos según la intensidad solar exterior.' },
   { Icon: Clock,      t: 'Temporizadores',    d: 'Programa horarios diarios: abre al amanecer, cierra al anochecer.' },
   { Icon: Wifi,       t: 'Wi-Fi integrado',   d: 'Sin hub adicional. Conexión directa Wifi + Radiofrecuencia al sistema.' },
@@ -78,7 +78,6 @@ const features = [
 const ecosistemas = [
   { nombre: 'Amazon Alexa',   color: '#00CAFF' },
   { nombre: 'Google Home',    color: '#4CAF50' },
-  { nombre: 'Apple HomeKit',  color: '#999' },
   { nombre: 'Tuya Smart',     color: '#FF6B00' },
   { nombre: 'SmartThings',    color: '#1428A0' },
   { nombre: 'Broadlink',      color: '#E53935' },
@@ -135,7 +134,7 @@ export default async function MotorizacionPage() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
                 <Shield size={14} color="var(--gold)" />
-                <span style={{ fontSize: '15px', color: 'var(--text-2)' }}>Garantía 3 años</span>
+                <span style={{ fontSize: '15px', color: 'var(--text-2)' }}>Garantía 1 año en motor e instalación</span>
               </div>
             </div>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>

@@ -15,7 +15,7 @@ const modelos = [
     para: 'Terrazas y balcones de casa; el más pedido.',
     ficha: [
       ['Ancho', '2,0 a 5,0 m'], ['Proyección', '1,50 a 3,50 m'], ['Lona', 'Acrílica ACRYSUN'],
-      ['Inclinación', '30° a 60°'], ['Accionamiento', 'Manual o motor 50 NW / 100 NW'], ['Estructura', 'Aluminio blanco (negro con recargo)'],
+      ['Inclinación', '30° a 60°'], ['Accionamiento', 'Manual o motor 50 NW / 100 NW'], ['Estructura', 'Aluminio blanco o negro'],
     ],
   },
   {
@@ -23,7 +23,7 @@ const modelos = [
     para: 'Fachadas de locales, restaurantes y terrazas largas.',
     ficha: [
       ['Ancho', '2,0 a 14,0 m'], ['Proyección', '1,50 a 4,00 m'], ['Lona', 'Acrílica ACRYSUN'],
-      ['Inclinación', '30° a 60°'], ['Refuerzo', 'Liras adicionales desde 5,80 m; dos liras por encima de 9,50 m'], ['Estructura', 'Aluminio blanco (negro con recargo)'],
+      ['Inclinación', '30° a 60°'], ['Refuerzo', 'Liras adicionales desde 5,80 m; dos liras por encima de 9,50 m'], ['Estructura', 'Aluminio blanco o negro'],
     ],
   },
   {
@@ -70,7 +70,7 @@ export default function ToldosBrazosPage() {
           <img src="/toldos/toldo-brazos.jpg" alt="Toldo de brazos extensibles sobre una terraza en Girardot (imagen de referencia)" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.92) 0%, rgba(8,14,26,0.6) 55%, rgba(8,14,26,0.15) 100%)' }} />
           <div style={{ position: 'relative', padding: 'clamp(28px, 5vw, 56px)', maxWidth: '640px' }}>
-            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Toldos · Catálogo Safra</span>
+            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Toldos · Catálogo 2026</span>
             <h1 style={{ fontSize: 'clamp(30px, 4.6vw, 54px)', fontWeight: 300, lineHeight: 1.06, color: '#EEF2FF', marginBottom: '14px' }}>
               Sombra que se recoge<br /><span className="text-gold-gradient" style={{ fontWeight: 500 }}>toldos de brazos extensibles</span>
             </h1>

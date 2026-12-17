@@ -14,7 +14,7 @@ const localBusinessSchema = {
   '@id': `${SITE_URL}/#business`,
   name: 'Fábrica de Cortinas Girardot',
   description:
-    'Instalación profesional de persianas enrollables, Sheer Elegance, panel japonés, romanas, verticales y sistemas motorizados en Girardot y la región. Garantía 7 años.',
+    'Instalación profesional de persianas enrollables, Sheer Elegance, panel japonés, romanas, verticales y sistemas motorizados en Girardot y la región. Garantía por escrito.',
   url: SITE_URL,
   telephone: '+573202381865',
   email: 'fabricadecortinasgirardot@gmail.com',
@@ -87,13 +87,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Fábrica de Cortinas Girardot | Persianas e Instalación Profesional',
   description:
-    'Persianas enrollables, Sheer Elegance, verticales y sistemas motorizados. Instalación profesional en Girardot, Melgar, Ricaurte y Bogotá. Garantía 7 años.',
+    'Persianas enrollables, Sheer Elegance, verticales y sistemas motorizados. Instalación profesional en Girardot, Melgar, Ricaurte y Flandes. Garantía por escrito.',
   keywords:
     'cortinas girardot, persianas girardot, enrollables, sheer elegance, panel japonés, motorización, domotica, melgar, ricaurte, flandes',
   alternates: { canonical: SITE_URL },
   openGraph: {
     title: 'Fábrica de Cortinas Girardot',
-    description: 'Instalación profesional de persianas y sistemas de control solar. Garantía 7 años.',
+    description: 'Instalación profesional de persianas y sistemas de control solar. Garantía por escrito.',
     url: SITE_URL,
     siteName: 'Fábrica de Cortinas Girardot',
     locale: 'es_CO',

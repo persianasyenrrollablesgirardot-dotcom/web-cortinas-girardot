@@ -7,7 +7,6 @@ const specs = [
   { label: 'Ancho máximo',       value: '6.0 m' },
   { label: 'Alto mínimo',        value: '0.40 m' },
   { label: 'Alto máximo',        value: '5.85 m' },
-  { label: 'Cobro mínimo alto',  value: '1.60 m' },
   { label: 'Cenefa',             value: 'PVC (ml adicional)' },
   { label: 'Sistema',            value: 'Manual' },
 ]

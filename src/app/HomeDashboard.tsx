@@ -24,7 +24,7 @@ const lineas: Linea[] = [
     slug: 'persianas',
     kicker: 'Control de luz · lo nuestro desde el primer día',
     titulo: 'Persianas y cortinas',
-    desc: 'Enrollables, Sheer Elegance, verticales, romanas y motorización. Garantía 7 años en enrollables.',
+    desc: 'Enrollables, Sheer Elegance, verticales, romanas y motorización. Garantía por escrito.',
     href: '/persianas',
     img: '/hero_banner.png',
     grande: true,
@@ -144,7 +144,7 @@ const lineasMenores: Linea[] = [
 
 
 const confianza = [
-  { Icon: Shield, t: 'Garantía 7 años', d: 'en sistemas enrollables' },
+  { Icon: Shield, t: 'Garantía por escrito', d: '3 años en tela Screen Solar' },
   { Icon: Award, t: 'Telas certificadas', d: 'OEKO-TEX · GREENGUARD Gold' },
   { Icon: Wrench, t: 'Fabricación propia', d: 'medimos, fabricamos e instalamos' },
   { Icon: MapPin, t: 'Girardot y región', d: 'Melgar · Ricaurte · Flandes · Bogotá' },

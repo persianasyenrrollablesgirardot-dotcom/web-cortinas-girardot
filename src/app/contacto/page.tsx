@@ -23,7 +23,7 @@ export default async function ContactoPage() {
             Estamos para <span className="text-gold-gradient">ayudarte</span>
           </h1>
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7 }}>
-            Escríbenos por WhatsApp o completa el formulario. Respondemos en menos de 1 hora en horario de atención.
+            Escríbenos por WhatsApp o completa el formulario. Respondemos el mismo día en horario de atención.
           </p>
         </div>
 

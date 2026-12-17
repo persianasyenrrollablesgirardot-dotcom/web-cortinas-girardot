@@ -30,8 +30,8 @@ const grupos = [
       { nombre: 'SOPORTE ENROLLABLE R16', item: '393', colores: 'Blanco', unidad: 'Juego', medidas: '', img: '/accesorios-pel/item_393.jpeg' },
       { nombre: 'SOPORTE ENROLLABLE R24', item: '396', colores: 'Blanco', unidad: 'Juego', medidas: '', img: '/accesorios-pel/item_396.jpeg' },
       { nombre: 'SOPORTE ENROLLABLE R8', item: '398', colores: 'Blanco', unidad: 'Juego', medidas: '', img: '/accesorios-pel/item_398.jpeg' },
-      { nombre: 'SOPORTE UNVIERSAL CORTO', item: '469', colores: 'Blanco, Beige, Negro', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_469.jpeg' },
-      { nombre: 'SOPORTE UNVIERSAL LARGO', item: '473', colores: 'Blanco, Beige, Negro', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_473.jpeg' },
+      { nombre: 'SOPORTE UNIVERSAL CORTO', item: '469', colores: 'Blanco, Beige, Negro', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_469.jpeg' },
+      { nombre: 'SOPORTE UNIVERSAL LARGO', item: '473', colores: 'Blanco, Beige, Negro', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_473.jpeg' },
       { nombre: 'TAPA CENEFA R16', item: '491', colores: 'Blanco, Beige, Negro, Gris', unidad: 'Par', medidas: '', img: '/accesorios-pel/item_491.jpeg' },
       { nombre: 'TAPA CENEFA R24', item: '494', colores: 'Blanco, Beige, Negro, Gris', unidad: 'Par', medidas: '', img: '/accesorios-pel/item_494.jpeg' },
       { nombre: 'TAPA CENEFA R8', item: '495', colores: 'Blanco, Beige, Negro, Gris', unidad: 'Par', medidas: '', img: '/accesorios-pel/item_495.jpeg' },
@@ -45,10 +45,10 @@ const grupos = [
       { nombre: 'CENEFA R8 TRADICIONAL', item: '991', colores: 'Blanco, Beige, Negro, Gris', unidad: 'Metro lineal', medidas: '5,95 m / 6,00 m', img: '/accesorios-pel/item_991.jpeg', ficha: { 'Material': 'Aluminio', 'Sistema': 'R8', 'Long. barra': '5.95 / 6.00 m' } },
       { nombre: 'PERFIL BOTTOM RAIL GOTA', item: '1001', colores: 'Blanco, Beige, Negro', unidad: 'Metro lineal', medidas: '5,85 m / 5,95 m / 6,0 m', img: '/accesorios-pel/item_1001.jpeg', ficha: { 'Material': 'Aluminio', 'Sección': 'Gota', 'Long. barra': '5.85 / 5.95 / 6.00 m' } },
       { nombre: 'PERFIL BOTTOM RAIL OVAL', item: '1004', colores: 'Blanco, Beige, Negro, Gris', unidad: 'Metro lineal', medidas: '5,95 m / 6,00 m', img: '/accesorios-pel/item_1004.jpeg', ficha: { 'Material': 'Aluminio', 'Sección': 'Oval', 'Long. barra': '5.95 / 6.00 m' } },
-      { nombre: 'PERFIL BOTOM RAIL PLANO', item: '1007', colores: 'Blanco, Beige, Negro, Gris', unidad: 'Metro lineal', medidas: '5,85 m / 5,95 m / 6,00 m', img: '/accesorios-pel/item_1007.jpeg', ficha: { 'Material': 'Aluminio', 'Sección': 'Plano', 'Long. barra': '5.85 / 5.95 / 6.00 m' } },
+      { nombre: 'PERFIL BOTTOM RAIL PLANO', item: '1007', colores: 'Blanco, Beige, Negro, Gris', unidad: 'Metro lineal', medidas: '5,85 m / 5,95 m / 6,00 m', img: '/accesorios-pel/item_1007.jpeg', ficha: { 'Material': 'Aluminio', 'Sección': 'Plano', 'Long. barra': '5.85 / 5.95 / 6.00 m' } },
       { nombre: 'TUBO ALUM. LISO 1-1/2" 2 RANURAS', item: '1040', colores: 'Crudo', unidad: 'Metro lineal', medidas: '5,95 m / 6,00 m', img: '/accesorios-pel/item_1040.png', ficha: { 'Material': 'Aluminio crudo', 'Ø exterior': '38 mm (1½")', 'Ranuras': '2', 'Long. barra': '5.95 / 6.00 m' } },
       { nombre: 'TUBO ALUM. LISO 1-1/8"', item: '1043', colores: 'Crudo', unidad: 'Metro lineal', medidas: '5,95 m / 6,00 m', img: '/accesorios-pel/item_1043.png', ficha: { 'Material': 'Aluminio crudo', 'Ø exterior': '28.5 mm (1⅛")', 'Long. barra': '5.95 / 6.00 m' } },
-      { nombre: 'TUBO ALUM. LISO LISO 2"', item: '1044', colores: 'Crudo', unidad: 'Metro lineal', medidas: '', img: '/accesorios-pel/item_1044.jpeg', ficha: { 'Material': 'Aluminio crudo', 'Ø exterior': '50.8 mm (2")' } },
+      { nombre: 'TUBO ALUM. LISO 2"', item: '1044', colores: 'Crudo', unidad: 'Metro lineal', medidas: '', img: '/accesorios-pel/item_1044.jpeg', ficha: { 'Material': 'Aluminio crudo', 'Ø exterior': '50.8 mm (2")' } },
       { nombre: 'TUBO ALUMINIO LISO 40mm', item: '1048', colores: 'Crudo, Crudo', unidad: 'Metro lineal', medidas: '5,95 m / 6,00 m', img: '/accesorios-pel/item_1048.png', ficha: { 'Material': 'Aluminio crudo', 'Ø exterior': '40 mm', 'Long. barra': '5.95 / 6.00 m' } },
       { nombre: 'FELPA PERFIL LATERAL ENROLLABLE CAR. 400M', item: '1577', colores: 'Gris', unidad: 'Metro lineal', medidas: '', img: '/accesorios-pel/item_1577.jpeg', ficha: { 'Base': '7 mm', 'Pelo': '5 mm', 'Carrete': '400 m' } },
       { nombre: 'CENEFA R15', item: '6030', colores: 'Blanco, Beige, Negro, Gris', unidad: 'Metro lineal', medidas: '5,95 m / 6,00 m', img: '/accesorios-pel/item_6030.png', ficha: { 'Material': 'Aluminio', 'Sistema': 'R15', 'Long. barra': '5.95 / 6.00 m' } },
@@ -320,7 +320,7 @@ const grupos = [
       { nombre: 'CURVA 90 GRADOS LUXURY', item: '40863', colores: 'Blanco', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_40863.jpeg' },
       { nombre: 'RODACHINA RIEL LUXURY', item: '40864', colores: 'Blanco', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_40864.jpeg' },
       { nombre: 'UNIÓN RIEL LUXURY', item: '40866', colores: 'Blanco', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_40866.jpeg' },
-      { nombre: 'CARRO CRUZADOR CON BRAZY LUX.', item: '40867', colores: 'Blanco', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_40867.jpeg' },
+      { nombre: 'CARRO CRUZADOR CON BRAZO LUX.', item: '40867', colores: 'Blanco', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_40867.jpeg' },
       { nombre: 'SOPORTE TECHO', item: '40868', colores: 'Blanco', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_40868.jpeg' },
       { nombre: 'CARRO LUXURY', item: '40869', colores: 'Blanco', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_40869.jpeg' },
       { nombre: 'POLEA LATERAL LUXURY', item: '40870', colores: 'Blanco', unidad: 'Unidad', medidas: '', img: '/accesorios-pel/item_40870.jpeg' },
@@ -347,7 +347,7 @@ export default async function AccesoriosPelPage() {
 
         {/* Header */}
         <div style={{ marginBottom: '48px', maxWidth: '680px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Catálogo de Accesorios · Lista 220</span>
+          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Catálogo de accesorios</span>
           <h1 style={{ fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '14px' }}>
             Accesorios e Insumos <span className="text-gold-gradient">Persianas</span>
           </h1>

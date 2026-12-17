@@ -6,9 +6,9 @@ const colecciones = [
   {
     nombre: 'Colección LUXURY',
     sub: 'Onda Moderna y Pliegue Francés con Cordel o Bastón',
-    desc: 'La línea más completa. Blackout en tonos Período, Mármol, Grafito, Natural y Natural+. Velos con Hilos de Fantasía en múltiples referencias.',
+    desc: 'La línea más completa. Blackout en tonos Perlado, Mármol, Grafito, Natural y Natural+. Velos con Hilos de Fantasía en múltiples referencias.',
     referencias: [
-      'Blackout Luxury – Período (01–02–03–04–05)',
+      'Blackout Luxury – Perlado (01–02–03–04–05)',
       'Blackout Luxury – Mármol (06–07–08–09–10)',
       'Blackout Luxury – Grafito (11–12–13–14–15–16)',
       'Blackout Luxury – Natural (17–18)',
@@ -19,16 +19,16 @@ const colecciones = [
     tag: 'Más completa',
   },
   {
-    nombre: 'Colección BRISÁ',
+    nombre: 'Colección BRISA',
     sub: 'Onda Moderna y Pliegue Francés con Cordel o Bastón',
-    desc: 'Línea intermedia con Dimouts, Velos y Blackouts de gran presencia visual. Incluye telas Natalie y Eclipse con efecto difuminado especial.',
+    desc: 'Línea intermedia con Dimouts, Velos y Blackouts de gran presencia visual. Incluye telas Natalia y Eclypse con efecto difuminado especial.',
     referencias: [
-      'Dimout Natalie DIMOUT',
-      'Dimout Eclipse DIMOUT',
+      'Dimout Natalia',
+      'Dimout Eclypse',
       'Velo Beru',
       'Velo Rein',
       'Blackout Palomino',
-      'Blackout Importa',
+      'Blackout Imperio',
       'Blackout Ventura',
     ],
     tag: 'Dimout',
@@ -67,7 +67,6 @@ const especificaciones = [
   { label: 'Composición',         value: '100% Poliéster (capas exteriores)' },
   { label: 'Dobladillo',          value: '15 cm' },
   { label: 'Ancho de reata',      value: '28 mm' },
-  { label: 'Cobro mínimo alto',   value: '2.20 m' },
   { label: 'Altura máxima',       value: '2.50 m para telas con diseño en una sola dirección' },
   { label: 'Ancho máximo',        value: '6.0 m' },
   { label: 'Cenefa PVC',          value: 'Disponible como accesorio adicional (ml)' },
@@ -106,7 +105,7 @@ export default async function CortinaPage() {
               <span className="tag" style={{ fontSize: '12px', color: '#EEF2FF' }}>Lanzamiento 2026</span>
             </div>
             <h1 style={{ fontSize: 'clamp(22px, 3.2vw, 38px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF' }}>
-              Luxury · Brisá · LaMar — <span className="text-gold-gradient">tres colecciones</span>
+              Luxury · Brisa · LaMar — <span className="text-gold-gradient">tres colecciones</span>
             </h1>
             <p style={{ fontSize: '15px', color: 'rgba(238,242,255,0.7)', marginTop: '10px' }}>Onda Moderna · Pliegue Francés · Blackout · Dimout · Velo · NFPA-701 · OEKO-TEX</p>
           </div>
@@ -271,7 +270,7 @@ export default async function CortinaPage() {
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
             <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>Te presentamos el muestrario completo</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Luxury, Brisá o LaMar — en tu espacio para que elijas sin dudas.</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Luxury, Brisa o LaMar — en tu espacio para que elijas sin dudas.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href="/productos/motorizacion" className="btn-secondary" style={{ fontSize: '15px', padding: '11px 22px' }}>

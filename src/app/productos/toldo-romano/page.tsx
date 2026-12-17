@@ -8,7 +8,7 @@ const specs = [
   { Icon: Settings, label: 'Estructura',               value: 'Aluminio anodizado — blanco o negro' },
   { Icon: Zap,      label: 'Accionamiento',            value: 'Manual con cordón · Motorizado' },
   { Icon: Droplets, label: 'Protección UV',            value: 'Alta — reduce radiación solar directa' },
-  { Icon: Shield,   label: 'Garantía',                 value: 'Hasta 5 años (tela · aluminio · motor)' },
+  { Icon: Shield,   label: 'Garantía',                 value: 'Por escrito, según componente' },
 ]
 
 const acabados = [
@@ -81,7 +81,7 @@ const fichaTecnica = [
   { label: 'Accionamiento manual',   value: 'Cordón de control con ajuste de posición' },
   { label: 'Accionamiento motor',    value: 'Control remoto o dispositivo móvil' },
   { label: 'Acabados disponibles',   value: 'Premium · Plus · Básico' },
-  { label: 'Garantía',               value: 'Hasta 5 años (tela, aluminio y motor)' },
+  { label: 'Garantía',               value: 'Por escrito, según componente' },
   { label: 'Fabricación',            value: 'Nacional — medidas a la orden' },
 ]
 
@@ -177,7 +177,7 @@ export default async function ToldoRomanoPage() {
               El Toldo Romano Corredizo lleva el diseño clásico de la persiana romana al exterior. Sus pliegues horizontales crean una cubierta elegante y funcional para terrazas, patios y espacios sociales al aire libre, combinando protección solar con estética arquitectónica.
             </p>
             <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.65, marginBottom: '24px' }}>
-              Estructura 100% aluminio anodizado — resistente a la corrosión e intemperie. Disponible en herraje blanco o negro. Fabricación a medida para adaptarse a cualquier vano. Garantía de hasta 5 años.
+              Estructura 100% aluminio anodizado — resistente a la corrosión e intemperie. Disponible en herraje blanco o negro. Fabricación a medida para adaptarse a cualquier vano. Garantía por escrito.
             </p>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
               Cotizar toldo romano <ArrowRight size={14} />

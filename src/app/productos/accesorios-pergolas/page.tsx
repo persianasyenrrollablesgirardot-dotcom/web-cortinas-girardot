@@ -71,7 +71,7 @@ export default async function AccesoriosPergolasPage() {
 
         {/* Header */}
         <div style={{ marginBottom: '48px', maxWidth: '640px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Catálogo SAFRA</span>
+          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Catálogo 2026</span>
           <h1 style={{ fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '14px' }}>
             Accesorios e Insumos para <span className="text-gold-gradient">Pérgolas</span>
           </h1>

@@ -82,7 +82,7 @@ export const sistemas: Sistema[] = [
       { label: 'Garantía', value: PENDIENTE, pendiente: true },
       { label: 'Plazo', value: PENDIENTE, pendiente: true },
     ],
-    notas: ['Las lamas orientadas al sur-occidente cortan el sol de la tarde en Girardot', 'Se puede combinar con la pérgola de lona Safra como techo retráctil'],
+    notas: ['Las lamas orientadas al sur-occidente cortan el sol de la tarde en Girardot', 'Se puede combinar con la pérgola de lona como techo retráctil'],
   },
   {
     slug: 'bioclimatica-lamas-orientables',

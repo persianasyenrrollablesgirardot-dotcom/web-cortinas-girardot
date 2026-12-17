@@ -94,7 +94,7 @@ export default async function SheerElegancePage() {
               Cuenta con mecanismo de <strong style={{ color: 'var(--gold)' }}>triple acción</strong>: cerrada, semi abierta o totalmente abierta. Práctico, moderno y elegante.
             </p>
             <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.65, marginBottom: '24px' }}>
-              Cobro mínimo de Sheer: 1.20 m². También disponible con tela blackout para oscuridad nocturna.
+              También disponible con tela blackout para oscuridad nocturna.
             </p>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
               Cotizar Sheer Elegance <ArrowRight size={14} />

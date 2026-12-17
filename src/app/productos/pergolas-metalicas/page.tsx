@@ -6,7 +6,7 @@ import { sistemas, familias, PENDIENTE } from './sistemas'
 export const metadata: Metadata = {
   title: 'Pérgolas y estructuras metálicas para clima cálido en Girardot | Fábrica de Cortinas Girardot',
   description:
-    'Doce sistemas de sombra, techo y fachada para el clima de Girardot: pérgolas adosadas y autoportantes, lamas, bioclimática, marquesinas, corredores, gazebos, carports, quiebrasoles, celosías y deck. Acero estructural, policarbonato o teja.',
+    'Catorce sistemas de sombra, techo y fachada para el clima de Girardot: pérgolas adosadas y autoportantes, lamas, bioclimática, marquesinas, corredores, gazebos, carports, quiebrasoles, celosías y deck. Acero estructural, policarbonato o teja.',
 }
 
 const proceso = [
@@ -166,7 +166,7 @@ export default function PergolasMetalicasPage() {
             <div>
               <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '6px' }}>Catálogo técnico ilustrado</p>
               <h3 style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text)', marginBottom: '6px' }}>Accesorios y ferretería: anclajes, pernos, perfilería, canal, sellos, eléctrico</h3>
-              <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.6 }}>90 referencias con imagen, uso, especificación, cantidades para 3 × 4 m y las nueve reglas de fijación que hacen que la pérgola dure.</p>
+              <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.6 }}>108 referencias con imagen, uso, especificación, cantidades para 3 × 4 m y las nueve reglas de fijación que hacen que la pérgola dure.</p>
             </div>
             <span className="btn-primary" style={{ fontSize: '14px', padding: '10px 20px', whiteSpace: 'nowrap' }}>Ver accesorios <ArrowRight size={14} /></span>
           </div>

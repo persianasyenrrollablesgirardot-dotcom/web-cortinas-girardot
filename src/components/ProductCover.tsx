@@ -103,7 +103,7 @@ function IllustrationEnrollable() {
       <path d="M713 218 Q725 210 737 218" stroke="#C9A96E" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.8"/>
       <path d="M717 224 Q725 218 733 224" stroke="#C9A96E" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
       <circle cx="725" cy="229" r="2.5" fill="#C9A96E"/>
-      <text x="725" y="250" textAnchor="middle" fill="rgba(201,169,110,0.4)" fontSize="7.5" fontFamily="sans-serif">7 AÑOS</text>
+      <text x="725" y="250" textAnchor="middle" fill="rgba(201,169,110,0.4)" fontSize="7.5" fontFamily="sans-serif">GARANTÍA ESCRITA</text>
 
       {/* TEXTO PRODUCTO abajo izquierda */}
       <text x="195" y="385" fill="rgba(201,169,110,0.7)" fontSize="11" fontFamily="sans-serif" letterSpacing="3" fontWeight="600">PERSIANA ENROLLABLE</text>
@@ -404,7 +404,7 @@ function IllustrationMotorizacion() {
       {/* Apple HomeKit centro abajo */}
       <circle cx="400" cy="355" r="30" fill="rgba(201,169,110,0.05)" stroke="rgba(201,169,110,0.15)" strokeWidth="1"/>
       <path d="M392 350 Q400 342 408 350 Q404 358 400 360 Q396 358 392 350Z" fill="rgba(255,255,255,0.15)"/>
-      <text x="400" y="375" textAnchor="middle" fill="rgba(201,169,110,0.5)" fontSize="9" fontFamily="sans-serif" letterSpacing="0.5">Apple HomeKit</text>
+      <text x="400" y="375" textAnchor="middle" fill="rgba(201,169,110,0.5)" fontSize="9" fontFamily="sans-serif" letterSpacing="0.5">App Tuya</text>
 
       {/* Conexiones desde phone hacia ecosistemas */}
       <line x1="360" y1="290" x2="150" y2="316" stroke="rgba(201,169,110,0.12)" strokeWidth="1" strokeDasharray="3 4"/>

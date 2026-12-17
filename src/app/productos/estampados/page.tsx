@@ -79,7 +79,7 @@ const categorias = [
     nombre:   'Animales',
     color:    '#B45309',
     colorBg:  'rgba(180,83,9,0.08)',
-    desc:     'Fotografía y arte de tigres, leones, caballos, lobos, mariposas, águilas, leopardos y más. Nueva categoría 2023 con imágenes de alta definición.',
+    desc:     'Fotografía y arte de tigres, leones, caballos, lobos, mariposas, águilas, leopardos y más. Imágenes de alta definición.',
     ejemplos: ['DSANI001', 'DSANI002', 'DSANI003', 'DSANI004', 'DSANI005', 'DSANI006', 'DSANI007', 'DSANI008', 'DSANI009', 'DSANI010', 'DSANI011', 'DSANI016', 'DSANI017', 'DSANI020', 'DSANI021', 'DSANI024', 'DSANI027', 'DSANI028', 'DSANI030', 'DSANI031', 'DSANI033', 'DSANI034', 'DSANI039', 'DSANI040', 'DSANI041', 'DSANI042', 'DSANI044', 'DSANI045', 'DSANI047', 'DSANI052', 'DSANI056', 'DSANI057', 'DSANI060', 'DSANI062', 'DSANI064', 'DSANI066', 'DSANI074', 'DSANI076', 'DSANI079', 'DSANI088', 'DSANI090', 'DSANI092', 'DSANI096', 'DSANI099', 'DSANI100', 'DSANI110', 'DSANI112'],
     paginas:  ['/estampados/page_023.png', '/estampados/page_024.png', '/estampados/page_025.png', '/estampados/page_026.png'],
     portada:  '/estampados/page_022.png',
@@ -125,7 +125,7 @@ export default async function EstampadosPage() {
           )}
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.90) 0%, rgba(8,14,26,0.65) 50%, rgba(8,14,26,0.3) 100%)' }} />
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 56px' }}>
-            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>Catálogo Diseños Safra 2023</p>
+            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>Catálogo de diseños</p>
             <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF', marginBottom: '12px' }}>
               Persianas con<br /><span style={{ color: 'var(--gold-light)', fontWeight: 500 }}>impresión digital personalizada</span>
             </h1>
@@ -143,7 +143,7 @@ export default async function EstampadosPage() {
               Diseño único en <span className="text-gold-gradient">cada persiana</span>
             </h2>
             <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7, marginBottom: '16px' }}>
-              Convierte cualquier persiana enrollable en una obra de arte personalizada. Selecciona uno de los más de 400 diseños del catálogo Safra —o trae tu propia imagen— e imprimimos directamente sobre la tela con tecnología de alta resolución.
+              Convierte cualquier persiana enrollable en una obra de arte personalizada. Selecciona uno de los más de 400 diseños del catálogo —o trae tu propia imagen— e imprimimos directamente sobre la tela con tecnología de alta resolución.
             </p>
             <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.65, marginBottom: '24px' }}>
               Diseños licenciados de 123RF y Shutterstock. Disponible sobre tela Blackout, Screen o Traslúcida. Cotiza indicando el código del diseño elegido.
@@ -250,11 +250,11 @@ export default async function EstampadosPage() {
                         {cat.codigo}
                       </span>
                       {cat.nuevo && (
-                        <span className="badge" style={{ fontSize: '10px' }}>Nueva categoría 2023</span>
+                        <span className="badge" style={{ fontSize: '10px' }}>Categoría nueva</span>
                       )}
                     </div>
                     <h3 style={{ fontSize: 'clamp(20px, 2.5vw, 28px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.1, marginBottom: '6px' }}>
-                      Diseño Safra <strong style={{ fontWeight: 600 }}>{cat.nombre}</strong>
+                      Diseño <strong style={{ fontWeight: 600 }}>{cat.nombre}</strong>
                     </h3>
                     <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.65, maxWidth: '540px' }}>{cat.desc}</p>
                   </div>

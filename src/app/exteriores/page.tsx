@@ -107,7 +107,7 @@ export default function ExterioresPage() {
         <div style={{ marginBottom: '16px' }}>
           <p style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>Calor de noche y zancudos</p>
           <h2 style={{ fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '8px' }}>Lo que completa el espacio</h2>
-          <p style={{ fontSize: '15px', color: 'var(--text-2)', maxWidth: '640px' }}>Ventilador de techo, nebulizador, mosquitero y cortina screen: van en la misma cotización. Y lo que ya vendemos de Safra para exterior.</p>
+          <p style={{ fontSize: '15px', color: 'var(--text-2)', maxWidth: '640px' }}>Ventilador de techo, nebulizador, mosquitero y cortina screen: van en la misma cotización. Y nuestras soluciones de lona y screen para exterior.</p>
         </div>
         <div className="ext-safra" style={{ marginBottom: '64px' }}>
           <Link href="/productos/pergolas-metalicas/accesorios#confort" style={{ textDecoration: 'none' }}>
