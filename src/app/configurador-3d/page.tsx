@@ -13,8 +13,8 @@ export default async function Configurador3DPage() {
           Configurador <span className="gold-text font-semibold">3D</span>
         </h1>
         <p className="text-[#555] leading-relaxed mb-8">
-          Próximamente podrás visualizar tus persianas en un entorno 3D interactivo,
-          elegir colores, materiales y ver cómo quedan en tu espacio antes de comprar.
+          Próximamente podrá visualizar sus persianas en un entorno 3D interactivo,
+          elegir colores, materiales y ver cómo quedan en su espacio antes de comprar.
         </p>
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-[#555] hover:text-[#c9a96e] transition-colors">
           <ArrowLeft className="w-4 h-4" /> Volver al inicio

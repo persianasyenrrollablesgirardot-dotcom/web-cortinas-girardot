@@ -145,7 +145,7 @@ export default function ToldosBrazosPage() {
         <div className="card-glass" style={{ marginTop: '40px', padding: '28px 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
           <div>
             <p style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>Medimos el muro y la proyección sin costo</p>
-            <p style={{ fontSize: '14px', color: 'var(--text-3)' }}>Girardot · Melgar · Ricaurte · Flandes. Te decimos qué modelo cabe y si conviene manual o con motor.</p>
+            <p style={{ fontSize: '14px', color: 'var(--text-3)' }}>Girardot · Melgar · Ricaurte · Flandes. Le decimos qué modelo cabe y si conviene manual o con motor.</p>
           </div>
           <Link href="/cotizar?sistema=Toldo%20de%20brazos%20extensibles" className="btn-primary" style={{ padding: '13px 24px' }}>Cotizar toldo <ArrowRight size={14} /></Link>
         </div>

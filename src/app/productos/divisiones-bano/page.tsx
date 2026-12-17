@@ -149,7 +149,7 @@ export default function DivisionesBanoPage() {
         </div>
 
         {/* Entregables */}
-        <Kicker>Lo que recibes con la instalación</Kicker>
+        <Kicker>Lo que recibe con la instalación</Kicker>
         <div className="grid-cols-2" style={{ marginBottom: '56px' }}>
           {entregables.map((x, i) => (
             <div key={x} className="card-glass" style={{ padding: '14px 20px', display: 'grid', gridTemplateColumns: '28px 1fr', gap: '12px', alignItems: 'center' }}>
@@ -162,8 +162,8 @@ export default function DivisionesBanoPage() {
         {/* CTA */}
         <div className="grid-cols-cta" style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Ya tienes el enchape terminado?</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Vamos, medimos el vano exacto y te mostramos los sistemas que caben ahí.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Ya tiene el enchape terminado?</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Vamos, medimos el vano exacto y le mostramos los sistemas que caben ahí.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>Pedir visita y medición <ArrowRight size={14} /></Link>

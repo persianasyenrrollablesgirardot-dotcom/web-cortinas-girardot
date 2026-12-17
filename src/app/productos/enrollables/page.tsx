@@ -43,7 +43,7 @@ const telas = [
   {
     nombre: 'Screen',
     sub: 'Vista al exterior + privacidad diurna',
-    desc: 'Permite ver el exterior sin que desde afuera te vean durante el día. Filtra hasta el 90% de los rayos UV sin perder luminosidad.',
+    desc: 'Permite ver el exterior sin que desde afuera lo vean durante el día. Filtra hasta el 90% de los rayos UV sin perder luminosidad.',
     ideal: 'Salas · Oficinas · Con vista panorámica',
   },
   {
@@ -61,7 +61,7 @@ const telas = [
   {
     nombre: 'Estampados',
     sub: 'Personalización con imagen o vector',
-    desc: 'Posibilidad de personalizar con imágenes y vectores para estampados en la tela. Consulta con tu asesor las opciones disponibles.',
+    desc: 'Posibilidad de personalizar con imágenes y vectores para estampados en la tela. Consulte con su asesor las opciones disponibles.',
     ideal: 'Proyectos especiales · Branding · Decoración única',
   },
 ]
@@ -112,7 +112,7 @@ export default async function EnrollablesPage() {
               Disponible en versión Estándar y Premium con cabezal metálico. Fabricadas con telas certificadas internacionalmente y con garantía por escrito: <strong style={{ color: 'var(--gold)' }}>3 años en tela Screen Solar</strong>.
             </p>
             <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.65, marginBottom: '24px' }}>
-              Estampados con imágenes y vectores disponibles — consulta con tu asesor.
+              Estampados con imágenes y vectores disponibles — consulte con su asesor.
             </p>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
               Cotizar enrollables <ArrowRight size={14} />
@@ -408,8 +408,8 @@ export default async function EnrollablesPage() {
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Estándar o Premium? Te ayudamos a elegir</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Medición y asesoría gratuita en tu espacio — sin compromiso.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Estándar o Premium? Le ayudamos a elegir</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Medición y asesoría gratuita en su espacio — sin compromiso.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>

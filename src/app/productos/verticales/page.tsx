@@ -194,8 +194,8 @@ export default async function VerticalesPage() {
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>Medición gratuita en tu hogar</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Calculamos el sistema exacto para tus ventanales sin compromiso.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>Medición gratuita en su hogar</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Calculamos el sistema exacto para sus ventanales sin compromiso.</p>
           </div>
           <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
             Solicitar medición <ArrowRight size={14} />

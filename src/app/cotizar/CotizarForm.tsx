@@ -62,8 +62,8 @@ export default function CotizarForm({ sistemasGrupos, sistemaInicial = '' }: Cot
     })
 
     setAviso(r.guardada
-      ? 'Listo: ya nos llegó tu solicitud. Te abrimos WhatsApp por si quieres añadir algo.'
-      : 'No pudimos guardarla, pero te abrimos WhatsApp para que nos escribas directo.')
+      ? 'Listo: ya nos llegó su solicitud. Le abrimos WhatsApp por si quiere añadir algo.'
+      : 'No pudimos guardarla, pero le abrimos WhatsApp para que nos escriba directo.')
 
     const mensaje = `Hola Fábrica de Cortinas, quiero solicitar una cotización.
 
@@ -89,7 +89,7 @@ Quedo atento a su respuesta.`
       <div className="cot-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
         <div>
           <label style={{ display: 'block', fontSize: '16px', color: 'var(--text-3)', marginBottom: '7px' }}>Nombre completo *</label>
-          <input type="text" name="nombre" required value={formData.nombre} onChange={handleChange} placeholder="Tu nombre" className="input" />
+          <input type="text" name="nombre" required value={formData.nombre} onChange={handleChange} placeholder="Su nombre" className="input" />
         </div>
         <div>
           <label style={{ display: 'block', fontSize: '16px', color: 'var(--text-3)', marginBottom: '7px' }}>WhatsApp *</label>

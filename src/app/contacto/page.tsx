@@ -18,12 +18,12 @@ export default async function ContactoPage() {
 
         {/* Header */}
         <div style={{ marginBottom: '48px', maxWidth: '560px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Contáctanos</span>
+          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Contáctenos</span>
           <h1 style={{ fontSize: 'clamp(32px, 4.5vw, 52px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '14px' }}>
             Estamos para <span className="text-gold-gradient">ayudarte</span>
           </h1>
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7 }}>
-            Escríbenos por WhatsApp o completa el formulario. Respondemos el mismo día en horario de atención.
+            Escríbanos por WhatsApp o complete el formulario. Respondemos el mismo día en horario de atención.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export default async function ContactoPage() {
 
           {/* Columna derecha: formulario */}
           <div className="card-glass" style={{ padding: '36px' }}>
-            <p style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text)', marginBottom: '24px' }}>Envíanos un mensaje</p>
+            <p style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text)', marginBottom: '24px' }}>Envíenos un mensaje</p>
             {/*
               El formulario vive en su propio archivo porque esta página es de servidor y
               él necesita estado y envío. Antes era un `<form>` sin destino acá mismo: el

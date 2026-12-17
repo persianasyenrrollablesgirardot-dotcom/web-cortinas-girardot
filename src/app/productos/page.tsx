@@ -90,7 +90,7 @@ const grupos = [
         num: '08',
         title: 'Colección Cortina',
         sub: '100% Poliéster · Lanzamiento 2026',
-        desc: 'Colección de cortinas de lanzamiento 2026. Modernidad y elegancia para decorar tus ambientes. Composición 100% poliéster capas exteriores. Alto mínimo 2.20 m.',
+        desc: 'Colección de cortinas de lanzamiento 2026. Modernidad y elegancia para decorar sus ambientes. Composición 100% poliéster capas exteriores. Alto mínimo 2.20 m.',
         tag: 'Nuevo 2026',
         features: ['100% Poliéster', 'Alto mínimo 2.20 m', 'Lanzamiento 2026', 'Instalación profesional'],
       },
@@ -144,15 +144,6 @@ const grupos = [
         desc: 'Catálogo completo de accesorios e insumos: tubos, cenefas, controles, soportes, rieles, rodachinas, bastones y más para enrollables, panel japonés, romana, vertical, Hanna, Flexiriel y Riel Luxury.',
         tag: '259 referencias',
         features: ['Enrollable · Panel Japonés · Romana', 'Rieles · Macromadera · Vertical', 'Hanna · Flexiriel · Riel Luxury', 'Sheer Elegance'],
-      },
-      {
-        href: '/productos/riel-panel',
-        num: '13',
-        title: 'Riel Armado Panel ML',
-        sub: '4 · 5 · 6 · 7 vías · Aluminio · Por metro lineal',
-        desc: 'Riel de aluminio para Panel Japonés suministrado armado y listo para instalar. Disponible en 4, 5, 6 y 7 vías. Incluye patines, topes y cenefa opcional. Vendido por metro lineal.',
-        tag: 'Por ML',
-        features: ['4 · 5 · 6 · 7 vías', 'Aluminio extruido blanco', 'Patines y topes incluidos', 'Para instaladores y diseñadores'],
       },
       {
         href: '/productos/riel-cortina',
@@ -277,22 +268,6 @@ const grupos = [
     ],
   },
   {
-    slug: 'mobiliario-exterior',
-    titulo: 'Mobiliario de exterior · Terraza y piscina',
-    desc: 'Muebles para la zona húmeda y la terraza, en el material que aguanta cada sitio.',
-    productos: [
-      {
-        href: '/exteriores/mobiliario',
-        num: '26',
-        title: 'Mobiliario de exterior',
-        sub: 'Mimbre · Ratán sintético · Cordón náutico · Asoleadoras · Madera maciza',
-        desc: 'Salas, comedores, poltronas, daybeds, asoleadoras de piscina y mesas de tronco. El mimbre natural va bajo techo; el ratán sintético y la madera maciza aguantan sol y lluvia directa.',
-        tag: 'Línea nueva',
-        features: ['Mimbre natural bajo techo', 'Ratán sintético HDPE con filtro UV', 'Cordón náutico en rejilla', 'Mesas de madera maciza con base metálica'],
-      },
-    ],
-  },
-  {
     slug: 'peliculas-solares',
     titulo: 'Películas solares · Vidrio inteligente',
     desc: 'Control solar y seguridad directamente en el vidrio.',
@@ -355,7 +330,7 @@ export default async function ProductosPage() {
               Todos nuestros <span className="text-gold-gradient">productos</span>
             </h1>
             <p style={{ fontSize: '16px', lineHeight: 1.65 }}>
-              Nueve líneas, cada una con sus accesorios. Toca una para ir directo a ella.
+              Ocho líneas, cada una con sus accesorios. Toque una para ir directo a ella.
             </p>
           </div>
           <div className="mapa-grid">
@@ -430,8 +405,8 @@ export default async function ProductosPage() {
 
         <div className="grid-cols-cta" style={{ marginTop: '48px', background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿No sabes qué sistema necesitas?</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Visitamos tu espacio sin costo y te asesoramos personalmente.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿No sabe qué sistema necesita?</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Visitamos su espacio sin costo y le asesoramos personalmente.</p>
           </div>
           <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
             Solicitar asesoría gratuita <ArrowRight size={14} />

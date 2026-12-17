@@ -259,7 +259,7 @@ export default async function SheerElegancePage() {
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
             <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>También disponible con motorización</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Controla tus Sheer Elegance desde la app o con voz.</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Controle sus Sheer Elegance desde la app o con voz.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href="/productos/motorizacion" className="btn-secondary" style={{ fontSize: '15px', padding: '11px 22px' }}>

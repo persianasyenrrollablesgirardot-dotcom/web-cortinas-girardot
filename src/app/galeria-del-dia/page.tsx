@@ -25,7 +25,7 @@ export default async function GaleriaDelDiaPage() {
 
         {dias.length === 0 && (
           <div className="card-glass" style={{ padding: '28px', textAlign: 'center', color: 'var(--text-3)' }}>
-            Hoy todavía no hay publicación. Vuelve mañana o <Link href="/productos" style={{ color: 'var(--gold-dark)' }}>mira el portafolio</Link>.
+            Hoy todavía no hay publicación. Vuelva mañana o <Link href="/productos" style={{ color: 'var(--gold-dark)' }}>mire el portafolio</Link>.
           </div>
         )}
 

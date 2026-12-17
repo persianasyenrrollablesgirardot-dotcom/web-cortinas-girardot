@@ -71,15 +71,15 @@ const consejosInstalacion = [
   },
   {
     titulo: 'Encolar por tiras',
-    desc: 'Recuerda encolar solo el área de pared que cubrirá la tira que vas a colocar. No encoles toda la pared de una vez.',
+    desc: 'Recuerde encolar solo el área de pared que cubrirá la tira que va a colocar. No encole toda la pared de una vez.',
   },
   {
     titulo: 'Limpieza sin químicos',
-    desc: 'No utilices detergentes. Pueden quitar las tintas del diseño. Usa una esponja o un paño húmedo para limpiar manchas suavemente.',
+    desc: 'No utilice detergentes. Pueden quitar las tintas del diseño. Use una esponja o un paño húmedo para limpiar manchas suavemente.',
   },
   {
     titulo: 'Muestra física',
-    desc: 'Los colores digitales pueden variar de la muestra física. Solicita siempre la muestra antes de elegir la referencia definitiva.',
+    desc: 'Los colores digitales pueden variar de la muestra física. Solicite siempre la muestra antes de elegir la referencia definitiva.',
   },
 ]
 
@@ -234,15 +234,15 @@ export default async function PapelPage() {
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.65 }}>
             <strong style={{ color: 'var(--gold)' }}>Fichas técnicas por referencia:</strong>{' '}
             Cada diseño cuenta con su propia ficha técnica disponible en el catálogo oficial Safra Living.
-            Te la mostramos en la visita de asesoría para que puedas elegir con toda la información: resistencia, aplicación recomendada, método de instalación y cuidados específicos.
+            Se la mostramos en la visita de asesoría para que pueda elegir con toda la información: resistencia, aplicación recomendada, método de instalación y cuidados específicos.
           </p>
         </div>
 
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>Conoce las colecciones en detalle</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Te llevamos el catálogo completo con fichas técnicas y muestras físicas — visita sin costo.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>Conozca las colecciones en detalle</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Le llevamos el catálogo completo con fichas técnicas y muestras físicas — visita sin costo.</p>
           </div>
           <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
             Solicitar asesoría <ArrowRight size={14} />

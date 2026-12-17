@@ -66,12 +66,12 @@ const ventajas = [
   {
     Icon: Smartphone,
     titulo: 'Control remoto por RF',
-    desc: 'Abre y cierra tus cortinas o paneles desde cualquier punto del espacio con el control de radiofrecuencia incluido.',
+    desc: 'Abra y cierre sus cortinas o paneles desde cualquier punto del espacio con el control de radiofrecuencia incluido.',
   },
   {
     Icon: Wifi,
     titulo: 'Compatible con domótica',
-    desc: 'Se puede integrar con sistemas de automatización del hogar. Consulta disponibilidad de módulos Wi-Fi con tu asesor.',
+    desc: 'Se puede integrar con sistemas de automatización del hogar. Consulte disponibilidad de módulos Wi-Fi con su asesor.',
   },
   {
     Icon: Zap,
@@ -213,7 +213,7 @@ export default async function RielMotorPage() {
         {/* Nota */}
         <div style={{ padding: '18px 24px', borderRadius: '12px', background: 'rgba(184,145,42,0.05)', border: '1px solid rgba(184,145,42,0.15)', marginBottom: '32px' }}>
           <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.7 }}>
-            Para configuraciones de domótica Wi-Fi o Zigbee, consulta disponibilidad con tu asesor.
+            Para configuraciones de domótica Wi-Fi o Zigbee, consulte disponibilidad con su asesor.
             El sistema de riel motor incluye todos los componentes de la estructura mecánica y el motor. Las telas no están incluidas.
           </p>
         </div>

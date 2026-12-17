@@ -70,7 +70,7 @@ const features = [
   { Icon: Smartphone, t: 'App Tuya',          d: 'Controla desde cualquier lugar. iOS y Android. Sin límite de distancia.' },
   { Icon: Mic,        t: 'Control por voz',   d: 'Compatible con Alexa y Google Assistant por la app Tuya.' },
   { Icon: Sun,        t: 'Sensor de luz',     d: 'Apertura y cierre automáticos según la intensidad solar exterior.' },
-  { Icon: Clock,      t: 'Temporizadores',    d: 'Programa horarios diarios: abre al amanecer, cierra al anochecer.' },
+  { Icon: Clock,      t: 'Temporizadores',    d: 'Programe horarios diarios: abre al amanecer, cierra al anochecer.' },
   { Icon: Wifi,       t: 'Wi-Fi integrado',   d: 'Sin hub adicional. Conexión directa Wifi + Radiofrecuencia al sistema.' },
   { Icon: Home,       t: 'Módulo Broadlink',  d: 'Integración domótica avanzada para escenas y rutinas del hogar inteligente.' },
 ]
@@ -122,10 +122,10 @@ export default async function MotorizacionPage() {
           <div>
             <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Motorización & Domótica</span>
             <h1 style={{ fontSize: 'clamp(30px, 4vw, 48px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '16px' }}>
-              Tu hogar, <span className="text-gold-gradient">inteligente</span>
+              Su hogar, <span className="text-gold-gradient">inteligente</span>
             </h1>
             <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7, marginBottom: '16px' }}>
-              Motores tubulares y de panel con Wi-Fi integrado. Control por <strong>App Tuya</strong>, radiofrecuencia, voz o sensores automáticos. Sin hub adicional — conexión directa a tu red.
+              Motores tubulares y de panel con Wi-Fi integrado. Control por <strong>App Tuya</strong>, radiofrecuencia, voz o sensores automáticos. Sin hub adicional — conexión directa a su red.
             </p>
             <div style={{ display: 'flex', gap: '7px', marginBottom: '24px', flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
@@ -259,7 +259,7 @@ export default async function MotorizacionPage() {
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
             <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Listo para un hogar inteligente?</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Cotizamos la motorización junto con tus persianas en una sola visita.</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Cotizamos la motorización junto con sus persianas en una sola visita.</p>
           </div>
           <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
             Solicitar cotización <ArrowRight size={14} />

@@ -115,7 +115,6 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
     { title: 'Papel Colgadura',sub: 'Safra Living',             href: '/productos/papel',       tag: 'Decoración',         img: p['papel']          || null },
     { title: 'Lienzo',         sub: 'Arte digital',             href: '/productos/lienzo',      tag: '4 formatos',         img: p['lienzo']         || '/safra/lienzo/lienzo-trigo.jpg' },
     { title: 'Pérgolas',       sub: 'Lona AcrySun · Exterior',  href: '/productos/pergolas',    tag: 'Exteriores',         img: p['pergolas']       || '/safra/pergolas/pergola-palomino.jpg' },
-    { title: 'Muebles de exterior', sub: 'Mimbre · ratán · asoleadoras', href: '/exteriores/mobiliario', tag: 'Línea nueva',   img: p['mobiliario']     || '/mobiliario-exterior/ratan-sintetico.jpg' },
     { title: 'Estampados',     sub: '+400 diseños · 7 temas',   href: '/productos/estampados',  tag: 'Personalizado',      img: p['estampados']     || '/safra/estampados/estampado-flower.jpg' },
   ]
 
@@ -150,7 +149,7 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                 style={{ fontSize: 'clamp(42px, 5.5vw, 76px)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.03em', color: '#111827' }}
               >
                 Control total <br />
-                <span className="text-gold-gradient">desde tu celular</span>
+                <span className="text-gold-gradient">desde su celular</span>
               </motion.h1>
 
               <motion.p
@@ -162,7 +161,7 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
 
               <motion.div variants={fadeUp} style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'center' }}>
                 <Link href="/cotizar" className="btn-primary" style={{ padding: '16px 32px', fontSize: '16px', borderRadius: '16px', boxShadow: '0 10px 25px rgba(184,145,42,0.3)' }}>
-                  Configurar tu espacio <ArrowRight size={16} />
+                  Configurar su espacio <ArrowRight size={16} />
                 </Link>
                 <Link href="/productos" className="btn-secondary" style={{ padding: '16px 32px', fontSize: '16px', borderRadius: '16px', background: '#FFFFFF', borderColor: 'var(--border)', color: 'var(--text)' }}>
                   Explorar tecnología
@@ -411,7 +410,7 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                 Motorización<br /><span className="text-gold-gradient">inteligente</span>
               </h2>
               <p style={{ fontSize: '16px', color: 'var(--text-2)', lineHeight: 1.75, marginBottom: '28px' }}>
-                Controla todas tus persianas desde el teléfono, con voz o con sensores automáticos según la luz del sol. Compatible con Alexa y Google Home por la app Tuya.
+                Controle todas sus persianas desde el teléfono, con voz o con sensores automáticos según la luz del sol. Compatible con Alexa y Google Home por la app Tuya.
               </p>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '32px' }}>
                 {['Alexa', 'Google Home', 'App Tuya'].map((e) => (
@@ -531,10 +530,10 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
               <div>
                 <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Cotización gratuita</span>
                 <h2 style={{ fontSize: 'clamp(22px, 3.5vw, 40px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '10px' }}>
-                  ¿Listo para transformar <span className="text-gold-gradient">tu espacio?</span>
+                  ¿Listo para transformar <span className="text-gold-gradient">su espacio?</span>
                 </h2>
                 <p style={{ fontSize: '16px', color: 'var(--text-3)', lineHeight: 1.65 }}>
-                  Visitamos tu hogar, tomamos medidas y te entregamos la cotización sin ningún costo. Respondemos el mismo día en horario de atención.
+                  Visitamos su hogar, tomamos medidas y le entregamos la cotización sin ningún costo. Respondemos el mismo día en horario de atención.
                 </p>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: '180px' }}>

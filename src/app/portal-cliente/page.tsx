@@ -13,8 +13,8 @@ export default async function PortalClientePage() {
           Portal del <span className="gold-text font-semibold">Cliente</span>
         </h1>
         <p className="text-[#555] leading-relaxed mb-8">
-          Aquí podrás consultar el estado de tu pedido, garantías activas,
-          próximos mantenimientos y toda la documentación de tu instalación.
+          Aquí podrá consultar el estado de su pedido, garantías activas,
+          próximos mantenimientos y toda la documentación de su instalación.
         </p>
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-[#555] hover:text-[#c9a96e] transition-colors">
           <ArrowLeft className="w-4 h-4" /> Volver al inicio

@@ -143,10 +143,10 @@ export default async function EstampadosPage() {
               Diseño único en <span className="text-gold-gradient">cada persiana</span>
             </h2>
             <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7, marginBottom: '16px' }}>
-              Convierte cualquier persiana enrollable en una obra de arte personalizada. Selecciona uno de los más de 400 diseños del catálogo —o trae tu propia imagen— e imprimimos directamente sobre la tela con tecnología de alta resolución.
+              Convierta cualquier persiana enrollable en una obra de arte personalizada. Seleccione uno de los más de 400 diseños del catálogo —o traiga su propia imagen— e imprimimos directamente sobre la tela con tecnología de alta resolución.
             </p>
             <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.65, marginBottom: '24px' }}>
-              Diseños licenciados de 123RF y Shutterstock. Disponible sobre tela Blackout, Screen o Traslúcida. Cotiza indicando el código del diseño elegido.
+              Diseños licenciados de 123RF y Shutterstock. Disponible sobre tela Blackout, Screen o Traslúcida. Cotice indicando el código del diseño elegido.
             </p>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
               Cotizar con mi diseño <ArrowRight size={14} />
@@ -211,10 +211,10 @@ export default async function EstampadosPage() {
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', marginBottom: '64px' }}>
           {[
-            { n: '01', t: 'Elige el diseño',     d: 'Navega las 7 categorías y anota el código del diseño que más te gusta.' },
-            { n: '02', t: 'Solicita cotización', d: 'Escríbenos por WhatsApp o usa el formulario indicando código y medidas.' },
-            { n: '03', t: 'Fabricación HD',       d: 'Imprimimos tu diseño en alta resolución sobre la tela base seleccionada.' },
-            { n: '04', t: 'Instalación incluida', d: 'Nuestro equipo instala la persiana en tu espacio profesionalmente.' },
+            { n: '01', t: 'Elija el diseño',     d: 'Navegue las 7 categorías y anote el código del diseño que más le gusta.' },
+            { n: '02', t: 'Solicite cotización', d: 'Escríbanos por WhatsApp o use el formulario indicando código y medidas.' },
+            { n: '03', t: 'Fabricación HD',       d: 'Imprimimos su diseño en alta resolución sobre la tela base seleccionada.' },
+            { n: '04', t: 'Instalación incluida', d: 'Nuestro equipo instala la persiana en su espacio profesionalmente.' },
           ].map((paso) => (
             <div key={paso.n} className="card-glass" style={{ padding: '22px 24px' }}>
               <p style={{ fontSize: '28px', fontWeight: 700, color: 'rgba(201,169,110,0.25)', lineHeight: 1, marginBottom: '10px', fontVariantNumeric: 'tabular-nums' }}>{paso.n}</p>
@@ -234,7 +234,7 @@ export default async function EstampadosPage() {
               7 categorías · <span className="text-gold-gradient">+400 diseños disponibles</span>
             </h2>
             <p style={{ fontSize: '15px', color: 'var(--text-3)', maxWidth: '600px' }}>
-              Cada diseño tiene un código único. Al cotizar, indícanos el código y la tela base que prefieres.
+              Cada diseño tiene un código único. Al cotizar, indíquenos el código y la tela base que prefiere.
             </p>
           </div>
 
@@ -309,10 +309,10 @@ export default async function EstampadosPage() {
         <div style={{ marginTop: '64px', marginBottom: '44px' }} className="card-glass">
           <div style={{ padding: '28px 36px', display: 'grid', gridTemplateColumns: '1fr auto', gap: '24px', alignItems: 'center', flexWrap: 'wrap' }}>
             <div>
-              <p style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '6px' }}>¿Tienes tu propia imagen?</p>
+              <p style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '6px' }}>¿Tiene su propia imagen?</p>
               <h3 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text)', marginBottom: '8px', lineHeight: 1.2 }}>Estampado con diseño personalizado</h3>
               <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.65 }}>
-                Puedes enviarnos tu propia imagen o vector en alta resolución y la imprimimos en tu persiana. Ideal para proyectos corporativos, branding, arte propio o fotografías personales. Consulta con tu asesor las condiciones de archivo.
+                Puede enviarnos su propia imagen o vector en alta resolución y la imprimimos en su persiana. Ideal para proyectos corporativos, branding, arte propio o fotografías personales. Consulte con su asesor las condiciones de archivo.
               </p>
             </div>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '14px', padding: '10px 20px', whiteSpace: 'nowrap' }}>
@@ -324,8 +324,8 @@ export default async function EstampadosPage() {
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Ya elegiste tu diseño?</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Indícanos el código, las medidas y la tela base — te cotizamos de inmediato.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Ya eligió su diseño?</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Indíquenos el código, las medidas y la tela base — le cotizamos de inmediato.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>

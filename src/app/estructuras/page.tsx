@@ -149,7 +149,7 @@ export default function EstructurasPage() {
         </div>
 
         {/* Entregables */}
-        <Kicker>Lo que recibes con la obra</Kicker>
+        <Kicker>Lo que recibe con la obra</Kicker>
         <div className="grid-cols-2" style={{ marginBottom: '56px' }}>
           {entregables.map((x, i) => (
             <div key={x} className="card-glass" style={{ padding: '14px 20px', display: 'grid', gridTemplateColumns: '28px 1fr', gap: '12px', alignItems: 'center' }}>
@@ -162,7 +162,7 @@ export default function EstructurasPage() {
         {/* CTA */}
         <div className="grid-cols-cta" style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Tienes planos o solo la idea?</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Tiene planos o solo la idea?</p>
             <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Con cualquiera de las dos empezamos: visita técnica, alcance y presupuesto por etapas.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>

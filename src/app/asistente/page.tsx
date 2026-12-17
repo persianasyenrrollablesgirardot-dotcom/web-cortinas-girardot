@@ -13,8 +13,8 @@ export default async function AsistentePage() {
           Asistente <span className="gold-text font-semibold">IA</span>
         </h1>
         <p className="text-[#555] leading-relaxed mb-8">
-          Próximamente tendrás acceso a nuestro asistente inteligente que responde
-          todas tus dudas sobre cortinas, medidas, instalación y precios en tiempo real.
+          Próximamente tendrá acceso a nuestro asistente inteligente que responde
+          todas sus dudas sobre cortinas, medidas, instalación y precios en tiempo real.
         </p>
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-[#555] hover:text-[#c9a96e] transition-colors">
           <ArrowLeft className="w-4 h-4" /> Volver al inicio

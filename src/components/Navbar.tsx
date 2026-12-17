@@ -17,7 +17,7 @@ const submenuGrupos = [
       { href: '/productos/verticales',     label: 'Vertical · Grandes ventanales', sub: 'Hasta 6,0 m de ancho' },
       { href: '/productos/panel',          label: 'Panel japonés · Puertas corredizas', sub: 'Panel · Panel Dúo' },
       { href: '/productos/cortina',        label: 'Cortinas · Colección 2026', sub: 'Luxury · Brisá · LaMar' },
-      { href: '/productos/estampados',     label: 'Persianas estampadas · Tu diseño', sub: '+400 diseños o tu propia imagen' },
+      { href: '/productos/estampados',     label: 'Persianas estampadas · Su diseño', sub: '+400 diseños o su propia imagen' },
     ],
   },
   {
@@ -31,7 +31,6 @@ const submenuGrupos = [
     titulo: 'Repuestos & Rieles · Accesorios de persianas',
     items: [
       { href: '/productos/accesorios-pel', label: 'Repuestos de persianas', sub: '259 referencias · 11 sistemas' },
-      { href: '/productos/riel-panel',     label: 'Riel para panel japonés', sub: '4 · 5 · 6 · 7 vías · por metro' },
       { href: '/productos/riel-cortina',   label: 'Riel para cortina',    sub: 'Super · Pesado · Luxury · Flexi' },
     ],
   },
@@ -63,12 +62,6 @@ const submenuGrupos = [
       { href: '/productos/pergolas',             label: 'Pérgola de lona · Palillería', sub: 'Paredón · Lobby · Doble Lobby' },
       { href: '/productos/accesorios-toldos',    label: 'Repuestos de toldo',  sub: 'Brazos · motores · lonas' },
       { href: '/productos/accesorios-pergolas',  label: 'Repuestos de pérgola de lona',  sub: 'Tubos · bridas · poleas' },
-    ],
-  },
-  {
-    titulo: 'Mobiliario de exterior · Terraza y piscina',
-    items: [
-      { href: '/exteriores/mobiliario',    label: 'Muebles de exterior', sub: 'Mimbre · ratán sintético · cordón náutico · asoleadoras · madera maciza' },
     ],
   },
   {

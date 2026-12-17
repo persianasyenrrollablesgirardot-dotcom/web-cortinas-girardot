@@ -21,11 +21,10 @@ const clima = [
 ]
 
 const safra = [
-  { href: '/productos/pergolas',    t: 'Pérgola de lona retráctil',       d: 'Aluminio + lona Acrysun. Sombra que se recoge cuando quieres el cielo.', tag: 'Safra' },
+  { href: '/productos/pergolas',    t: 'Pérgola de lona retráctil',       d: 'Aluminio + lona Acrysun. Sombra que se recoge cuando quiere el cielo.', tag: 'Safra' },
   { href: '/productos/toldo-romano', t: 'Toldo romano corredizo',          d: 'Tela Solar Screen de exterior, manual o motorizado.', tag: 'Safra' },
   { href: '/productos/enrollables',  t: 'Cortina screen de exterior',      d: 'Cierra el lado de la pérgola contra sol y miradas sin perder la brisa.', tag: 'Safra' },
   { href: '/productos/motorizacion', t: 'Motorización y domótica',         d: 'Lonas, toldos y bioclimática con control desde el celular.', tag: 'Safra' },
-  { href: '/exteriores/mobiliario',  t: 'Mobiliario de exterior',          d: 'Mimbre, ratán sintético, cordón náutico, asoleadoras y mesas de madera maciza.', tag: 'Línea nueva' },
 ]
 
 export default function ExterioresPage() {
@@ -66,9 +65,9 @@ export default function ExterioresPage() {
 
         {/* Problemas → soluciones */}
         <div id="problemas" style={{ scrollMarginTop: '110px', marginBottom: '16px' }}>
-          <p style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>Empieza por lo que te molesta</p>
+          <p style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>Empiece por lo que le molesta</p>
           <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '8px' }}>Cinco espacios, <span className="text-gold-gradient">{sistemas.length} soluciones</span></h2>
-          <p style={{ fontSize: '15px', color: 'var(--text-2)', maxWidth: '640px' }}>Todas en acero estructural, con anclaje elegido según tu piso y prueba de agua antes de entregar. Cada una tiene ficha técnica.</p>
+          <p style={{ fontSize: '15px', color: 'var(--text-2)', maxWidth: '640px' }}>Todas en acero estructural, con anclaje elegido según su piso y prueba de agua antes de entregar. Cada una tiene ficha técnica.</p>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: '64px' }}>
@@ -135,7 +134,7 @@ export default function ExterioresPage() {
         </div>
         <div className="pg-grid-3" style={{ marginBottom: '64px' }}>
           {[
-            { t: 'Casa de descanso y condominio', d: 'Decides desde Bogotá: render en tu espacio, avances por WhatsApp y acta de entrega con fotos. Terraza, piscina y BBQ usables el fin de semana.' },
+            { t: 'Casa de descanso y condominio', d: 'Decide desde Bogotá: render en su espacio, avances por WhatsApp y acta de entrega con fotos. Terraza, piscina y BBQ usables el fin de semana.' },
             { t: 'Vivienda local y conjuntos', d: 'Carport, cubierta de terraza, marquesina. Gestionamos el permiso de copropiedad y respetamos la impermeabilización.' },
             { t: 'Restaurantes, hoteles y comercio', d: 'Sombra grande, corredores, cerramientos. Proyectos a medida con cálculo estructural cuando la luz lo exige.' },
           ].map((x) => (
@@ -150,7 +149,7 @@ export default function ExterioresPage() {
         {/* CTA */}
         <div className="grid-cols-cta" style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>Cuéntanos qué te molesta del espacio y qué piso tiene.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>Cuéntenos qué le molesta del espacio y qué piso tiene.</p>
             <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Con eso definimos sistema y anclaje. Visita, render y cotización sin costo.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>

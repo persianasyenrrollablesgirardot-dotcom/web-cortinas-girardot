@@ -177,8 +177,8 @@ export default async function AccesoriosPergolasPage() {
         }}>
           <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.7 }}>
             <strong style={{ color: 'var(--text)' }}>Instalación profesional incluida.</strong>{' '}
-            Todos los accesorios e insumos listados se suministran con la instalación de tu pérgola.
-            Si necesitas repuestos o instalaciones adicionales, consúltanos directamente.
+            Todos los accesorios e insumos listados se suministran con la instalación de su pérgola.
+            Si necesita repuestos o instalaciones adicionales, consúltenos directamente.
           </p>
         </div>
 

@@ -457,7 +457,7 @@ export default async function AccesoriosPelPage() {
           <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.7 }}>
             <strong style={{ color: 'var(--text)' }}>Instalación y suministro profesional.</strong>{' '}
             Todos los accesorios e insumos se suministran con instalación incluida.
-            Para repuestos o referencias específicas, consúltanos directamente.
+            Para repuestos o referencias específicas, consúltenos directamente.
           </p>
         </div>
 

@@ -105,7 +105,7 @@ export default function MobiliarioExteriorPage() {
           <div style={{ position: 'relative', padding: 'clamp(28px, 5vw, 56px)', maxWidth: '680px' }}>
             <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Línea nueva</span>
             <h1 style={{ fontSize: 'clamp(28px, 4.2vw, 48px)', fontWeight: 300, lineHeight: 1.08, color: '#EEF2FF', marginBottom: '14px' }}>
-              Ya diste la sombra.<br /><span className="text-gold-gradient" style={{ fontWeight: 500 }}>¿Dónde se sienta tu cliente?</span>
+              Ya dio la sombra.<br /><span className="text-gold-gradient" style={{ fontWeight: 500 }}>¿Dónde se sienta su cliente?</span>
             </h1>
             <p style={{ fontSize: '16px', color: 'rgba(238,242,255,0.7)', lineHeight: 1.65, marginBottom: '22px' }}>
               La pérgola resuelve el sol y la lluvia. Esta es la pieza que falta: mobiliario para la misma terraza, la misma piscina, la misma finca — mimbre natural, ratán sintético, cordón náutico, asoleadoras y madera maciza con base metálica.

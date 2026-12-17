@@ -133,7 +133,7 @@ export default async function RomanaPage() {
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
             <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Tradicional o Top Down?</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Te mostramos ambas opciones en tu espacio — asesoría gratuita.</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Le mostramos ambas opciones en su espacio — asesoría gratuita.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>

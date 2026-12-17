@@ -68,11 +68,11 @@ const fichaTecnica = [
 const usos = [
   {
     titulo: 'Instaladores y talleres',
-    desc: 'Compra el riel armado por metro y confecciona el panel en tu propio taller. Sin demoras en la estructura mecánica.',
+    desc: 'Compre el riel armado por metro y confeccione el panel en su propio taller. Sin demoras en la estructura mecánica.',
   },
   {
     titulo: 'Diseñadores de interiores',
-    desc: 'Especifica el sistema de rieles exacto según el proyecto. El riel se entrega listo para montar.',
+    desc: 'Especifique el sistema de rieles exacto según el proyecto. El riel se entrega listo para montar.',
   },
   {
     titulo: 'Reposición de rieles',
@@ -80,7 +80,7 @@ const usos = [
   },
   {
     titulo: 'Proyectos por etapas',
-    desc: 'Instala el riel hoy y agrega los paneles de tela cuando el proyecto lo requiera. El riel permanece listo.',
+    desc: 'Instale el riel hoy y agregue los paneles de tela cuando el proyecto lo requiera. El riel permanece listo.',
   },
 ]
 
@@ -190,7 +190,7 @@ export default async function RielPanelPage() {
         {/* Nota */}
         <div style={{ padding: '18px 24px', borderRadius: '12px', background: 'rgba(184,145,42,0.05)', border: '1px solid rgba(184,145,42,0.15)', marginBottom: '32px' }}>
           <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.7 }}>
-            Consulta disponibilidad de longitudes y configuraciones con tu asesor.
+            Consulte disponibilidad de longitudes y configuraciones con su asesor.
           </p>
         </div>
 

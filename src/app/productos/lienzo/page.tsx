@@ -73,7 +73,7 @@ export default async function LienzoPage() {
         {/* Intro */}
         <div style={{ maxWidth: '720px', marginBottom: '48px' }}>
           <p style={{ fontSize: '16px', color: 'var(--text-2)', lineHeight: 1.75 }}>
-            Arte e inspiración en lienzos, estampados con <strong>tecnología de impresión digital</strong>. Con ella podrás lograr espacios de última tendencia, siendo fieles a tu buen estilo y gusto. Los cuatro formatos están diseñados para combinarse en composiciones de galería.
+            Arte e inspiración en lienzos, estampados con <strong>tecnología de impresión digital</strong>. Con ella podrá lograr espacios de última tendencia, siendo fieles a su buen estilo y gusto. Los cuatro formatos están diseñados para combinarse en composiciones de galería.
           </p>
         </div>
 
@@ -130,7 +130,7 @@ export default async function LienzoPage() {
         {/* Muestras de tela Screen Lienzo */}
         <div style={{ borderTop: '1px solid var(--border)', paddingTop: '36px', marginBottom: '36px' }}>
           <p style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '4px' }}>Telas base disponibles</p>
-          <p style={{ fontSize: '14px', color: 'var(--text-3)', marginBottom: '20px' }}>Los lienzos se imprimen sobre base Screen o Blackout — elige la tela según tu necesidad de luz</p>
+          <p style={{ fontSize: '14px', color: 'var(--text-3)', marginBottom: '20px' }}>Los lienzos se imprimen sobre base Screen o Blackout — elija la tela según su necesidad de luz</p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             {[
               { src: '/safra/lienzo/lienzo-trigo.jpg',  nombre: 'Screen Lienzo',  sub: 'Color Trigo · Traslúcido · Textura tejido natural' },
@@ -152,8 +152,8 @@ export default async function LienzoPage() {
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>Encuentra el arte ideal para tu espacio</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Te mostramos el catálogo completo y diseñamos la composición de galería perfecta.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>Encuentre el arte ideal para su espacio</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Le mostramos el catálogo completo y diseñamos la composición de galería perfecta.</p>
           </div>
           <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
             Solicitar asesoría <ArrowRight size={14} />

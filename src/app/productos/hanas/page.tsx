@@ -160,7 +160,7 @@ export default async function HanasPage() {
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
             <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Fantasía o Royal?</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Te mostramos ambas colecciones y seleccionamos el color ideal.</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Le mostramos ambas colecciones y seleccionamos el color ideal.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href="/productos/motorizacion" className="btn-secondary" style={{ fontSize: '15px', padding: '11px 22px' }}>

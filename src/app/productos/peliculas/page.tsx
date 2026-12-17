@@ -68,7 +68,7 @@ export default async function PeliculasPage() {
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 52px' }}>
             <span className="badge" style={{ marginBottom: '14px', display: 'inline-flex', alignSelf: 'flex-start' }}>Películas HAVERKAMP</span>
             <h1 style={{ fontSize: 'clamp(22px, 3vw, 36px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF' }}>
-              Protección Solar y Seguridad <span className="text-gold-gradient">para tus vidrios</span>
+              Protección Solar y Seguridad <span className="text-gold-gradient">para sus vidrios</span>
             </h1>
             <p style={{ fontSize: '15px', color: 'rgba(238,242,255,0.7)', marginTop: '10px' }}>9 referencias · 4 capas de protección · Rollos 1.52 m y 1.82 m · 3% descuento por rollo</p>
           </div>
@@ -158,15 +158,15 @@ export default async function PeliculasPage() {
         {/* Nota corte */}
         <div className="surface" style={{ padding: '20px 28px', marginBottom: '36px', borderLeft: '3px solid var(--gold)' }}>
           <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.65 }}>
-            <strong style={{ color: 'var(--gold)' }}>Nota para pedidos por m²:</strong> El corte es <strong>transversal</strong>. Debes tener en cuenta el ancho del rollo (1.52 m o 1.82 m) al hacer el cálculo. El largo del corte se toma perpendicular al enrollado. Ejemplo: para una ventana de 1.20 m de alto y 0.90 m de ancho, necesitas 1.20 m lineal del rollo de 1.52 m.
+            <strong style={{ color: 'var(--gold)' }}>Nota para pedidos por m²:</strong> El corte es <strong>transversal</strong>. Debe tener en cuenta el ancho del rollo (1.52 m o 1.82 m) al hacer el cálculo. El largo del corte se toma perpendicular al enrollado. Ejemplo: para una ventana de 1.20 m de alto y 0.90 m de ancho, necesita 1.20 m lineal del rollo de 1.52 m.
           </p>
         </div>
 
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Solar o de seguridad? Te asesoramos</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Te ayudamos a elegir la referencia correcta para cada tipo de vidrio.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Solar o de seguridad? Le asesoramos</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Le ayudamos a elegir la referencia correcta para cada tipo de vidrio.</p>
           </div>
           <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
             Solicitar cotización <ArrowRight size={14} />

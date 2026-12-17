@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const proceso = [
   { n: '01', t: 'Visita y medición',        d: 'Piso (placa maciza, losa aligerada o jardín), muros, desagüe y acceso. La pendiente se define desde el primer día.' },
-  { n: '02', t: 'Diseño y despiece',        d: 'Render en tu espacio, lista de perfiles con pesos y cotización cerrada. Nada se corta sin tu aprobación.' },
+  { n: '02', t: 'Diseño y despiece',        d: 'Render en su espacio, lista de perfiles con pesos y cotización cerrada. Nada se corta sin su aprobación.' },
   { n: '03', t: 'Fabricación en taller',    d: 'Corte, armado a escuadra y soldadura por módulos. Tubos tapados. Anticorrosivo el mismo día.' },
   { n: '04', t: 'Anclaje',                  d: 'Perforación, limpieza del hueco y anclaje químico o expansivo según el piso. Sello y reposición de la impermeabilización.' },
   { n: '05', t: 'Montaje y techo',          d: 'Columnas, vigas y correas aplomadas. Policarbonato con la cara UV arriba, holguras de dilatación y cintas de sellado.' },
@@ -21,7 +21,7 @@ const proceso = [
 const faq = [
   { q: '¿Necesito permiso del conjunto?', a: 'Casi siempre sí, para cualquier estructura fija en terraza o zona común. Lo pedimos antes de fabricar, no después.' },
   { q: '¿Se puede anclar en una terraza impermeabilizada?', a: 'Sí. Preferimos muros y vigas; sobre la placa usamos anclaje químico, sello elastomérico bajo la platina y reponemos la impermeabilización alrededor de cada pie.' },
-  { q: '¿Aguanta granizo y aguaceros?', a: 'Con policarbonato de 6–8 mm sobre correas a la distancia del fabricante, pendiente de 5° o más y canal amplia, sí. La prueba de agua se hace delante de ti.' },
+  { q: '¿Aguanta granizo y aguaceros?', a: 'Con policarbonato de 6–8 mm sobre correas a la distancia del fabricante, pendiente de 5° o más y canal amplia, sí. La prueba de agua se hace delante de usted.' },
   { q: '¿Cuánto tarda?', a: `Lo definimos en la visita según el tamaño y el acabado: la pintura electrostática suma días de horno. En la cotización queda la fecha por escrito.` },
   { q: '¿Qué mantenimiento necesita?', a: 'Lavar techo y canal dos veces al año con agua y jabón neutro. Revisar la pintura una vez al año en uniones y pies de columna.' },
 ]
@@ -61,7 +61,7 @@ export default function PergolasMetalicasPage() {
             Sombra y techo <span className="text-gold-gradient">para el sol de Girardot</span>
           </h1>
           <p style={{ fontSize: '16px', color: 'var(--text-2)', lineHeight: 1.7 }}>
-            {sistemas.length} sistemas ordenados por el espacio que resuelven: la terraza a las dos de la tarde, el aguacero de las cuatro, el carro al sol, la fachada al poniente, el piso que quema. Misma forma de hacerlos: acero estructural, anclaje elegido según tu piso y prueba de agua antes de entregar.
+            {sistemas.length} sistemas ordenados por el espacio que resuelven: la terraza a las dos de la tarde, el aguacero de las cuatro, el carro al sol, la fachada al poniente, el piso que quema. Misma forma de hacerlos: acero estructural, anclaje elegido según su piso y prueba de agua antes de entregar.
           </p>
         </div>
 
@@ -198,8 +198,8 @@ export default function PergolasMetalicasPage() {
         {/* CTA */}
         <div className="grid-cols-cta" style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿No sabes cuál sistema te sirve?</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Visitamos tu espacio, revisamos piso y muros, y te entregamos render y cotización sin costo.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿No sabe cuál sistema le sirve?</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Visitamos su espacio, revisamos piso y muros, y le entregamos render y cotización sin costo.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>
@@ -215,7 +215,7 @@ export default function PergolasMetalicasPage() {
         <div style={{ marginTop: '32px', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '12px' }}>
           <Link href="/productos/pergolas" style={{ textDecoration: 'none' }}>
             <div className="card-glass" style={{ padding: '20px 24px', borderRadius: '12px', cursor: 'pointer' }}>
-              <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '4px' }}>¿Prefieres recogerla?</p>
+              <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '4px' }}>¿Prefiere recogerla?</p>
               <p style={{ fontSize: '16px', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>Pérgola de lona retráctil →</p>
               <p style={{ fontSize: '13px', color: 'var(--text-3)' }}>Aluminio + lona Acrysun, manual o motorizada</p>
             </div>

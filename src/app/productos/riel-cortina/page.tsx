@@ -84,7 +84,7 @@ const usos = [
   },
   {
     titulo: 'Proyectos de renovación',
-    desc: 'Reemplaza solo la parte mecánica conservando la tela existente. Los rieles armados se suministran listos para instalar.',
+    desc: 'Reemplace solo la parte mecánica conservando la tela existente. Los rieles armados se suministran listos para instalar.',
   },
 ]
 

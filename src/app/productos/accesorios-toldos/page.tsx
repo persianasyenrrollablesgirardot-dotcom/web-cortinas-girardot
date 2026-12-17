@@ -279,8 +279,8 @@ export default async function AccesoriosToldosPage() {
         }}>
           <p style={{ fontSize: '14px', color: 'var(--text-2)', lineHeight: 1.7 }}>
             <strong style={{ color: 'var(--text)' }}>Instalación profesional incluida.</strong>{' '}
-            Todos los insumos y accesorios se suministran con la instalación de tu toldo.
-            Para repuestos o proyectos especiales, consúltanos directamente.
+            Todos los insumos y accesorios se suministran con la instalación de su toldo.
+            Para repuestos o proyectos especiales, consúltenos directamente.
           </p>
         </div>
 

@@ -68,9 +68,9 @@ const sistemasGrupos = [
 
 const beneficios = [
   { Icon: CheckCircle, t: 'Sin costo',        d: 'La cotización y visita de medición son completamente gratuitas.' },
-  { Icon: Clock,       t: 'Respuesta rápida', d: 'Te contactamos el mismo día en horario de atención.' },
-  { Icon: MapPin,      t: 'Visita a domicilio', d: 'Vamos a tu hogar u oficina en Girardot, Melgar y toda la zona.' },
-  { Icon: Phone,       t: 'Sin compromiso',   d: 'Recibes la cotización detallada. Tú decides sin presiones.' },
+  { Icon: Clock,       t: 'Respuesta rápida', d: 'Le contactamos el mismo día en horario de atención.' },
+  { Icon: MapPin,      t: 'Visita a domicilio', d: 'Vamos a su hogar u oficina en Girardot, Melgar y toda la zona.' },
+  { Icon: Phone,       t: 'Sin compromiso',   d: 'Recibe la cotización detallada. Usted decide sin presiones.' },
 ]
 
 export default async function CotizarPage({ searchParams }: { searchParams: Promise<{ sistema?: string }> }) {
@@ -87,10 +87,10 @@ export default async function CotizarPage({ searchParams }: { searchParams: Prom
         <div style={{ marginBottom: '48px', maxWidth: '560px' }}>
           <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Completamente gratis</span>
           <h1 style={{ fontSize: 'clamp(32px, 4.5vw, 52px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '14px' }}>
-            Solicita tu <span className="text-gold-gradient">cotización</span>
+            Solicite su <span className="text-gold-gradient">cotización</span>
           </h1>
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7 }}>
-            Completa el formulario y te contactamos el mismo día en horario de atención. Visitamos tu espacio, tomamos medidas y te entregamos la cotización sin ningún costo.
+            Complete el formulario y le contactamos el mismo día en horario de atención. Visitamos su espacio, tomamos medidas y le entregamos la cotización sin ningún costo.
           </p>
         </div>
 
@@ -110,7 +110,7 @@ export default async function CotizarPage({ searchParams }: { searchParams: Prom
             ))}
 
             <div style={{ marginTop: '8px', padding: '20px', background: 'rgba(37,211,102,0.06)', border: '1px solid rgba(37,211,102,0.15)', borderRadius: '12px' }}>
-              <p style={{ fontSize: '16px', color: '#22c55e', fontWeight: 600, marginBottom: '4px' }}>¿Prefieres WhatsApp?</p>
+              <p style={{ fontSize: '16px', color: '#22c55e', fontWeight: 600, marginBottom: '4px' }}>¿Prefiere WhatsApp?</p>
               <a href="https://wa.me/573202381865" target="_blank" rel="noopener noreferrer" style={{ fontSize: '15px', color: '#22c55e', fontWeight: 700, textDecoration: 'none' }}>
                 320 238 1865
               </a>

@@ -144,7 +144,7 @@ export default async function ToldoRomanoPage() {
             En movimiento
           </h2>
           <p style={{ fontSize: '14px', color: 'var(--text-3)', marginBottom: '20px' }}>
-            Mira el toldo romano corredizo en funcionamiento real.
+            Mire el toldo romano corredizo en funcionamiento real.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '10px' }}>
             {[
@@ -269,7 +269,7 @@ export default async function ToldoRomanoPage() {
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Cuánto espacio exterior necesitas cubrir?</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Cuánto espacio exterior necesita cubrir?</p>
             <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Medición gratuita y cotización sin compromiso en Girardot y la región.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>

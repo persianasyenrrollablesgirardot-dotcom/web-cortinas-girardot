@@ -56,11 +56,11 @@ export default function ContactoForm() {
     })
 
     if (r.guardada) {
-      setAviso('Listo, ya nos llegó tu mensaje. Te respondemos hoy mismo en horario de atención.')
+      setAviso('Listo, ya nos llegó su mensaje. Le respondemos hoy mismo en horario de atención.')
       setDatos({ nombre: '', whatsapp: '', ciudad: '', gestion: 'cotizacion', mensaje: '', empresa: '' })
     } else {
       // No se le muestra el motivo técnico: se le da la salida que sí funciona.
-      setAviso('No pudimos enviarlo desde aquí. Te abrimos WhatsApp para que nos escribas directo.')
+      setAviso('No pudimos enviarlo desde aquí. Le abrimos WhatsApp para que nos escriba directo.')
       abrirWhatsApp(
         `Hola, soy ${datos.nombre || 'un cliente'} de ${datos.ciudad || 'Girardot'}.\n${datos.mensaje}`,
       )
@@ -77,7 +77,7 @@ export default function ContactoForm() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
         <div>
           <label style={etiqueta}>Nombre</label>
-          <input type="text" name="nombre" required value={datos.nombre} onChange={cambiar} placeholder="Tu nombre" className="input" />
+          <input type="text" name="nombre" required value={datos.nombre} onChange={cambiar} placeholder="Su nombre" className="input" />
         </div>
         <div>
           <label style={etiqueta}>WhatsApp</label>
@@ -89,7 +89,7 @@ export default function ContactoForm() {
         <input type="text" name="ciudad" value={datos.ciudad} onChange={cambiar} placeholder="Girardot, Melgar..." className="input" />
       </div>
       <div>
-        <label style={etiqueta}>¿Qué necesitas?</label>
+        <label style={etiqueta}>¿Qué necesita?</label>
         <select name="gestion" value={datos.gestion} onChange={cambiar} className="input" style={{ appearance: 'none', background: 'var(--surface)' }}>
           {OPCIONES.map(o => <option key={o.valor} value={o.valor}>{o.texto}</option>)}
         </select>
@@ -120,7 +120,7 @@ export default function ContactoForm() {
       )}
 
       <p style={{ fontSize: '16px', color: 'var(--text-3)', textAlign: 'center' }}>
-        O escríbenos directamente al{' '}
+        O escríbanos directamente al{' '}
         <a href="https://wa.me/573202381865" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)', textDecoration: 'none' }}>
           320 238 1865
         </a>

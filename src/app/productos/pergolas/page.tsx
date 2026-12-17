@@ -256,7 +256,7 @@ export default async function PergolasPage() {
           <div className="card-glass" style={{ padding: '24px 32px' }}>
             <h4 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>Tejadillo en Aluminio</h4>
             <p style={{ fontSize: '14px', color: 'var(--text-3)', lineHeight: 1.6 }}>
-              20 cm de ancho × 2.44 m de largo. Se instala en el remate superior de la pérgola para mejorar la protección contra la lluvia y lograr un acabado arquitectónico superior. Consulta disponibilidad con tu asesor.
+              20 cm de ancho × 2.44 m de largo. Se instala en el remate superior de la pérgola para mejorar la protección contra la lluvia y lograr un acabado arquitectónico superior. Consulte disponibilidad con su asesor.
             </p>
           </div>
         </div>
@@ -383,8 +383,8 @@ export default async function PergolasPage() {
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Cuál tipo de pérgola y color necesitas?</p>
-            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Visitamos tu espacio, tomamos medidas y te entregamos cotización sin costo.</p>
+            <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>¿Cuál tipo de pérgola y color necesita?</p>
+            <p style={{ fontSize: '15px', color: 'var(--text-3)' }}>Visitamos su espacio, tomamos medidas y le entregamos cotización sin costo.</p>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href="/cotizar" className="btn-primary" style={{ fontSize: '15px', padding: '11px 22px' }}>

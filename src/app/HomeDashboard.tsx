@@ -66,19 +66,6 @@ const lineas: Linea[] = [
 
 const lineasMenores: Linea[] = [
   {
-    slug: 'mobiliario-exterior',
-    kicker: 'Línea nueva · terraza y piscina',
-    titulo: 'Muebles de exterior',
-    desc: 'Mimbre natural, ratán sintético, cordón náutico, asoleadoras y mesas de madera maciza.',
-    href: '/exteriores/mobiliario',
-    img: '/mobiliario-exterior/ratan-sintetico.jpg',
-    temas: [
-      { label: 'Ratán sintético', href: '/exteriores/mobiliario#ratan-sintetico' },
-      { label: 'Asoleadoras', href: '/exteriores/mobiliario#asoleadoras' },
-      { label: 'Mesas de tronco', href: '/exteriores/mobiliario#mesas-tronco' },
-    ],
-  },
-  {
     slug: 'divisiones-bano',
     kicker: 'Línea nueva · solo vidrio templado',
     titulo: 'Divisiones de baño',
@@ -193,7 +180,7 @@ export default function HomeDashboard({ cfg, dias = [] }: { cfg: ImagesConfig; d
             Bienvenido a <span className="text-gold-gradient">Fábrica de Cortinas Girardot</span>
           </h1>
           <p style={{ fontSize: 'clamp(16px, 1.4vw, 19px)', lineHeight: 1.6, maxWidth: '640px', margin: '0 auto 24px' }}>
-            Persianas, cortinas, pérgolas y estructuras metálicas. Fabricamos e instalamos para el clima cálido. Elige por dónde empezar.
+            Persianas, cortinas, pérgolas y estructuras metálicas. Fabricamos e instalamos para el clima cálido. Elija por dónde empezar.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '22px' }}>
             <Link href="/cotizar" className="btn-primary" style={{ padding: '14px 26px', borderRadius: '14px' }}>
@@ -254,9 +241,9 @@ export default function HomeDashboard({ cfg, dias = [] }: { cfg: ImagesConfig; d
           <div className="card-glass hd-cta">
             <div>
               <h3 style={{ fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text)', marginBottom: '6px' }}>
-                ¿No sabes cuál te sirve?
+                ¿No sabe cuál le sirve?
               </h3>
-              <p style={{ color: 'var(--text-2)', fontSize: '16px' }}>Cuéntanos el espacio y el problema. Te decimos qué sistema conviene y vamos a medir.</p>
+              <p style={{ color: 'var(--text-2)', fontSize: '16px' }}>Cuéntenos el espacio y el problema. Le decimos qué sistema conviene y vamos a medir.</p>
             </div>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: '14px 24px', borderRadius: '14px' }}>
