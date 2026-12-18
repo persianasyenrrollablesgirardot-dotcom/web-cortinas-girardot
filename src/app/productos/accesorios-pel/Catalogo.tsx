@@ -36,9 +36,9 @@ const cantidad = (n: number) => n === 1 ? '1 referencia' : n + ' referencias'
 
 function Tarjeta({ codigo, sistema }: { codigo: string, sistema: string }) {
   const p = repuestos[codigo]
-  const identificador = /^\d/.test(codigo) ? '#' + codigo : codigo
+  const identificador = 'Ref. ' + codigo
   return (
-    <article className={styles.card} data-codigo={codigo}>
+    <article className={styles.card} data-ref={codigo}>
       {p.img ? (
         <a className={styles.photo} href={p.img} target="_blank" rel="noopener noreferrer"
           aria-label={`Ampliar foto de ${p.nombre} · ${identificador}`}>
@@ -114,12 +114,10 @@ export default function Catalogo() {
   const compartir = sistema !== ''
   const grupos = sistemasAccesorios.filter(s => !sistema || s.id === sistema)
   const tokens = normalizar(texto).split(' ').filter(Boolean)
-  const codigoExacto = tokens.length === 1 && /^\d+$/.test(tokens[0]) && repuestos[tokens[0]]
   const resultados = grupos.map(s => {
     const codigos = compartir ? [...s.propios, ...s.compartidos] : s.propios
     const filtrados = codigos.filter(c => {
       if (funcion && repuestos[c].funcion !== funcion) return false
-      if (codigoExacto) return c.split(/\D+/).includes(tokens[0])
       if (!tokens.length) return true
       const clave = busqueda[c] + ' ' + normalizar(s.nombre + ' ' + colores(s.id, c).join(' '))
       return tokens.every(t => clave.includes(t))
@@ -133,7 +131,7 @@ export default function Catalogo() {
     <div ref={inicio} className={styles.catalog} id="catalogo">
       <div className={styles.filters} role="search" aria-label="Buscar repuestos">
         <label>Buscar repuesto
-          <input type="search" placeholder="Ej. control R8, rodachina o 40867" value={texto}
+          <input type="search" placeholder="Ej. control R8, rodachina o PG-120" value={texto}
             onChange={event => setTexto(event.target.value)} />
         </label>
         <label>Sistema
@@ -168,7 +166,7 @@ export default function Catalogo() {
       {n === 0 && (
         <div className={styles.empty}>
           <h2>Sin coincidencias</h2>
-          <p>Pruebe con el código de la pieza o quite uno de los filtros.</p>
+          <p>Pruebe con otra palabra o quite uno de los filtros.</p>
           <button type="button" onClick={limpiar}>Ver todos los repuestos</button>
         </div>
       )}

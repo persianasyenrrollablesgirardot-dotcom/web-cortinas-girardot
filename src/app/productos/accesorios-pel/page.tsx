@@ -23,7 +23,7 @@ export default function AccesoriosPelPage() {
           <div>
             <div className={styles.eyebrow}>{totalAccesorios} referencias · {totalSistemas} sistemas</div>
             <h1>Accesorios para <span>persianas</span></h1>
-            <p>Busque por nombre o código, o elija el sistema para comparar las piezas.</p>
+            <p>Busque por nombre o referencia, o elija el sistema para comparar las piezas.</p>
           </div>
           <Link className="btn-primary" href="/cotizar">Solicitar cotización <ArrowRight size={16} /></Link>
         </header>
