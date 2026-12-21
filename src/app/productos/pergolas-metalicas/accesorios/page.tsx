@@ -1,13 +1,13 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Star, Ban } from 'lucide-react'
 import { grupos, reglas, kit3x4 } from './accesorios'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
 
-export const metadata: Metadata = {
-  title: 'Accesorios y ferretería para pérgolas metálicas | Fábrica de Cortinas Girardot',
-  description:
-    'Catálogo técnico ilustrado: anclajes, platinas, pernos, autoperforantes, remaches, perfilería de policarbonato, teja, canal y bajante, selladores, acabado, eléctrico y complementos para pérgolas metálicas.',
-}
+const RUTA = '/productos/pergolas-metalicas/accesorios'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const totalItems = grupos.reduce((a, g) => a + g.items.length, 0)
 
@@ -16,21 +16,15 @@ export default function AccesoriosPergolasMetalicasPage() {
     <div className="page-top">
       <div className="container-site">
 
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '28px', fontSize: '13px', color: 'var(--text-3)', flexWrap: 'wrap' }}>
-          <Link href="/productos" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Productos</Link>
-          <span>/</span>
-          <Link href="/productos/pergolas-metalicas" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Pérgolas metálicas</Link>
-          <span>/</span>
-          <span style={{ color: 'var(--text-2)' }}>Accesorios y ferretería</span>
-        </div>
+        <Migas href={RUTA} style={{ marginBottom: '28px', fontSize: '13px' }} />
 
         {/* Header */}
         <div style={{ marginBottom: '28px', maxWidth: '760px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Catálogo técnico ilustrado</span>
-          <h1 style={{ fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '14px' }}>
-            Accesorios y ferretería para <span className="text-gold-gradient">pérgolas metálicas</span>
+          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.tag}</span>
+          <h1 style={{ fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '8px' }}>
+            {P.nombre}
           </h1>
+          <p className="text-gold-gradient" style={{ fontSize: 'clamp(17px, 2vw, 22px)', fontWeight: 500, lineHeight: 1.25, marginBottom: '16px' }}>{P.lema}</p>
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7 }}>
             {totalItems} referencias en {grupos.length} grupos: desde el chazo que sostiene la columna hasta el tornillo inoxidable de la tapa del perfil. Cada pieza con su imagen, para qué sirve, cómo se especifica y cuántas lleva una pérgola de 3 × 4 m.
           </p>

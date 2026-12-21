@@ -39,7 +39,7 @@ export const sistemasAccesorios: SistemaAccesorios[] = [
     compartidos: ["PG-140", "PG-142"],
   },
   {
-    id: "hanna", nombre: "Hanna",
+    id: "hanna", nombre: "Hanas",
     propios: ["PG-145", "PG-146", "PG-147", "PG-148", "PG-149", "PG-150", "PG-151", "PG-152", "PG-153", "PG-154", "PG-155", "PG-156", "PG-157", "PG-158", "PG-159"],
     compartidos: ["PG-012", "PG-144"],
   },

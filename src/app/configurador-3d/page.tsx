@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { Cpu, ArrowLeft } from 'lucide-react'
 
+// Página en desarrollo, sin enlace desde el sitio: no se le ofrece a Google.
+export const metadata = { title: 'Configurador 3D', robots: { index: false, follow: false } }
+
 export default async function Configurador3DPage() {
   return (
     <div className="min-h-screen pt-28 pb-20 flex items-center justify-center">

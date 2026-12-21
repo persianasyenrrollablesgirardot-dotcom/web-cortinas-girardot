@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { User, ArrowLeft } from 'lucide-react'
 
+// Página en desarrollo, sin enlace desde el sitio: no se le ofrece a Google.
+export const metadata = { title: 'Portal del cliente', robots: { index: false, follow: false } }
+
 export default async function PortalClientePage() {
   return (
     <div className="min-h-screen pt-28 pb-20 flex items-center justify-center">

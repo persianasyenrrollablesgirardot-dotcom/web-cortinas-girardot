@@ -1,13 +1,13 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, ArrowDown } from 'lucide-react'
+import { ArrowRight, ArrowDown } from 'lucide-react'
 import { sistemas, familias, PENDIENTE } from './sistemas'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
 
-export const metadata: Metadata = {
-  title: 'Pérgolas y estructuras metálicas para clima cálido en Girardot | Fábrica de Cortinas Girardot',
-  description:
-    'Catorce sistemas de sombra, techo y fachada para el clima de Girardot: pérgolas adosadas y autoportantes, lamas, bioclimática, marquesinas, corredores, gazebos, carports, quiebrasoles, celosías y deck. Acero estructural, policarbonato o teja.',
-}
+const RUTA = '/productos/pergolas-metalicas'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const proceso = [
   { n: '01', t: 'Visita y medición',        d: 'Piso (placa maciza, losa aligerada o jardín), muros, desagüe y acceso. La pendiente se define desde el primer día.' },
@@ -48,18 +48,15 @@ export default function PergolasMetalicasPage() {
     <div className="page-top">
       <div className="container-site">
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '28px', fontSize: '13px', color: 'var(--text-3)', flexWrap: 'wrap' }}>
-          <Link href="/exteriores" style={{ color: 'var(--text-3)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}><ArrowLeft size={13} /> Pérgolas metálicas · Girardot</Link>
-          <span>/</span>
-          <span style={{ color: 'var(--text-2)' }}>Pérgolas y estructuras metálicas</span>
-        </div>
+        <Migas href={RUTA} style={{ marginBottom: '28px', fontSize: '13px' }} />
 
         {/* Encabezado */}
         <div style={{ maxWidth: '760px', marginBottom: '36px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Clima cálido · Fabricación propia</span>
-          <h1 style={{ fontSize: 'clamp(32px, 4.5vw, 52px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '14px' }}>
-            Sombra y techo <span className="text-gold-gradient">para el sol de Girardot</span>
+          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.tag}</span>
+          <h1 style={{ fontSize: 'clamp(32px, 4.5vw, 52px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '8px' }}>
+            {P.nombre}
           </h1>
+          <p className="text-gold-gradient" style={{ fontSize: 'clamp(17px, 2vw, 22px)', fontWeight: 500, lineHeight: 1.25, marginBottom: '16px' }}>{P.lema}</p>
           <p style={{ fontSize: '16px', color: 'var(--text-2)', lineHeight: 1.7 }}>
             {sistemas.length} sistemas ordenados por el espacio que resuelven: la terraza a las dos de la tarde, el aguacero de las cuatro, el carro al sol, la fachada al poniente, el piso que quema. Misma forma de hacerlos: acero estructural, anclaje elegido según su piso y prueba de agua antes de entregar.
           </p>

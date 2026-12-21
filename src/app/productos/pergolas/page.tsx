@@ -1,6 +1,13 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Sun, Wind, Ruler, Settings, Zap, Home, Droplets, Shield, Thermometer, Leaf } from 'lucide-react'
+import { ArrowRight, Sun, Wind, Ruler, Settings, Zap, Home, Droplets, Shield, Thermometer, Leaf } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/pergolas'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const specs = [
   { Icon: Sun,      label: 'Material cubierta',       value: 'Lona acrílica de alta resistencia UV' },
@@ -159,19 +166,18 @@ export default async function PergolasPage() {
     <div className="page-top">
       <div className="container-site">
 
-        <Link href="/productos" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '15px', color: 'var(--text-3)', textDecoration: 'none', marginBottom: '36px' }}>
-          <ArrowLeft size={14} /> Volver a productos
-        </Link>
+        <Migas href={RUTA} />
 
         {/* Hero visual */}
         <div style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', marginBottom: '36px', height: '280px', border: '1px solid rgba(201,169,110,0.18)' }}>
           <img src={heroImg} alt="Pérgola Palillería" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.85) 0%, rgba(8,14,26,0.5) 60%, rgba(8,14,26,0.1) 100%)' }} />
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 56px' }}>
-            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>Pérgolas Palillería · 2026</p>
-            <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF', marginBottom: '12px' }}>
-              Cubierta para exteriores<br /><span style={{ color: 'var(--gold-light)', fontWeight: 500 }}>con lona acrílica retráctil</span>
+            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>{P.tag}</p>
+            <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF', marginBottom: '6px' }}>
+              {P.nombre}
             </h1>
+            <p style={{ fontSize: 'clamp(16px, 2vw, 21px)', color: 'var(--gold-light)', fontWeight: 500, lineHeight: 1.25, marginBottom: '12px' }}>{P.lema}</p>
             <p style={{ fontSize: '15px', color: 'rgba(238,242,255,0.6)', maxWidth: '480px' }}>
               3 tipos de instalación — entre muros, semi-adosada o autoportante. Proyección hasta 7 m.
             </p>
@@ -181,7 +187,7 @@ export default async function PergolasPage() {
         {/* Header + Specs */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '56px', alignItems: 'start', marginBottom: '52px' }}>
           <div>
-            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Pérgolas</span>
+            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.nombre}</span>
             <h2 style={{ fontSize: 'clamp(26px, 3vw, 38px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '16px' }}>
               Protección solar para <span className="text-gold-gradient">espacios exteriores</span>
             </h2>

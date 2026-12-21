@@ -1,6 +1,13 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Ruler, Layers, Settings, Package } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/riel-cortina'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const sistemas = [
   {
@@ -94,21 +101,15 @@ export default async function RielCortinePage() {
     <div className="page-top">
       <div className="container-site">
 
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '32px', fontSize: '13px', color: 'var(--text-3)' }}>
-          <Link href="/productos" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Productos</Link>
-          <span>/</span>
-          <Link href="/productos/cortina" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Colección Cortina</Link>
-          <span>/</span>
-          <span style={{ color: 'var(--text-2)' }}>Riel Armado Cortina ML</span>
-        </div>
+        <Migas href={RUTA} style={{ marginBottom: '32px', fontSize: '13px' }} />
 
         {/* Header */}
         <div style={{ marginBottom: '48px', maxWidth: '680px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Vendido por metro lineal</span>
-          <h1 style={{ fontSize: 'clamp(26px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '16px' }}>
-            Riel Armado <span className="text-gold-gradient">Cortina</span>
+          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.tag}</span>
+          <h1 style={{ fontSize: 'clamp(26px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '8px' }}>
+            {P.nombre}
           </h1>
+          <p className="text-gold-gradient" style={{ fontSize: 'clamp(17px, 2vw, 22px)', fontWeight: 500, lineHeight: 1.25, marginBottom: '16px' }}>{P.lema}</p>
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.75 }}>
             Sistema de riel de aluminio para cortinas tradicionales, suministrado <strong>armado y listo para instalar</strong>, vendido por metro lineal.
             Cuatro tipos de riel según el peso de la cortina, el tipo de instalación y el nivel de acabado requerido.

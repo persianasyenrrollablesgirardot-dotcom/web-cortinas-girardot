@@ -1,5 +1,12 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/accesorios-toldos'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const grupos = [
   {
@@ -123,21 +130,15 @@ export default async function AccesoriosToldosPage() {
     <div className="page-top">
       <div className="container-site">
 
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '32px', fontSize: '13px', color: 'var(--text-3)' }}>
-          <Link href="/productos" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Productos</Link>
-          <span>/</span>
-          <Link href="/productos/pergolas" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Pérgolas</Link>
-          <span>/</span>
-          <span style={{ color: 'var(--text-2)' }}>Accesorios Toldos</span>
-        </div>
+        <Migas href={RUTA} style={{ marginBottom: '32px', fontSize: '13px' }} />
 
         {/* Header */}
         <div style={{ marginBottom: '48px', maxWidth: '640px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Catálogo 2026</span>
-          <h1 style={{ fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '14px' }}>
-            Accesorios e Insumos para <span className="text-gold-gradient">Toldos</span>
+          <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.tag}</span>
+          <h1 style={{ fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '8px' }}>
+            {P.nombre}
           </h1>
+          <p className="text-gold-gradient" style={{ fontSize: 'clamp(17px, 2vw, 22px)', fontWeight: 500, lineHeight: 1.25, marginBottom: '16px' }}>{P.lema}</p>
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7 }}>
             Más de {totalItems} referencias de perfiles estructurales, brazos, casquillos, motores, controles y telas.
             Instalación profesional en toda la zona.
@@ -286,11 +287,11 @@ export default async function AccesoriosToldosPage() {
 
         {/* CTAs */}
         <div style={{ marginTop: '32px', display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-          <Link href="/productos/pergolas" style={{
+          <Link href="/productos/toldos-brazos" style={{
             display: 'inline-flex', alignItems: 'center', gap: '6px',
             fontSize: '14px', color: 'var(--text-2)', textDecoration: 'none',
           }}>
-            <ArrowLeft size={14} /> Ver Pérgolas Palillería
+            <ArrowLeft size={14} /> Ver Toldo de brazos
           </Link>
           <Link href="/cotizar" className="btn-primary" style={{ padding: '11px 22px', fontSize: '14px' }}>
             Cotizar toldo completo <ArrowRight size={14} />

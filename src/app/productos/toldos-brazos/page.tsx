@@ -1,12 +1,12 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ArrowLeft } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
 
-export const metadata: Metadata = {
-  title: 'Toldos de brazos extensibles en Girardot · Vértice, Octopus, Aqua Rain y Mykonos | Fábrica de Cortinas Girardot',
-  description:
-    'Toldos retráctiles de brazos articulados para terrazas, balcones y fachadas en clima cálido. Vértice hasta 5 m, Octopus hasta 14 m, Aqua Rain para lluvia y Mykonos vertical. Lona Acrysun, manual o motorizado. Medimos sin costo.',
-}
+const RUTA = '/productos/toldos-brazos'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 // Datos del catálogo Safra (hechos confirmados: POR-099, POR-100, ING-138 a ING-142, ING-181, COM-069).
 const modelos = [
@@ -59,10 +59,7 @@ export default function ToldosBrazosPage() {
   return (
     <div className="page-top">
       <div className="container-site">
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '13px', color: 'var(--text-3)', marginBottom: '20px', flexWrap: 'wrap' }}>
-          <Link href="/productos" style={{ color: 'var(--text-3)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}><ArrowLeft size={13} /> Productos</Link>
-          <span>/</span><span>Toldos</span>
-        </div>
+        <Migas href={RUTA} style={{ marginBottom: '20px', fontSize: '13px' }} />
 
         {/* Hero */}
         <div className="hero-section" style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', marginBottom: '40px', minHeight: '380px', border: '1px solid rgba(201,169,110,0.18)', background: '#0E0B08' }}>
@@ -70,15 +67,16 @@ export default function ToldosBrazosPage() {
           <img src="/toldos/toldo-brazos.jpg" alt="Toldo de brazos extensibles sobre una terraza en Girardot (imagen de referencia)" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.92) 0%, rgba(8,14,26,0.6) 55%, rgba(8,14,26,0.15) 100%)' }} />
           <div style={{ position: 'relative', padding: 'clamp(28px, 5vw, 56px)', maxWidth: '640px' }}>
-            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Toldos · Catálogo 2026</span>
-            <h1 style={{ fontSize: 'clamp(30px, 4.6vw, 54px)', fontWeight: 300, lineHeight: 1.06, color: '#EEF2FF', marginBottom: '14px' }}>
-              Sombra que se recoge<br /><span className="text-gold-gradient" style={{ fontWeight: 500 }}>toldos de brazos extensibles</span>
+            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.tag}</span>
+            <h1 style={{ fontSize: 'clamp(30px, 4.6vw, 54px)', fontWeight: 300, lineHeight: 1.06, color: '#EEF2FF', marginBottom: '10px' }}>
+              {P.nombre}
             </h1>
+            <p className="text-gold-gradient" style={{ fontSize: 'clamp(18px, 2.2vw, 24px)', fontWeight: 500, lineHeight: 1.25, marginBottom: '14px' }}>{P.lema}</p>
             <p style={{ fontSize: '16px', color: 'rgba(238,242,255,0.7)', lineHeight: 1.65, marginBottom: '22px' }}>
               Cuatro modelos para terrazas, balcones y fachadas: Vértice, Octopus, Aqua Rain y Mykonos. Lona acrílica Acrysun, estructura de aluminio, manual o motorizado con control.
             </p>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              <Link href="/cotizar?sistema=Toldo%20de%20brazos%20extensibles" className="btn-primary" style={{ fontSize: '15px', padding: '12px 24px' }}>Pedir visita <ArrowRight size={14} /></Link>
+              <Link href="/cotizar?sistema=Toldo%20de%20brazos" className="btn-primary" style={{ fontSize: '15px', padding: '12px 24px' }}>Pedir visita <ArrowRight size={14} /></Link>
               <a href="#modelos" className="btn-secondary" style={{ fontSize: '15px', padding: '12px 24px' }}>Ver modelos</a>
             </div>
           </div>
@@ -147,7 +145,7 @@ export default function ToldosBrazosPage() {
             <p style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>Medimos el muro y la proyección sin costo</p>
             <p style={{ fontSize: '14px', color: 'var(--text-3)' }}>Girardot · Melgar · Ricaurte · Flandes. Le decimos qué modelo cabe y si conviene manual o con motor.</p>
           </div>
-          <Link href="/cotizar?sistema=Toldo%20de%20brazos%20extensibles" className="btn-primary" style={{ padding: '13px 24px' }}>Cotizar toldo <ArrowRight size={14} /></Link>
+          <Link href="/cotizar?sistema=Toldo%20de%20brazos" className="btn-primary" style={{ padding: '13px 24px' }}>Cotizar toldo <ArrowRight size={14} /></Link>
         </div>
       </div>
       <style>{`

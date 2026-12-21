@@ -1,6 +1,13 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/romana'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const modelos = [
   {
@@ -40,19 +47,18 @@ export default async function RomanaPage() {
     <div className="page-top">
       <div className="container-site">
 
-        <Link href="/productos" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '15px', color: 'var(--text-3)', textDecoration: 'none', marginBottom: '36px' }}>
-          <ArrowLeft size={14} /> Volver a productos
-        </Link>
+        <Migas href={RUTA} />
 
         {/* Banner visual */}
         <div style={{ position: 'relative', marginBottom: '40px', borderRadius: '16px', overflow: 'hidden', height: '300px', border: '1px solid rgba(201,169,110,0.2)' }}>
           <img src={heroImg} alt="Persiana Romana" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.88) 0%, rgba(8,14,26,0.55) 60%, rgba(8,14,26,0.15) 100%)' }} />
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 52px' }}>
-            <span className="badge" style={{ marginBottom: '14px', display: 'inline-flex', alignSelf: 'flex-start' }}>Persiana Romana</span>
+            <span className="badge" style={{ marginBottom: '14px', display: 'inline-flex', alignSelf: 'flex-start' }}>{P.tag}</span>
             <h1 style={{ fontSize: 'clamp(24px, 3.5vw, 40px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF' }}>
-              Sistema Romana <span className="text-gold-gradient">Tradicional & Top Down</span>
+              {P.nombre}
             </h1>
+            <p className="text-gold-gradient" style={{ fontSize: 'clamp(16px, 2vw, 21px)', fontWeight: 500, lineHeight: 1.25, marginTop: '6px' }}>{P.lema}</p>
             <p style={{ fontSize: '15px', color: 'rgba(238,242,255,0.7)', marginTop: '10px' }}>Módulos plegables · Cabezal metálico Premium · Apertura inversa</p>
           </div>
         </div>

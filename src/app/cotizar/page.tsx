@@ -1,70 +1,48 @@
 import Link from 'next/link'
 import { CheckCircle, Clock, MapPin, Phone } from 'lucide-react'
-import { getImagesConfig } from '@/lib/getImagesConfig'
-import CotizarForm from './CotizarForm'
+import CotizarForm, { type GrupoFormulario } from './CotizarForm'
+import { familias, OPCIONES_ASESORIA, NOMBRES_VIEJOS, metaPagina } from '@/lib/catalogo'
+import { sistemas } from '../productos/pergolas-metalicas/sistemas'
+import { estructuras } from '../estructuras/estructuras'
+import { divisiones } from '../productos/divisiones-bano/divisiones'
 
-const sistemasGrupos = [
-  {
-    grupo: 'Pérgolas metálicas · clima cálido (fabricación propia)',
-    items: [
-      'Pérgola adosada con policarbonato',
-      'Pérgola abierta de lamas fijas',
-      'Pérgola bioclimática',
-      'Marquesina de entrada y ventanas',
-      'Corredor y pasillo cubierto',
-      'Pérgola autoportante con policarbonato',
-      'Gazebo y pabellón de jardín',
-      'Carport de diseño',
-      'Cubierta de parqueadero',
-      'Quiebrasol vertical de fachada',
-      'Celosía y cerramiento',
-      'Deck sobre estructura metálica',
-      'Proyecto exterior a medida',
-    ],
-  },
-  {
-    grupo: 'Estructuras metálicas (construcción, con diseño firmado)',
-    items: [
-      'Escaleras metálicas',
-      'Mezzanines y altillos',
-      'Domos y claraboyas',
-      'Cubiertas de locales, salones y bodegas',
-      'Ampliaciones y segundos pisos',
-      'Locales comerciales y fachadas',
-      'Pasarelas y puentes peatonales',
-      'Naves y pórticos estructurales',
-      'Otra estructura — necesito visita técnica',
-    ],
-  },
-  {
-    grupo: 'Sistemas enrollables',
-    items: ['Persiana Enrollable Blackout', 'Persiana Enrollable Screen', 'Persiana Enrollable Traslúcida', 'Persiana Enrollable Premium (cabezal metálico)', 'Panel Japonés'],
-  },
-  {
-    grupo: 'Sistemas de franjas',
-    items: ['Sheer Elegance Estándar', 'Sheer Elegance Premium', 'Sheer Elegance con Blackout', 'Sistema Hanas Fantasía', 'Sistema Hanas Royal', 'Sistema Vintage'],
-  },
-  {
-    grupo: 'Persianas y panel',
-    items: ['Persiana Vertical Manual', 'Panel Simple', 'Panel Dúo', 'Romana Tradicional', 'Romana Top Down Premium'],
-  },
-  {
-    grupo: 'Cortinas y textiles',
-    items: ['Colección Cortina 2026', 'Papel de Colgadura Safra Living', 'Línea Lienzo'],
-  },
-  {
-    grupo: 'Tecnología y protección',
-    items: ['Motorización (motor Wi-Fi)', 'Películas de Protección Solar', 'Películas de Seguridad'],
-  },
-  {
-    grupo: 'Toldos y pérgolas de lona',
-    items: ['Toldo de brazos extensibles', 'Toldo romano corredizo', 'Pérgola de lona (Palillería)'],
-  },
-  {
-    grupo: 'Otros',
-    items: ['Varios sistemas — necesito asesoría', 'No sé — necesito orientación'],
-  },
+export const metadata = metaPagina(
+  '/cotizar',
+  'Cotizar',
+  'Pida su cotización sin costo: visitamos su espacio en Girardot, Melgar, Ricaurte, Flandes y la región, tomamos medidas y le respondemos el mismo día en horario de atención.',
+)
+
+// El formulario ofrece los productos del catálogo, con las mismas cinco familias y en el
+// mismo orden que el menú. Antes era una lista suelta de 49 opciones que empezaba por
+// pérgolas y estructuras, repetía el panel tres veces y no tenía divisiones de baño.
+//
+// Las variantes de pérgolas, estructuras y divisiones salen de las mismas fichas que
+// pintan sus páginas: así el botón «Cotizar» de cada ficha siempre encuentra la suya.
+const tiposDeFichas: Record<string, string[]> = {
+  '/productos/pergolas-metalicas': [...sistemas.map((s) => s.nombre), 'Proyecto exterior a medida'],
+  '/estructuras': [...estructuras.map((e) => e.nombre), 'Otra estructura — necesito visita técnica'],
+  '/productos/divisiones-bano': divisiones.map((d) => d.nombre),
+}
+
+const sistemasGrupos: GrupoFormulario[] = [
+  ...familias.map((f) => ({
+    grupo: f.nombre,
+    items: f.productos.map((prod) => ({ nombre: prod.nombre, tipos: tiposDeFichas[prod.href] || prod.tipos || [] })),
+  })),
+  { grupo: 'No estoy seguro', items: OPCIONES_ASESORIA.map((nombre) => ({ nombre, tipos: [] })) },
 ]
+
+/** Lleva lo que viene en el enlace (?sistema=...) al producto y la variante del formulario. */
+function resolver(valor?: string): { producto: string; tipo: string } {
+  if (!valor) return { producto: '', tipo: '' }
+  const buscado = NOMBRES_VIEJOS[valor] || valor
+  const items = sistemasGrupos.flatMap((g) => g.items)
+  const porNombre = items.find((it) => it.nombre === buscado)
+  if (porNombre) return { producto: porNombre.nombre, tipo: '' }
+  const porTipo = items.find((it) => it.tipos.includes(buscado))
+  if (porTipo) return { producto: porTipo.nombre, tipo: buscado }
+  return { producto: '', tipo: '' }
+}
 
 const beneficios = [
   { Icon: CheckCircle, t: 'Sin costo',        d: 'La cotización y visita de medición son completamente gratuitas.' },
@@ -74,11 +52,8 @@ const beneficios = [
 ]
 
 export default async function CotizarPage({ searchParams }: { searchParams: Promise<{ sistema?: string }> }) {
-  const cfg = await getImagesConfig()
-  const bgImg = cfg.paginas_bg?.cotizar || ''
   const { sistema } = await searchParams
-  const todos = sistemasGrupos.flatMap((g) => g.items)
-  const sistemaInicial = sistema && todos.includes(sistema) ? sistema : ''
+  const inicial = resolver(sistema)
   return (
     <div className="page-top">
       <div className="container-site">
@@ -119,7 +94,7 @@ export default async function CotizarPage({ searchParams }: { searchParams: Prom
 
           {/* Formulario */}
           <div className="card-glass cot-form" style={{ padding: '36px' }}>
-            <CotizarForm sistemasGrupos={sistemasGrupos} sistemaInicial={sistemaInicial} />
+            <CotizarForm sistemasGrupos={sistemasGrupos} sistemaInicial={inicial.producto} tipoInicial={inicial.tipo} />
           </div>
 
         </div>

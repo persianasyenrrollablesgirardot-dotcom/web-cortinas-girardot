@@ -6,6 +6,7 @@ import { useRef, useEffect, useState } from 'react'
 import { motion, useInView, useMotionValue, useSpring, useTransform, AnimatePresence, type Variants } from 'framer-motion'
 import { ArrowRight, ChevronRight, Shield, Zap, Award, MapPin, Smartphone, Sun, Clock, Mic, Wifi } from 'lucide-react'
 import type { ImagesConfig } from '@/lib/getImagesConfig'
+import { familias } from '@/lib/catalogo'
 
 /* ─── HELPERS DE ANIMACIÓN ──────────────────────── */
 
@@ -63,10 +64,27 @@ function Counter({ to, prefix = '', suffix = '' }: { to: number; prefix?: string
 }
 
 /* ─── DATA ESTÁTICA ─────────────────────────────── */
+// Esta página es la entrada de la familia «Persianas y cortinas»: muestra sus productos
+// y solo los suyos, con los nombres y el orden del catálogo.
+const FAMILIA = familias[0]
+
+// Foto de reserva de cada producto, por si el panel de imágenes no tiene una cargada.
+const RESERVA: Record<string, string> = {
+  'enrollables': '/galeria/blackout/IMG-20170802-WA0185.jpg',
+  'sheer-elegance': '/galeria/sheer/IMG-20170802-WA0001.jpg',
+  'verticales': '/galeria/verticales/IMG20260117095207.jpg',
+  'panel': '/galeria/panel/IMG-20170802-WA0033.jpg',
+  'romana': '/safra/romana/romana-vittoria.jpg',
+  'hanas': '/muestras/hanas-royal.jpg',
+  'vintage': '/muestras/vintage-inspiracion.jpg',
+  'cortina': '/safra/hero-coleccion.jpg',
+  'estampados': '/safra/estampados/estampado-flower.jpg',
+  'motorizacion': '/safra/enrollables/sunpro-y101.jpg',
+}
 const stats = [
   { prefix: '',  to: 3,   suffix: ' años',   label: 'Garantía en tela Screen Solar' },
   { prefix: '+', to: 500, suffix: '',         label: 'Instalaciones exitosas' },
-  { prefix: '',  to: 14,  suffix: ' líneas',  label: 'Catálogo 2026' },
+  { prefix: '',  to: FAMILIA.productos.length, suffix: ' productos', label: FAMILIA.nombre },
   { prefix: '',  to: 4,   suffix: '',         label: 'Municipios de cobertura' },
 ]
 
@@ -98,27 +116,15 @@ const pilares = [
 export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
   const p = cfg.productos_portada
 
-  const productos = [
-    { title: 'Enrollables',    sub: 'Blackout · Screen · Panel Japonés · Premium', desc: 'Control total de luz y privacidad. Estándar y Premium con cabezal metálico. Telas certificadas OEKO-TEX y GREENGUARD Gold.', href: '/productos/enrollables',   tag: 'Garantía por escrito', img: p['enrollables']    || '/galeria/blackout/IMG-20170802-WA0185.jpg' },
-    { title: 'Sheer Elegance', sub: 'Triple acción · Franjas opacas + traslúcida', desc: 'Sistema doble función: franjas opacas y malla traslúcida. Cerrado, semi abierto o totalmente abierto.',                      href: '/productos/sheer-elegance', tag: 'Premium',          img: p['sheer-elegance'] || '/galeria/sheer/IMG-20170802-WA0001.jpg' },
-    { title: 'Verticales',     sub: 'Lamas 9 cm · Riel aluminio · Hasta 6.0 m',   desc: 'Lengüetas traslapadas en riel de aluminio. Hasta 6.0 m de ancho y 3.20 m de alto. Irregular combinada disponible.',           href: '/productos/verticales',    tag: 'Hasta 6.0 m',     img: p['verticales']     || '/galeria/verticales/IMG20260117095207.jpg' },
-    { title: 'Motorización',   sub: 'Wi-Fi · App · Alexa · Google',         desc: 'Motores silenciosos con Wi-Fi integrado. Compatible con todos los sistemas del catálogo. Sin hub adicional.',                 href: '/productos/motorizacion',  tag: 'Smart Home',      img: p['motorizacion']   || '/safra/enrollables/sunpro-y101.jpg', featured: true },
-  ]
+  // Los cuatro primeros van en grande; los demás, en tarjetas pequeñas.
+  const tarjetas = FAMILIA.productos.map((prod) => {
+    const clave = prod.href.split('/').pop() as string
+    return { title: prod.nombre, sub: prod.menu, desc: prod.desc, href: prod.href, tag: prod.tag, img: p[clave] || RESERVA[clave] || null }
+  })
+  const productos = tarjetas.slice(0, 4)
+  const otrosProductos = tarjetas.slice(4)
 
-  const otrosProductos = [
-    { title: 'Hanas',          sub: 'Curvas en S',              href: '/productos/hanas',       tag: 'Fantasía · Royal',   img: p['hanas']          || '/safra/hanas/hanas-royal.png' },
-    { title: 'Vintage',        sub: 'Lamas plegables',          href: '/productos/vintage',     tag: 'Hasta 5.85 m',       img: p['vintage']        || '/safra/vintage/vintage-inspiracion.png' },
-    { title: 'Romana',         sub: 'Top Down · Premium',       href: '/productos/romana',      tag: 'Módulos plegables',  img: p['romana']         || '/safra/romana/romana-vittoria.jpg' },
-    { title: 'Panel & Dúo',   sub: 'Puertas corredizas',       href: '/productos/panel',       tag: 'Espacios amplios',   img: p['panel']          || '/galeria/panel/IMG-20170802-WA0033.jpg' },
-    { title: 'Cortina',        sub: 'Colección 2026',           href: '/productos/cortina',     tag: 'Nuevo',              img: p['cortina']        || '/safra/hero-coleccion.jpg' },
-    { title: 'Películas UV',   sub: 'Para vidrios',             href: '/productos/peliculas',   tag: 'Solar · Seguridad',  img: p['peliculas']      || null },
-    { title: 'Papel Colgadura',sub: 'Safra Living',             href: '/productos/papel',       tag: 'Decoración',         img: p['papel']          || null },
-    { title: 'Lienzo',         sub: 'Arte digital',             href: '/productos/lienzo',      tag: '4 formatos',         img: p['lienzo']         || '/safra/lienzo/lienzo-trigo.jpg' },
-    { title: 'Pérgolas',       sub: 'Lona AcrySun · Exterior',  href: '/productos/pergolas',    tag: 'Exteriores',         img: p['pergolas']       || '/safra/pergolas/pergola-palomino.jpg' },
-    { title: 'Estampados',     sub: '+400 diseños · 7 temas',   href: '/productos/estampados',  tag: 'Personalizado',      img: p['estampados']     || '/safra/estampados/estampado-flower.jpg' },
-  ]
-
-  const heroSrc = cfg.hero_banner || '/hero_banner.png'
+  const heroSrc = cfg.hero_banner && cfg.hero_banner.startsWith('http') ? cfg.hero_banner : '/portada-sitio.jpg'
 
   return (
     <>
@@ -139,7 +145,7 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '8px 16px', background: '#FFFFFF', borderRadius: '100px', border: '1px solid var(--border)', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
                   <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 10px #22c55e' }} className="animate-pulse-soft" />
                   <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-2)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                    Sistema Inteligente Activo
+                    Fabricación e instalación propia
                   </span>
                 </div>
               </motion.div>
@@ -148,24 +154,24 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                 variants={fadeUp}
                 style={{ fontSize: 'clamp(42px, 5.5vw, 76px)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.03em', color: '#111827' }}
               >
-                Control total <br />
-                <span className="text-gold-gradient">desde su celular</span>
+                Persianas <br />
+                <span className="text-gold-gradient">y cortinas</span>
               </motion.h1>
 
               <motion.p
                 variants={fadeUp}
                 style={{ fontSize: 'clamp(17px, 1.5vw, 19px)', lineHeight: 1.65, color: 'var(--text-2)', maxWidth: '520px', fontWeight: 400 }}
               >
-                La próxima generación en persianas y cortinas motorizadas para Girardot y la región. Domótica integrada, estética premium y garantía por escrito.
+                Control de luz, calor y privacidad para cada ventana: enrollables, Sheer Elegance, verticales, panel japonés, romanas, cortinas y persianas estampadas, manuales o motorizadas. Garantía por escrito.
               </motion.p>
 
               <motion.div variants={fadeUp} style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'center' }}>
                 <Link href="/cotizar" className="btn-primary" style={{ padding: '16px 32px', fontSize: '16px', borderRadius: '16px', boxShadow: '0 10px 25px rgba(184,145,42,0.3)' }}>
-                  Configurar su espacio <ArrowRight size={16} />
+                  Cotizar <ArrowRight size={16} />
                 </Link>
-                <Link href="/productos" className="btn-secondary" style={{ padding: '16px 32px', fontSize: '16px', borderRadius: '16px', background: '#FFFFFF', borderColor: 'var(--border)', color: 'var(--text)' }}>
-                  Explorar tecnología
-                </Link>
+                <a href="#productos" className="btn-secondary" style={{ padding: '16px 32px', fontSize: '16px', borderRadius: '16px', background: '#FFFFFF', borderColor: 'var(--border)', color: 'var(--text)' }}>
+                  Ver los {FAMILIA.productos.length} productos
+                </a>
               </motion.div>
 
               {/* Stats as tech indicators */}
@@ -192,7 +198,7 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
             >
               {/* Contenedor principal de la imagen simulando un dispositivo tecnológico */}
               <div style={{ position: 'absolute', inset: 0, borderRadius: '40px', overflow: 'hidden', boxShadow: '0 40px 80px rgba(0,0,0,0.1)', border: '8px solid #FFFFFF', background: '#e5e5e5' }}>
-                <Image src={heroSrc} alt="Motorized Blinds" fill priority sizes="(max-width: 1024px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+                <Image src={heroSrc} alt="Persianas instaladas en una sala" fill priority sizes="(max-width: 1024px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
                 {/* Degradado inferior sutil */}
                 <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(to top, rgba(0,0,0,0.5), transparent)' }} />
               </div>
@@ -288,18 +294,18 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
       </section>
 
       {/* ══════════ PRODUCTOS ══════════ */}
-      <section className="section" style={{ borderTop: '1px solid var(--border)' }}>
+      <section id="productos" className="section" style={{ borderTop: '1px solid var(--border)', scrollMarginTop: '84px' }}>
         <div className="container-site">
 
           <Reveal style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '36px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
-              <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>Catálogo 2026</p>
+              <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>{FAMILIA.nombre}</p>
               <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 38px)', fontWeight: 300, lineHeight: 1.1 }}>
-                Sistemas de <span className="text-gold-gradient">control solar</span>
+                Los {FAMILIA.productos.length} productos <span className="text-gold-gradient">de esta familia</span>
               </h2>
             </div>
             <Link href="/productos" className="btn-secondary" style={{ padding: '9px 18px', fontSize: '15px' }}>
-              Ver catálogo completo <ArrowRight size={13} />
+              Todos los productos <ArrowRight size={13} />
             </Link>
           </Reveal>
 
@@ -318,20 +324,16 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                   style={{ borderRadius: '20px', overflow: 'hidden', height: '100%' }}
                 >
                   <Link href={p.href} style={{ textDecoration: 'none' }}>
-                    <div className="card-glass" style={{ overflow: 'hidden', borderColor: p.featured ? 'rgba(184,145,42,0.35)' : undefined, cursor: 'pointer', height: '100%', display: 'flex', flexDirection: 'column', borderRadius: '20px' }}>
+                    <div className="card-glass" style={{ overflow: 'hidden', cursor: 'pointer', height: '100%', display: 'flex', flexDirection: 'column', borderRadius: '20px' }}>
                       <div style={{ height: '220px', overflow: 'hidden', position: 'relative' }}>
                         <motion.img
-                          src={p.img}
+                          src={p.img || undefined}
                           alt={p.title}
+                          loading="lazy"
                           whileHover={{ scale: 1.05 }}
                           transition={{ duration: 0.4 }}
                           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                         />
-                        {p.featured && (
-                          <div style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(184,145,42,0.9)', color: '#fff', fontSize: '11px', fontWeight: 700, padding: '4px 10px', borderRadius: '20px', letterSpacing: '0.06em' }}>
-                            SMART HOME
-                          </div>
-                        )}
                       </div>
                       <div style={{ padding: '22px 26px', flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
@@ -360,9 +362,9 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
           {/* Resto del catálogo */}
           <Reveal style={{ marginTop: '20px' }}>
             <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: '12px' }}>
-              También en el catálogo 2026
+              También en {FAMILIA.nombre.toLowerCase()}
             </p>
-            <div className="grid-cols-5">
+            <div className="pc-otros">
               {otrosProductos.map((p) => (
                 <Link key={p.href} href={p.href} style={{ textDecoration: 'none' }}>
                   <motion.div
@@ -373,7 +375,7 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
                   >
                     {p.img ? (
                       <div style={{ height: '100px', overflow: 'hidden' }}>
-                        <img src={p.img} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.4s' }}
+                        <img src={p.img} alt={p.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.4s' }}
                           className="img-zoom" />
                       </div>
                     ) : (
@@ -552,6 +554,12 @@ export default function HomeClient({ cfg }: { cfg: ImagesConfig }) {
           </Reveal>
         </div>
       </section>
+
+      <style>{`
+        .pc-otros { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+        @media (max-width: 1100px) { .pc-otros { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 560px) { .pc-otros { grid-template-columns: repeat(2, 1fr); } }
+      `}</style>
     </>
   )
 }

@@ -1,6 +1,14 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Ruler, Layers, Settings, Package } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { metaPagina } from '@/lib/catalogo'
+
+export const metadata = metaPagina(
+  '/productos/riel-panel',
+  'Riel para panel japonés',
+  'Riel de aluminio para panel japonés, armado y listo para instalar, en configuraciones de 4 a 7 vías, con patines, topes laterales y cenefa.',
+)
 
 const sistemas = [
   {
@@ -90,14 +98,7 @@ export default async function RielPanelPage() {
     <div className="page-top">
       <div className="container-site">
 
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '32px', fontSize: '13px', color: 'var(--text-3)' }}>
-          <Link href="/productos" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Productos</Link>
-          <span>/</span>
-          <Link href="/productos/panel" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Panel Japonés</Link>
-          <span>/</span>
-          <span style={{ color: 'var(--text-2)' }}>Riel Armado Panel ML</span>
-        </div>
+        <Migas a={{ href: '/productos/panel', label: 'Panel japonés' }} style={{ marginBottom: '32px', fontSize: '13px' }} />
 
         {/* Header */}
         <div style={{ marginBottom: '48px', maxWidth: '680px' }}>

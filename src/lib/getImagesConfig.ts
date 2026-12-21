@@ -9,7 +9,7 @@ export type ImagesConfig = {
 }
 
 const DEFAULT_CONFIG: ImagesConfig = {
-  hero_banner: '/hero_banner.png',
+  hero_banner: '/portada-sitio.jpg',
   productos_portada: {},
   productos_hero: {},
   paginas_bg: {}

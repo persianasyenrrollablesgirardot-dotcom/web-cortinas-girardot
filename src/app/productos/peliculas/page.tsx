@@ -1,6 +1,13 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/peliculas'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const referencias = [
   { ref: 'ISI 50000', tipo: 'Protección Solar 20R', ancho: '1.52 m', familia: 'Solar ISI', desc: 'Película de baja densidad. Alta transmisión de luz con control UV básico.' },
@@ -40,9 +47,7 @@ export default async function PeliculasPage() {
     <div className="page-top">
       <div className="container-site">
 
-        <Link href="/productos" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '15px', color: 'var(--text-3)', textDecoration: 'none', marginBottom: '36px' }}>
-          <ArrowLeft size={14} /> Volver a productos
-        </Link>
+        <Migas href={RUTA} />
 
         {/* Banner */}
         <div style={{ position: 'relative', marginBottom: '40px', borderRadius: '16px', overflow: 'hidden', height: '300px', border: '1px solid rgba(201,169,110,0.2)', background: 'linear-gradient(135deg, #0D1525 0%, #080E1A 60%, #0A1220 100%)' }}>
@@ -66,10 +71,11 @@ export default async function PeliculasPage() {
             </svg>
           </div>}
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 52px' }}>
-            <span className="badge" style={{ marginBottom: '14px', display: 'inline-flex', alignSelf: 'flex-start' }}>Películas HAVERKAMP</span>
+            <span className="badge" style={{ marginBottom: '14px', display: 'inline-flex', alignSelf: 'flex-start' }}>{P.tag}</span>
             <h1 style={{ fontSize: 'clamp(22px, 3vw, 36px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF' }}>
-              Protección Solar y Seguridad <span className="text-gold-gradient">para sus vidrios</span>
+              {P.nombre}
             </h1>
+            <p className="text-gold-gradient" style={{ fontSize: 'clamp(16px, 2vw, 21px)', fontWeight: 500, lineHeight: 1.25, marginTop: '6px' }}>{P.lema}</p>
             <p style={{ fontSize: '15px', color: 'rgba(238,242,255,0.7)', marginTop: '10px' }}>9 referencias · 4 capas de protección · Rollos 1.52 m y 1.82 m · 3% descuento por rollo</p>
           </div>
         </div>

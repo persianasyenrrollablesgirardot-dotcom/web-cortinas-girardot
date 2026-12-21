@@ -5,6 +5,7 @@ import type { ImagesConfig } from '@/lib/getImagesConfig'
 import type { DiaGaleria } from '@/lib/galeriaDia'
 import GaleriaDiaCarrusel from '@/components/GaleriaDiaCarrusel'
 import FondoIA from '@/components/FondoIA'
+import { familias } from '@/lib/catalogo'
 
 /* ─── DATOS ─────────────────────────────────────────── */
 
@@ -19,115 +20,57 @@ type Linea = {
   temas: { label: string; href: string }[]
 }
 
-const lineas: Linea[] = [
-  {
-    slug: 'persianas',
-    kicker: 'Control de luz · lo nuestro desde el primer día',
-    titulo: 'Persianas y cortinas',
-    desc: 'Enrollables, Sheer Elegance, verticales, romanas y motorización. Garantía por escrito.',
-    href: '/persianas',
-    img: '/hero_banner.png',
-    grande: true,
-    temas: [
-      { label: 'Enrollables', href: '/productos/enrollables' },
-      { label: 'Sheer Elegance', href: '/productos/sheer-elegance' },
-      { label: 'Motorización', href: '/productos/motorizacion' },
-      { label: 'Estampadas', href: '/productos/estampados' },
-    ],
-  },
-  {
-    slug: 'pergolas-metalicas',
-    kicker: 'Techos para vivir afuera · fabricación propia',
-    titulo: 'Pérgolas metálicas',
-    desc: 'Pérgolas, celosías, carports y cubiertas para terrazas, jardines y parqueaderos. Hechas para el clima de Girardot.',
-    href: '/productos/pergolas-metalicas',
-    img: '/pergolas-metalicas/adosada-policarbonato.jpg',
-    temas: [
-      { label: 'Terraza', href: '/productos/pergolas-metalicas#adosada-policarbonato' },
-      { label: 'Carport', href: '/productos/pergolas-metalicas#carport-diseno' },
-      { label: 'Celosías', href: '/productos/pergolas-metalicas#celosia-lamas-fijas' },
-      { label: 'Accesorios', href: '/productos/pergolas-metalicas/accesorios' },
-    ],
-  },
-  {
-    slug: 'toldos',
-    kicker: 'Sombra retráctil',
-    titulo: 'Toldos',
-    desc: 'Brazos extensibles, toldo romano corredizo y pérgola de lona Acrysun.',
-    href: '/productos/toldos-brazos',
-    img: '/galeria/toldo-romano/toldo-romano-01.jpeg',
-    temas: [
-      { label: 'Brazos extensibles', href: '/productos/toldos-brazos' },
-      { label: 'Toldo romano', href: '/productos/toldo-romano' },
-      { label: 'Pérgola de lona', href: '/productos/pergolas' },
-    ],
-  },
-]
+// Los bloques del inicio son las cinco familias del catálogo, con el mismo nombre y en
+// el mismo orden que en el menú, el pie, la página de productos y el formulario.
+// Aquí solo se escoge qué accesos directos lleva cada bloque.
+const accesos: Record<string, { label: string; href: string }[]> = {
+  'persianas-y-cortinas': [
+    { label: 'Enrollables', href: '/productos/enrollables' },
+    { label: 'Sheer Elegance', href: '/productos/sheer-elegance' },
+    { label: 'Verticales', href: '/productos/verticales' },
+    { label: 'Panel japonés', href: '/productos/panel' },
+    { label: 'Motorización', href: '/productos/motorizacion' },
+  ],
+  'toldos-y-pergolas': [
+    { label: 'Pérgolas metálicas', href: '/productos/pergolas-metalicas' },
+    { label: 'Pérgola de lona', href: '/productos/pergolas' },
+    { label: 'Toldo de brazos', href: '/productos/toldos-brazos' },
+    { label: 'Toldo romano', href: '/productos/toldo-romano' },
+  ],
+  'estructuras-metalicas': [
+    { label: 'Escaleras', href: '/estructuras#escaleras-metalicas' },
+    { label: 'Mezzanines', href: '/estructuras#mezzanine-altillo' },
+    { label: 'Cubiertas', href: '/estructuras#cubiertas-comerciales' },
+  ],
+  'vidrio-y-decoracion': [
+    { label: 'Divisiones de baño', href: '/productos/divisiones-bano' },
+    { label: 'Películas solares', href: '/productos/peliculas' },
+    { label: 'Papel de colgadura', href: '/productos/papel' },
+    { label: 'Lienzos', href: '/productos/lienzo' },
+  ],
+  'repuestos': [
+    { label: 'Persianas', href: '/productos/accesorios-pel' },
+    { label: 'Rieles', href: '/productos/riel-cortina' },
+    { label: 'Toldos', href: '/productos/accesorios-toldos' },
+    { label: 'Pérgola de lona', href: '/productos/accesorios-pergolas' },
+    { label: 'Pérgola metálica', href: '/productos/pergolas-metalicas/accesorios' },
+  ],
+}
 
-const lineasMenores: Linea[] = [
-  {
-    slug: 'divisiones-bano',
-    kicker: 'Línea nueva · solo vidrio templado',
-    titulo: 'Divisiones de baño',
-    desc: 'Fija, corredera, abatible, plegable, esquinera y frameless. Vidrio templado de seguridad NTC 1578, herrajes en acero inoxidable.',
-    href: '/productos/divisiones-bano',
-    img: '/divisiones-bano/frameless.jpg',
-    temas: [
-      { label: 'Corredera', href: '/productos/divisiones-bano#corredera' },
-      { label: 'Abatible', href: '/productos/divisiones-bano#abatible' },
-      { label: 'Frameless', href: '/productos/divisiones-bano#frameless' },
-    ],
-  },
-  {
-    slug: 'estructuras',
-    kicker: 'Acero con cálculo · diseño firmado',
-    titulo: 'Estructuras metálicas',
-    desc: 'Escaleras, mezzanines, cubiertas y ampliaciones.',
-    href: '/estructuras',
-    img: '/estructuras/naves-porticos.jpg',
-    temas: [
-      { label: 'Escaleras', href: '/estructuras#escaleras-metalicas' },
-      { label: 'Mezzanine', href: '/estructuras#mezzanine-altillo' },
-      { label: 'Cubiertas', href: '/estructuras#cubiertas-comerciales' },
-    ],
-  },
-  {
-    slug: 'motorizacion',
-    kicker: 'Smart Shade',
-    titulo: 'Motorización y domótica',
-    desc: 'Wi-Fi, app y voz para persianas, cortinas y toldos.',
-    href: '/productos/motorizacion',
-    img: '/home/persianas-motor.jpg',
-    temas: [
-      { label: 'Motores Wi-Fi', href: '/productos/motorizacion' },
-      { label: 'Riel motor', href: '/productos/riel-motor' },
-    ],
-  },
-  {
-    slug: 'peliculas',
-    kicker: 'Vidrio inteligente',
-    titulo: 'Películas solares',
-    desc: 'HAVERKAMP: calor, rayos UV y seguridad sin tapar la vista.',
-    href: '/productos/peliculas',
-    img: '/home/peliculas.jpg',
-    temas: [
-      { label: 'Control solar', href: '/productos/peliculas' },
-      { label: 'Seguridad', href: '/productos/peliculas' },
-    ],
-  },
-  {
-    slug: 'decoracion',
-    kicker: 'Paredes con textura · arte',
-    titulo: 'Papel de colgadura y lienzos',
-    desc: 'Colecciones Safra Living y arte digital en lienzo.',
-    href: '/productos/papel',
-    img: '/home/decoracion.jpg',
-    temas: [
-      { label: 'Papel de colgadura', href: '/productos/papel' },
-      { label: 'Lienzos', href: '/productos/lienzo' },
-    ],
-  },
-]
+const bloques: Linea[] = familias.map((f, i) => ({
+  slug: f.slug,
+  kicker: f.kicker,
+  titulo: f.nombre,
+  desc: f.desc,
+  href: f.href,
+  img: f.img,
+  grande: i === 0,
+  temas: accesos[f.slug] || [],
+}))
+
+// Arriba, la familia principal en grande con las dos siguientes al lado; abajo, las otras dos.
+const lineas = bloques.slice(0, 3)
+const lineasMenores = bloques.slice(3)
 
 
 const confianza = [
@@ -192,13 +135,13 @@ export default function HomeDashboard({ cfg, dias = [] }: { cfg: ImagesConfig; d
           </div>
           {/* Sello Safri IA */}
           <Link href="/galeria-del-dia" className="hd-sello" aria-label="Safri IA, la IA propia de Fábrica de Cortinas Girardot">
-            <Image src="/safri-ia.png" alt="Safri IA" width={44} height={44} />
+            <Image src="/safri-ia-sello.png" alt="Safri IA" width={44} height={44} />
             <span><b>Safri IA</b> · nuestra inteligencia artificial propia · persianas inteligentes, empresa inteligente</span>
           </Link>
         </div>
       </section>
 
-      {/* ══════════ TRES LÍNEAS ══════════ */}
+      {/* ══════════ LAS CINCO FAMILIAS ══════════ */}
       <section className="section-sm" style={{ paddingTop: '32px' }}>
         <div className="container-site">
           <div className="hd-grid">
@@ -209,7 +152,7 @@ export default function HomeDashboard({ cfg, dias = [] }: { cfg: ImagesConfig; d
           </div>
           <div style={{ textAlign: 'center', marginTop: '22px' }}>
             <Link href="/productos" style={{ fontSize: '15px', fontWeight: 600, color: 'var(--gold-dark)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              Ver el portafolio completo <ArrowRight size={14} />
+              Ver todos los productos <ArrowRight size={14} />
             </Link>
           </div>
         </div>
@@ -261,11 +204,10 @@ export default function HomeDashboard({ cfg, dias = [] }: { cfg: ImagesConfig; d
         .hd-grid { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 290px 290px; gap: 16px; }
         .hd-tile { position: relative; border-radius: 22px; overflow: hidden; background: #ddd; box-shadow: 0 10px 30px rgba(0,0,0,0.08); isolation: isolate; }
         .hd-tile-grande { grid-row: 1 / 3; }
-        .hd-grid-3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+        .hd-grid-3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
         .hd-grid-3 .hd-tile { height: 250px; }
         .hd-grid-3 .hd-body { padding: 18px; }
-        .hd-grid-3 .hd-titulo { font-size: clamp(20px, 1.7vw, 25px); }
-        .hd-grid-3 .hd-desc { display: none; }
+        .hd-grid-3 .hd-titulo { font-size: clamp(22px, 2.2vw, 30px); }
         .hd-img { transition: transform .5s ease; }
         .hd-tile:hover .hd-img { transform: scale(1.04); }
         .hd-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,8,6,0.88) 0%, rgba(10,8,6,0.45) 45%, rgba(10,8,6,0.05) 75%); pointer-events: none; }
@@ -289,7 +231,7 @@ export default function HomeDashboard({ cfg, dias = [] }: { cfg: ImagesConfig; d
           .hd-grid { grid-template-columns: 1fr; grid-template-rows: none; }
           .hd-tile { height: 250px; }
           .hd-tile-grande { grid-row: auto; height: 320px; }
-          .hd-grid-3 { grid-template-columns: 1fr 1fr; }
+          .hd-grid-3 { grid-template-columns: 1fr; }
           .hd-conf { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 640px) {

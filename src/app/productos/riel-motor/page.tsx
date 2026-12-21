@@ -1,6 +1,14 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Wifi, Zap, Layers, Ruler, Smartphone } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { metaPagina } from '@/lib/catalogo'
+
+export const metadata = metaPagina(
+  '/productos/riel-motor',
+  'Riel con motor',
+  'Riel con motor para cortinas y panel japonés, armado y listo para instalar, con motor, control y todos sus componentes. Instalación en Girardot y la región.',
+)
 
 const sistemas = [
   {
@@ -91,20 +99,13 @@ export default async function RielMotorPage() {
     <div className="page-top">
       <div className="container-site">
 
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '32px', fontSize: '13px', color: 'var(--text-3)' }}>
-          <Link href="/productos" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Productos</Link>
-          <span>/</span>
-          <Link href="/productos/motorizacion" style={{ color: 'var(--text-3)', textDecoration: 'none' }}>Motorización</Link>
-          <span>/</span>
-          <span style={{ color: 'var(--text-2)' }}>Riel Motor Cortina y Panel ML</span>
-        </div>
+        <Migas a={{ href: '/productos/motorizacion', label: 'Motorización' }} style={{ marginBottom: '32px', fontSize: '13px' }} />
 
         {/* Header */}
         <div style={{ marginBottom: '48px', maxWidth: '680px' }}>
           <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Vendido por metro lineal</span>
           <h1 style={{ fontSize: 'clamp(26px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '16px' }}>
-            Riel Motor <span className="text-gold-gradient">Cortina y Panel</span>
+            Riel con motor <span className="text-gold-gradient">para cortina y panel</span>
           </h1>
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.75 }}>
             Sistema de riel motorizado para cortinas tradicionales y Panel Japonés, suministrado <strong>armado y listo para instalar</strong>, vendido por metro lineal.

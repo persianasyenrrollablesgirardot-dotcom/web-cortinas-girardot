@@ -1,6 +1,13 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/vintage'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const specs = [
   { label: 'Ancho mínimo',       value: '0.40 m' },
@@ -32,24 +39,23 @@ const diferencial = [
 
 export default async function VintagePage() {
   const cfg = await getImagesConfig()
-  const heroImg = cfg.productos_hero?.['vintage'] || '/safra/vintage/vintage-inspiracion.png'
+  const heroImg = cfg.productos_hero?.['vintage'] || '/muestras/vintage-inspiracion.jpg'
   return (
     <div className="page-top">
       <div className="container-site">
 
-        <Link href="/productos" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '15px', color: 'var(--text-3)', textDecoration: 'none', marginBottom: '36px' }}>
-          <ArrowLeft size={14} /> Volver a productos
-        </Link>
+        <Migas href={RUTA} />
 
         {/* Banner visual */}
         <div style={{ position: 'relative', marginBottom: '40px', borderRadius: '16px', overflow: 'hidden', height: '300px', border: '1px solid rgba(201,169,110,0.2)' }}>
-          <img src={heroImg} alt="Sistema Vintage" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
+          <img src={heroImg} alt="Vintage" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.88) 0%, rgba(8,14,26,0.55) 60%, rgba(8,14,26,0.1) 100%)' }} />
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 52px' }}>
-            <span className="badge" style={{ marginBottom: '14px', display: 'inline-flex', alignSelf: 'flex-start' }}>Sistema Vintage</span>
+            <span className="badge" style={{ marginBottom: '14px', display: 'inline-flex', alignSelf: 'flex-start' }}>{P.tag}</span>
             <h1 style={{ fontSize: 'clamp(24px, 3.5vw, 40px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF' }}>
-              La elegancia de una cortina, <span className="text-gold-gradient">la función de una vertical</span>
+              {P.nombre}
             </h1>
+            <p className="text-gold-gradient" style={{ fontSize: 'clamp(16px, 2vw, 21px)', fontWeight: 500, lineHeight: 1.25, marginTop: '6px' }}>{P.lema}</p>
             <p style={{ fontSize: '15px', color: 'rgba(238,242,255,0.7)', marginTop: '10px' }}>Lamas plegables · Hasta 6.0 × 5.85 m · Cenefa PVC</p>
           </div>
         </div>
@@ -57,7 +63,7 @@ export default async function VintagePage() {
         {/* Header + specs */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '56px', alignItems: 'start', marginBottom: '52px' }}>
           <div>
-            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Sistema Vintage</span>
+            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.nombre}</span>
             <h2 style={{ fontSize: 'clamp(26px, 3.5vw, 40px)', fontWeight: 300, lineHeight: 1.1, marginBottom: '16px' }}>
               Lamas verticales <span className="text-gold-gradient">plegables</span>
             </h2>
@@ -105,7 +111,7 @@ export default async function VintagePage() {
           <p style={{ fontSize: '14px', color: 'var(--text-3)', marginBottom: '20px' }}>100% Poliéster · 200 g/m² · Termofijado · GREENGUARD · OEKO-TEX</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '20px' }}>
             {[
-              { src: '/safra/vintage/vintage-inspiracion.png', nombre: 'Inspiración 2', sub: 'Gris · Taupe · Beige' },
+              { src: '/muestras/vintage-inspiracion.jpg', nombre: 'Inspiración 2', sub: 'Gris · Taupe · Beige' },
               { src: '/safra/vintage/vintage-musa.png',        nombre: 'Musa 2',         sub: 'Blanco · Marfil · Beige' },
               { src: '/safra/vintage/vintage-nina.png',        nombre: 'Nina 2',          sub: 'Gris · Plata · Arena' },
             ].map((t) => (

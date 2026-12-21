@@ -1,25 +1,21 @@
 import Link from 'next/link'
+import { familias } from '@/lib/catalogo'
 
-const cols = [
+// Las mismas cinco familias del menú, con los mismos nombres y en el mismo orden.
+const cols: { title: string; links: [string, string][]; extra?: string }[] = [
   {
     title: 'Productos',
     links: [
-      ['Persianas y cortinas', '/persianas'],
-      ['Motorización', '/productos/motorizacion'],
-      ['Pérgolas metálicas', '/productos/pergolas-metalicas'],
-      ['Estructuras metálicas', '/estructuras'],
-      ['Toldos', '/productos/toldos-brazos'],
-      ['Películas solares', '/productos/peliculas'],
-      ['Lienzos y papel', '/productos/lienzo'],
+      ...familias.map((f): [string, string] => [f.nombre, f.href]),
+      ['Todos los productos', '/productos'],
     ],
   },
   {
     title: 'Empresa',
     links: [
       ['Nosotros',  '/nosotros'],
-      ['Galería del día', '/galeria-del-dia'],
       ['Proyectos', '/proyectos'],
-      ['Blog',      '/blog'],
+      ['Galería del día', '/galeria-del-dia'],
       ['Contacto',  '/contacto'],
     ],
   },
@@ -57,7 +53,7 @@ export default function Footer() {
             </p>
             <Link href="/galeria-del-dia" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none', marginBottom: '14px' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/safri-ia.png" alt="Safri IA" width={34} height={34} />
+              <img src="/safri-ia-sello.png" alt="Safri IA" width={34} height={34} loading="lazy" />
               <span style={{ fontSize: '12px', color: 'var(--text-3)', lineHeight: 1.3 }}><b style={{ color: 'var(--gold)' }}>Safri IA</b><br />IA propia · contenido diario</span>
             </Link>
             <a
@@ -107,10 +103,6 @@ export default function Footer() {
           <p style={{ fontSize: '16px', color: 'var(--text-3)' }}>
             © {new Date().getFullYear()} Fábrica de Cortinas Girardot. Todos los derechos reservados.
           </p>
-          <Link href="/admin" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '16px', color: 'var(--gold)', textDecoration: 'none', padding: '5px 12px', border: '1px solid rgba(201,169,110,0.2)', borderRadius: '8px', background: 'rgba(201,169,110,0.05)' }}>
-            <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--gold)', display: 'inline-block' }} />
-            Panel Admin
-          </Link>
         </div>
 
       </div>

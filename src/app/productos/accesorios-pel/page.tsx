@@ -2,27 +2,24 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { totalAccesorios, totalSistemas } from '@/lib/sistemas-accesorios'
 import Catalogo from './Catalogo'
+import { metaProducto } from '@/lib/catalogo'
 import styles from './accesorios.module.css'
 
-export const metadata = {
-  title: 'Repuestos y accesorios para persianas | Persianas Girardot',
-  description: 'Busque controles, soportes, rieles, topes y otros repuestos por sistema o referencia. Suministro e instalación en Girardot y alrededores.',
-  alternates: { canonical: '/productos/accesorios-pel' },
-}
+export const metadata = metaProducto('/productos/accesorios-pel')
 
 export default function AccesoriosPelPage() {
   return (
     <div className="page-top">
       <div className={`container-site ${styles.page}`}>
         <nav aria-label="Ruta de navegación" className={styles.breadcrumb}>
-          <Link href="/productos">Productos</Link>
+          <Link href="/productos#repuestos">Repuestos</Link>
           <span aria-hidden="true">/</span>
           <span>Repuestos de persianas</span>
         </nav>
         <header className={styles.intro}>
           <div>
             <div className={styles.eyebrow}>{totalAccesorios} referencias · {totalSistemas} sistemas</div>
-            <h1>Accesorios para <span>persianas</span></h1>
+            <h1>Repuestos de <span>persianas</span></h1>
             <p>Busque por nombre o referencia, o elija el sistema para comparar las piezas.</p>
           </div>
           <Link className="btn-primary" href="/cotizar">Solicitar cotización <ArrowRight size={16} /></Link>

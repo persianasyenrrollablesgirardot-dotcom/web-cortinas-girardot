@@ -1,10 +1,17 @@
 import fs from 'fs'
 import path from 'path'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Shield, Ruler, Layers, Thermometer, Star } from 'lucide-react'
+import { ArrowRight, Shield, Ruler, Layers, Thermometer, Star } from 'lucide-react'
 import ProductCover from '@/components/ProductCover'
 import { getImagesConfig } from '@/lib/getImagesConfig'
 import GaleriaFotos from '@/components/GaleriaFotos'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/enrollables'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const specs = [
   { Icon: Ruler,       label: 'Ancho máximo manual',  value: 'Hasta 3,00 m' },
@@ -85,9 +92,7 @@ export default async function EnrollablesPage() {
     <div className="page-top">
       <div className="container-site">
 
-        <Link href="/productos" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '15px', color: 'var(--text-3)', textDecoration: 'none', marginBottom: '36px' }}>
-          <ArrowLeft size={14} /> Volver a productos
-        </Link>
+        <Migas href={RUTA} />
 
         {heroImg ? (
           <div style={{ position: 'relative', borderRadius: '16px', overflow: 'hidden', height: '380px', border: '1px solid rgba(201,169,110,0.2)', marginBottom: '36px' }}>
@@ -104,10 +109,11 @@ export default async function EnrollablesPage() {
         {/* Header */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '56px', alignItems: 'start', marginBottom: '52px' }}>
           <div>
-            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Persianas Enrollables</span>
-            <h1 style={{ fontSize: 'clamp(30px, 4vw, 48px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '16px' }}>
-              Control total de <span className="text-gold-gradient">luz y privacidad</span>
+            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.tag}</span>
+            <h1 style={{ fontSize: 'clamp(30px, 4vw, 48px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '8px' }}>
+              {P.nombre}
             </h1>
+            <p className="text-gold-gradient" style={{ fontSize: 'clamp(17px, 2vw, 22px)', fontWeight: 500, lineHeight: 1.25, marginBottom: '16px' }}>{P.lema}</p>
             <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7, marginBottom: '20px' }}>
               Disponible en versión Estándar y Premium con cabezal metálico. Fabricadas con telas certificadas internacionalmente y con garantía por escrito: <strong style={{ color: 'var(--gold)' }}>3 años en tela Screen Solar</strong>.
             </p>

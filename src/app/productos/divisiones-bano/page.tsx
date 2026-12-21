@@ -1,13 +1,13 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, ArrowDown, ShieldCheck, Ruler, Droplets } from 'lucide-react'
 import { divisiones, proceso, entregables, PENDIENTE } from './divisiones'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
 
-export const metadata: Metadata = {
-  title: 'Divisiones de baño en vidrio templado en Girardot: fija, corredera, abatible, plegable, frameless | Fábrica de Cortinas Girardot',
-  description:
-    'Divisiones de baño solo en vidrio templado de seguridad NTC 1578, sin marcos de aluminio: fija walk-in, corredera, abatible, plegable, esquinera y frameless, más mampara para tina. Herrajes en acero inoxidable, sellado antihongos. Girardot, Melgar y la región.',
-}
+const RUTA = '/productos/divisiones-bano'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 function Pendiente({ children }: { children: React.ReactNode }) {
   return (
@@ -31,15 +31,18 @@ export default function DivisionesBanoPage() {
     <div className="page-top">
       <div className="container-site">
 
+        <Migas href={RUTA} style={{ marginBottom: '20px', fontSize: '13px' }} />
+
         {/* Hero */}
         <div className="hero-section" style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', marginBottom: '40px', minHeight: '360px', border: '1px solid rgba(201,169,110,0.18)', background: '#0B1526' }}>
           <img src={portada.img} alt={portada.imgAlt} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.92) 0%, rgba(8,14,26,0.6) 55%, rgba(8,14,26,0.15) 100%)' }} />
           <div style={{ position: 'relative', padding: 'clamp(28px, 5vw, 56px)', maxWidth: '660px' }}>
-            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Divisiones de baño · Solo vidrio templado</span>
-            <h1 style={{ fontSize: 'clamp(30px, 4.6vw, 54px)', fontWeight: 300, lineHeight: 1.06, color: '#EEF2FF', marginBottom: '14px' }}>
-              Vidrio con norma,<br /><span className="text-gold-gradient" style={{ fontWeight: 500 }}>sellado que no gotea</span>
+            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.tag}</span>
+            <h1 style={{ fontSize: 'clamp(30px, 4.6vw, 54px)', fontWeight: 300, lineHeight: 1.06, color: '#EEF2FF', marginBottom: '10px' }}>
+              {P.nombre}
             </h1>
+            <p className="text-gold-gradient" style={{ fontSize: 'clamp(18px, 2.2vw, 24px)', fontWeight: 500, lineHeight: 1.25, marginBottom: '14px' }}>{P.lema}</p>
             <p style={{ fontSize: '16px', color: 'rgba(238,242,255,0.7)', lineHeight: 1.65, marginBottom: '22px' }}>
               Fija walk-in, corredera, abatible, plegable, esquinera y frameless, más mampara para tina. Todo en vidrio templado de seguridad NTC 1578, con herrajes en acero inoxidable y sellado antihongos. Sin marco de aluminio perimetral: no fabricamos ese sistema.
             </p>

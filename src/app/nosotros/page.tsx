@@ -1,6 +1,13 @@
 import Link from 'next/link'
 import { ArrowRight, Shield, Award, MapPin, Phone } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import { metaPagina } from '@/lib/catalogo'
+
+export const metadata = metaPagina(
+  '/nosotros',
+  'Nosotros',
+  'Fábrica de Cortinas Girardot: especialistas en sistemas de control solar para el clima de la región, con instalación profesional y garantía por escrito.',
+)
 
 const valores = [
   { Icon: Shield, t: 'Calidad certificada',  d: 'Telas con certificaciones como OEKO-TEX y GREENGUARD, indicadas en la ficha de cada una.' },

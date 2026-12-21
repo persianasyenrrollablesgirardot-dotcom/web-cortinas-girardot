@@ -1,6 +1,13 @@
 import { MessageCircle, MapPin, Clock, Phone } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
 import ContactoForm from './ContactoForm'
+import { metaPagina } from '@/lib/catalogo'
+
+export const metadata = metaPagina(
+  '/contacto',
+  'Contacto',
+  'Escríbanos por WhatsApp al 320 238 1865 o al 322 366 3825, o deje sus datos en el formulario. Atendemos Girardot, Melgar, Ricaurte, Flandes y Bogotá.',
+)
 
 const info = [
   { Icon: MessageCircle, label: 'WhatsApp principal', value: '320 238 1865', href: 'https://wa.me/573202381865', action: 'Abrir chat' },
@@ -20,7 +27,7 @@ export default async function ContactoPage() {
         <div style={{ marginBottom: '48px', maxWidth: '560px' }}>
           <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Contáctenos</span>
           <h1 style={{ fontSize: 'clamp(32px, 4.5vw, 52px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '14px' }}>
-            Estamos para <span className="text-gold-gradient">ayudarte</span>
+            Estamos para <span className="text-gold-gradient">ayudarle</span>
           </h1>
           <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7 }}>
             Escríbanos por WhatsApp o complete el formulario. Respondemos el mismo día en horario de atención.

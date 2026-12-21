@@ -1,6 +1,13 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Sun, Settings, Zap, Shield, Layers, Droplets } from 'lucide-react'
+import { ArrowRight, Sun, Settings, Zap, Shield, Layers, Droplets } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/toldo-romano'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const specs = [
   { Icon: Sun,      label: 'Uso',                    value: 'Exterior — terraza, patio, jardín' },
@@ -92,9 +99,7 @@ export default async function ToldoRomanoPage() {
     <div className="page-top">
       <div className="container-site">
 
-        <Link href="/productos" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '15px', color: 'var(--text-3)', textDecoration: 'none', marginBottom: '36px' }}>
-          <ArrowLeft size={14} /> Volver a productos
-        </Link>
+        <Migas href={RUTA} />
 
         {/* Hero visual */}
         <div style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', marginBottom: '36px', height: '280px', background: 'linear-gradient(135deg, #0D1A10 0%, #091408 60%, #0F1A0C 100%)', border: '1px solid rgba(201,169,110,0.18)' }}>
@@ -115,10 +120,11 @@ export default async function ToldoRomanoPage() {
             <rect x="80" y="222" width="640" height="10" rx="4" fill="rgba(201,169,110,0.6)" />
           </svg>}
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 56px' }}>
-            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>Exteriores · Toldo Romano Corredizo</p>
-            <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF', marginBottom: '12px' }}>
-              Sombra elegante para<br /><span style={{ color: 'var(--gold-light)', fontWeight: 500 }}>terrazas y patios</span>
+            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>{P.tag}</p>
+            <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF', marginBottom: '6px' }}>
+              {P.nombre}
             </h1>
+            <p style={{ fontSize: 'clamp(16px, 2vw, 21px)', color: 'var(--gold-light)', fontWeight: 500, lineHeight: 1.25, marginBottom: '12px' }}>{P.lema}</p>
             <p style={{ fontSize: '15px', color: 'rgba(238,242,255,0.6)', maxWidth: '480px' }}>
               Sistema de plegado romano para exteriores — manual o motorizado · 3 acabados · tela Solar Screen.
             </p>

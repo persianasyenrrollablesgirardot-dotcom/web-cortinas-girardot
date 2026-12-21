@@ -3,17 +3,21 @@
 import { useState } from 'react'
 import { abrirWhatsApp, enviarSolicitud } from '@/lib/enviarSolicitud'
 
+export type GrupoFormulario = { grupo: string; items: { nombre: string; tipos: string[] }[] }
+
 interface CotizarFormProps {
-  sistemasGrupos: { grupo: string; items: string[] }[]
+  sistemasGrupos: GrupoFormulario[]
   sistemaInicial?: string
+  tipoInicial?: string
 }
 
-export default function CotizarForm({ sistemasGrupos, sistemaInicial = '' }: CotizarFormProps) {
+export default function CotizarForm({ sistemasGrupos, sistemaInicial = '', tipoInicial = '' }: CotizarFormProps) {
   const [formData, setFormData] = useState({
     nombre: '',
     whatsapp: '',
     ciudad: '',
     sistema: sistemaInicial,
+    tipo: tipoInicial,
     ventanas: '',
     motorizacion: '',
     notas: '',
@@ -24,8 +28,17 @@ export default function CotizarForm({ sistemasGrupos, sistemaInicial = '' }: Cot
   const [aviso, setAviso] = useState<string | null>(null)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    // Al cambiar de producto, la variante escogida para el anterior ya no aplica.
+    if (e.target.name === 'sistema') {
+      setFormData({ ...formData, sistema: e.target.value, tipo: '' })
+      return
+    }
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
+
+  // Variantes del producto escogido (por ejemplo, blackout o screen en enrollables).
+  const tipos = sistemasGrupos.flatMap((g) => g.items).find((it) => it.nombre === formData.sistema)?.tipos || []
+  const producto = formData.tipo ? `${formData.sistema} — ${formData.tipo}` : formData.sistema
 
   /**
    * PRIMERO SE GUARDA, DESPUÉS SE ABRE WHATSAPP.
@@ -44,7 +57,8 @@ export default function CotizarForm({ sistemasGrupos, sistemaInicial = '' }: Cot
     setAviso(null)
 
     const detalles = [
-      formData.sistema ? `Sistema: ${formData.sistema}` : '',
+      // La etiqueta «Sistema:» se conserva: es la que ya lee la bandeja de solicitudes.
+      producto ? `Sistema: ${producto}` : '',
       formData.ventanas ? `Ventanas: ${formData.ventanas}` : '',
       formData.motorizacion ? `Motorización: ${formData.motorizacion}` : '',
       formData.notas ? `Notas: ${formData.notas}` : ''
@@ -73,7 +87,7 @@ export default function CotizarForm({ sistemasGrupos, sistemaInicial = '' }: Cot
 - *Ciudad:* ${formData.ciudad}
 
 *Detalles del proyecto:*
-- *Sistema:* ${formData.sistema || 'No especificado'}
+- *Sistema:* ${producto || 'No especificado'}
 - *Ventanas:* ${formData.ventanas || 'No especificado'}
 - *Motorización:* ${formData.motorizacion || 'No especificado'}
 - *Notas:* ${formData.notas || 'Ninguna'}
@@ -103,16 +117,26 @@ Quedo atento a su respuesta.`
       </div>
 
       <div>
-        <label style={{ display: 'block', fontSize: '16px', color: 'var(--text-3)', marginBottom: '7px' }}>Tipo de sistema</label>
-        <select name="sistema" value={formData.sistema} onChange={handleChange} className="input" style={{ appearance: 'none', background: 'var(--surface)' }}>
+        <label htmlFor="cot-sistema" style={{ display: 'block', fontSize: '16px', color: 'var(--text-3)', marginBottom: '7px' }}>¿Qué producto le interesa?</label>
+        <select id="cot-sistema" name="sistema" value={formData.sistema} onChange={handleChange} className="input" style={{ appearance: 'none', background: 'var(--surface)' }}>
           <option value="">Seleccionar...</option>
           {sistemasGrupos.map((g) => (
             <optgroup key={g.grupo} label={g.grupo}>
-              {g.items.map((s) => <option key={s} value={s}>{s}</option>)}
+              {g.items.map((it) => <option key={it.nombre} value={it.nombre}>{it.nombre}</option>)}
             </optgroup>
           ))}
         </select>
       </div>
+
+      {tipos.length > 0 && (
+        <div>
+          <label htmlFor="cot-tipo" style={{ display: 'block', fontSize: '16px', color: 'var(--text-3)', marginBottom: '7px' }}>¿Cuál? <span style={{ fontSize: '14px' }}>(si ya lo sabe)</span></label>
+          <select id="cot-tipo" name="tipo" value={formData.tipo} onChange={handleChange} className="input" style={{ appearance: 'none', background: 'var(--surface)' }}>
+            <option value="">No sé aún</option>
+            {tipos.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
+        </div>
+      )}
 
       <div className="cot-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
         <div>

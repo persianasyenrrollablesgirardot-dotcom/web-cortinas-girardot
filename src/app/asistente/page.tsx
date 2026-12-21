@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { Bot, ArrowLeft } from 'lucide-react'
 
+// Página en desarrollo, sin enlace desde el sitio: no se le ofrece a Google.
+export const metadata = { title: 'Asistente', robots: { index: false, follow: false } }
+
 export default async function AsistentePage() {
   return (
     <div className="min-h-screen pt-28 pb-20 flex items-center justify-center">

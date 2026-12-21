@@ -5,8 +5,7 @@ import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
-
-const SITE_URL = 'https://persianasgirardot.info'
+import { SITE_URL, SITE_NAME, IMAGEN_SITIO } from '@/lib/catalogo'
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
@@ -18,8 +17,8 @@ const localBusinessSchema = {
   url: SITE_URL,
   telephone: '+573202381865',
   email: 'fabricadecortinasgirardot@gmail.com',
-  image: `${SITE_URL}/hero_banner.png`,
-  logo: `${SITE_URL}/hero_banner.png`,
+  image: `${SITE_URL}${IMAGEN_SITIO}`,
+  logo: `${SITE_URL}${IMAGEN_SITIO}`,
   priceRange: '$$',
   currenciesAccepted: 'COP',
   paymentAccepted: 'Efectivo, Transferencia, Nequi, Daviplata',
@@ -83,14 +82,19 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
+// La dirección oficial (canonical) no va aquí: la heredaban todas las páginas y a Google le
+// decía que eran copias de la portada. Cada página declara la suya con `metaPagina`.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Fábrica de Cortinas Girardot | Persianas e Instalación Profesional',
+  // Cada página pone su nombre y aquí se le agrega el del sitio: «Enrollables | Fábrica de Cortinas Girardot».
+  title: {
+    default: 'Fábrica de Cortinas Girardot | Persianas e Instalación Profesional',
+    template: `%s | ${SITE_NAME}`,
+  },
   description:
     'Persianas enrollables, Sheer Elegance, verticales y sistemas motorizados. Instalación profesional en Girardot, Melgar, Ricaurte y Flandes. Garantía por escrito.',
   keywords:
     'cortinas girardot, persianas girardot, enrollables, sheer elegance, panel japonés, motorización, domotica, melgar, ricaurte, flandes',
-  alternates: { canonical: SITE_URL },
   openGraph: {
     title: 'Fábrica de Cortinas Girardot',
     description: 'Instalación profesional de persianas y sistemas de control solar. Garantía por escrito.',
@@ -98,13 +102,13 @@ export const metadata: Metadata = {
     siteName: 'Fábrica de Cortinas Girardot',
     locale: 'es_CO',
     type: 'website',
-    images: [{ url: '/hero_banner.png', width: 1200, height: 630, alt: 'Fábrica de Cortinas Girardot' }],
+    images: [{ url: IMAGEN_SITIO, width: 1920, height: 1080, alt: 'Fábrica de Cortinas Girardot' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Fábrica de Cortinas Girardot',
     description: 'Persianas e instalación profesional en Girardot y la región.',
-    images: ['/hero_banner.png'],
+    images: [IMAGEN_SITIO],
   },
   robots: { index: true, follow: true },
 }

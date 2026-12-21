@@ -1,10 +1,17 @@
 import fs from 'fs'
 import path from 'path'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import ProductCover from '@/components/ProductCover'
 import { getImagesConfig } from '@/lib/getImagesConfig'
 import GaleriaFotos from '@/components/GaleriaFotos'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/sheer-elegance'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const alturas = [
   { cenefa: 'R24',       max: '3.50 m', nota: 'Mayor altura disponible' },
@@ -64,9 +71,7 @@ export default async function SheerElegancePage() {
     <div className="page-top">
       <div className="container-site">
 
-        <Link href="/productos" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '15px', color: 'var(--text-3)', textDecoration: 'none', marginBottom: '24px' }}>
-          <ArrowLeft size={14} /> Volver a productos
-        </Link>
+        <Migas href={RUTA} style={{ marginBottom: '24px' }} />
 
         {heroImg ? (
           <div style={{ position: 'relative', borderRadius: '16px', overflow: 'hidden', height: '380px', border: '1px solid rgba(201,169,110,0.2)', marginBottom: '36px' }}>
@@ -83,10 +88,11 @@ export default async function SheerElegancePage() {
         {/* Header */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '56px', alignItems: 'start', marginBottom: '52px' }}>
           <div>
-            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Sheer Elegance</span>
-            <h1 style={{ fontSize: 'clamp(30px, 4vw, 48px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '16px' }}>
-              Elegancia y luz <span className="text-gold-gradient">en perfecta armonía</span>
+            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.tag}</span>
+            <h1 style={{ fontSize: 'clamp(30px, 4vw, 48px)', fontWeight: 300, lineHeight: 1.08, marginBottom: '8px' }}>
+              {P.nombre}
             </h1>
+            <p className="text-gold-gradient" style={{ fontSize: 'clamp(17px, 2vw, 22px)', fontWeight: 500, lineHeight: 1.25, marginBottom: '16px' }}>{P.lema}</p>
             <p style={{ fontSize: '15px', color: 'var(--text-2)', lineHeight: 1.7, marginBottom: '16px' }}>
               Sistema de doble función: tela compuesta con franjas opacas rectangulares y malla abierta traslúcida. Controla la privacidad o el trasluz deseado en el espacio.
             </p>

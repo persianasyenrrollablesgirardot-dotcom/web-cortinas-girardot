@@ -1,6 +1,13 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/cortina'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 const colecciones = [
   {
@@ -71,7 +78,7 @@ const especificaciones = [
   { label: 'Ancho máximo',        value: '6.0 m' },
   { label: 'Cenefa PVC',          value: 'Disponible como accesorio adicional (ml)' },
   { label: 'Certificaciones',     value: 'PASS NFPA-701 · OEKO-TEX Standard 100' },
-  { label: 'Motorización',        value: 'Compatible con Riel Motor Cortina y Panel' },
+  { label: 'Motorización',        value: 'Compatible con riel con motor' },
 ]
 
 const cuidados = [
@@ -91,9 +98,7 @@ export default async function CortinaPage() {
     <div className="page-top">
       <div className="container-site">
 
-        <Link href="/productos" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '15px', color: 'var(--text-3)', textDecoration: 'none', marginBottom: '36px' }}>
-          <ArrowLeft size={14} /> Volver a productos
-        </Link>
+        <Migas href={RUTA} />
 
         {/* Banner */}
         <div style={{ position: 'relative', marginBottom: '40px', borderRadius: '16px', overflow: 'hidden', height: '300px', border: '1px solid rgba(201,169,110,0.2)' }}>
@@ -101,12 +106,12 @@ export default async function CortinaPage() {
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.88) 0%, rgba(8,14,26,0.55) 65%, rgba(8,14,26,0.1) 100%)' }} />
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 52px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-              <span className="badge" style={{ display: 'inline-flex' }}>Colección Cortina</span>
-              <span className="tag" style={{ fontSize: '12px', color: '#EEF2FF' }}>Lanzamiento 2026</span>
+              <span className="badge" style={{ display: 'inline-flex' }}>{P.tag}</span>
             </div>
             <h1 style={{ fontSize: 'clamp(22px, 3.2vw, 38px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF' }}>
-              Luxury · Brisa · LaMar — <span className="text-gold-gradient">tres colecciones</span>
+              {P.nombre}
             </h1>
+            <p className="text-gold-gradient" style={{ fontSize: 'clamp(16px, 2vw, 21px)', fontWeight: 500, lineHeight: 1.25, marginTop: '6px' }}>{P.lema}</p>
             <p style={{ fontSize: '15px', color: 'rgba(238,242,255,0.7)', marginTop: '10px' }}>Onda Moderna · Pliegue Francés · Blackout · Dimout · Velo · NFPA-701 · OEKO-TEX</p>
           </div>
         </div>
@@ -173,6 +178,13 @@ export default async function CortinaPage() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Rieles */}
+        <div style={{ display: 'flex', gap: '10px', marginBottom: '28px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <span style={{ fontSize: '14px', color: 'var(--text-3)' }}>Para colgarlas:</span>
+          <Link href="/productos/riel-cortina" className="btn-secondary" style={{ fontSize: '14px', padding: '8px 14px' }}>Rieles para cortina <ArrowRight size={13} /></Link>
+          <Link href="/productos/riel-motor" className="btn-secondary" style={{ fontSize: '14px', padding: '8px 14px' }}>Riel con motor <ArrowRight size={13} /></Link>
         </div>
 
         {/* Certificaciones */}

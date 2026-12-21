@@ -1,13 +1,13 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, ArrowDown, FileCheck2, HardHat, Ruler } from 'lucide-react'
 import { estructuras, proceso, entregables, PENDIENTE } from './estructuras'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
 
-export const metadata: Metadata = {
-  title: 'Estructuras metálicas en Girardot: escaleras, mezzanines, cubiertas, ampliaciones, naves | Fábrica de Cortinas Girardot',
-  description:
-    'Línea de estructura metálica de construcción con diseño firmado: escaleras, mezzanines, domos, cubiertas de locales y bodegas, ampliaciones de segundo piso, fachadas comerciales, pasarelas y naves. Girardot, Melgar y la región.',
-}
+const RUTA = '/estructuras'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 function Pendiente({ children }: { children: React.ReactNode }) {
   return (
@@ -36,10 +36,11 @@ export default function EstructurasPage() {
           <img src={portada.img} alt={portada.imgAlt} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.92) 0%, rgba(8,14,26,0.6) 55%, rgba(8,14,26,0.15) 100%)' }} />
           <div style={{ position: 'relative', padding: 'clamp(28px, 5vw, 56px)', maxWidth: '660px' }}>
-            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>Estructuras metálicas · Construcción</span>
-            <h1 style={{ fontSize: 'clamp(30px, 4.6vw, 54px)', fontWeight: 300, lineHeight: 1.06, color: '#EEF2FF', marginBottom: '14px' }}>
-              Acero con cálculo,<br /><span className="text-gold-gradient" style={{ fontWeight: 500 }}>de la escalera a la nave</span>
+            <span className="badge" style={{ marginBottom: '16px', display: 'inline-flex' }}>{P.tag}</span>
+            <h1 style={{ fontSize: 'clamp(30px, 4.6vw, 54px)', fontWeight: 300, lineHeight: 1.06, color: '#EEF2FF', marginBottom: '10px' }}>
+              {P.nombre}
             </h1>
+            <p className="text-gold-gradient" style={{ fontSize: 'clamp(18px, 2.2vw, 24px)', fontWeight: 500, lineHeight: 1.25, marginBottom: '14px' }}>{P.lema}</p>
             <p style={{ fontSize: '16px', color: 'rgba(238,242,255,0.7)', lineHeight: 1.65, marginBottom: '22px' }}>
               Escaleras, mezzanines, domos, cubiertas de locales y bodegas, segundos pisos, fachadas comerciales, pasarelas y naves. Diseño firmado por ingeniero, fabricación en taller y montaje. Nada se fabrica sin memoria de cálculo.
             </p>

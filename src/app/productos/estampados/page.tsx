@@ -1,6 +1,13 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Printer, Layers, Ruler, Star, Palette, Image as ImageIcon } from 'lucide-react'
+import { ArrowRight, Printer, Layers, Ruler, Star, Palette, Image as ImageIcon } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import Migas from '@/components/Migas'
+import { buscarProducto, metaProducto } from '@/lib/catalogo'
+
+const RUTA = '/productos/estampados'
+export const metadata = metaProducto(RUTA)
+// Nombre, lema y etiqueta salen del catálogo: son los mismos del menú y de la tarjeta.
+const { producto: P } = buscarProducto(RUTA)!
 
 /* ─── ESPECIFICACIONES TÉCNICAS ───────────────────── */
 const specs = [
@@ -101,9 +108,7 @@ export default async function EstampadosPage() {
     <div className="page-top">
       <div className="container-site">
 
-        <Link href="/productos" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '15px', color: 'var(--text-3)', textDecoration: 'none', marginBottom: '36px' }}>
-          <ArrowLeft size={14} /> Volver a productos
-        </Link>
+        <Migas href={RUTA} />
 
         {/* Hero */}
         <div style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', marginBottom: '36px', height: '280px', border: '1px solid rgba(201,169,110,0.18)' }}>
@@ -125,10 +130,11 @@ export default async function EstampadosPage() {
           )}
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,14,26,0.90) 0%, rgba(8,14,26,0.65) 50%, rgba(8,14,26,0.3) 100%)' }} />
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 56px' }}>
-            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>Catálogo de diseños</p>
-            <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF', marginBottom: '12px' }}>
-              Persianas con<br /><span style={{ color: 'var(--gold-light)', fontWeight: 500 }}>impresión digital personalizada</span>
+            <p style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', fontWeight: 700 }}>{P.tag}</p>
+            <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.1, color: '#EEF2FF', marginBottom: '6px' }}>
+              {P.nombre}
             </h1>
+            <p style={{ fontSize: 'clamp(16px, 2vw, 21px)', color: 'var(--gold-light)', fontWeight: 500, lineHeight: 1.25, marginBottom: '12px' }}>{P.lema}</p>
             <p style={{ fontSize: '15px', color: 'rgba(238,242,255,0.6)', maxWidth: '480px' }}>
               +400 diseños en 7 categorías · Imágenes 123RF y Shutterstock · Alta resolución
             </p>

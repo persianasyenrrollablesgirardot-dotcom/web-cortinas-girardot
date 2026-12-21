@@ -1,6 +1,15 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
+import { metaPagina } from '@/lib/catalogo'
+
+// Todavía no hay artículos publicados: la página no se enlaza ni se le ofrece a Google.
+export const metadata = metaPagina(
+  '/blog',
+  'Blog',
+  'Consejos sobre persianas, cortinas y control solar para el clima de Girardot.',
+  { robots: { index: false, follow: true } },
+)
 
 const posts = [
   {

@@ -1,35 +1,29 @@
 import type { MetadataRoute } from 'next'
+import { familias, SITE_URL } from '@/lib/catalogo'
 
-const BASE = 'https://persianasgirardot.info'
-
+// El mapa sale del catálogo: una página nueva aparece sola y ninguna se queda por fuera
+// (antes faltaban los rieles y se listaba el blog sin artículos).
 export default function sitemap(): MetadataRoute.Sitemap {
-  const productos = [
-    'enrollables', 'sheer-elegance', 'romana', 'hanas', 'vintage',
-    'verticales', 'panel', 'cortina', 'motorizacion', 'peliculas',
-    'papel', 'lienzo', 'estampados', 'pergolas', 'toldo-romano',
-    'accesorios-pergolas', 'accesorios-toldos', 'accesorios-pel', 'toldos-brazos',
-    'divisiones-bano',
+  const hoy = new Date()
+  const fijas: [string, 'daily' | 'weekly' | 'monthly', number][] = [
+    ['', 'weekly', 1.0],
+    ['/productos', 'weekly', 0.9],
+    ['/persianas', 'weekly', 0.9],
+    ['/exteriores', 'weekly', 0.9],
+    ['/proyectos', 'weekly', 0.7],
+    ['/galeria-del-dia', 'daily', 0.7],
+    ['/cotizar', 'monthly', 0.9],
+    ['/contacto', 'monthly', 0.8],
+    ['/nosotros', 'monthly', 0.6],
+    ['/productos/riel-motor', 'monthly', 0.6],
   ]
+  const yaListadas = new Set(fijas.map(([ruta]) => ruta))
+  const productos = familias
+    .flatMap((f) => f.productos)
+    .filter((p) => !yaListadas.has(p.href))
 
   return [
-    { url: BASE,              lastModified: new Date(), changeFrequency: 'weekly',  priority: 1.0 },
-    { url: `${BASE}/productos`, lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.9 },
-    { url: `${BASE}/galeria-del-dia`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.7 },
-    { url: `${BASE}/persianas`, lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.9 },
-    { url: `${BASE}/exteriores`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/estructuras`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/productos/pergolas-metalicas`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/productos/pergolas-metalicas/accesorios`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/cotizar`,   lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE}/contacto`,  lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/proyectos`, lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.7 },
-    { url: `${BASE}/nosotros`,  lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE}/blog`,      lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.6 },
-    ...productos.map((slug) => ({
-      url: `${BASE}/productos/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
+    ...fijas.map(([ruta, changeFrequency, priority]) => ({ url: `${SITE_URL}${ruta}`, lastModified: hoy, changeFrequency, priority })),
+    ...productos.map((p) => ({ url: `${SITE_URL}${p.href}`, lastModified: hoy, changeFrequency: 'monthly' as const, priority: 0.8 })),
   ]
 }

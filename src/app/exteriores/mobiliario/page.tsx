@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Armchair, Sofa, Sun, Table2, Palette, ShieldCheck } from 'lucide-react'
+import { metaPagina } from '@/lib/catalogo'
 
-export const metadata: Metadata = {
-  title: 'Mobiliario de exterior para Girardot: mimbre, ratán sintético, cordón náutico, asoleadoras y madera maciza | Fábrica de Cortinas Girardot',
-  description:
-    'Salas y comedores en mimbre natural y ratán sintético, muebles de cordón náutico, asoleadoras de piscina y mesas de madera maciza con base metálica, para Girardot, Melgar y el Alto Magdalena.',
-}
+
+export const metadata = metaPagina(
+  '/exteriores/mobiliario',
+  'Mobiliario de exterior',
+  'Salas y comedores en mimbre natural y ratán sintético, muebles de cordón náutico, asoleadoras de piscina y mesas de madera maciza con base metálica, para Girardot, Melgar y el Alto Magdalena.',
+)
 
 type Categoria = {
   slug: string

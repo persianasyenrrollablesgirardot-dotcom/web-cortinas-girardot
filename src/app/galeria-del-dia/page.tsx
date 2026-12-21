@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { cargarGaleriaDia, fechaLarga } from '@/lib/galeriaDia'
 import { ArrowRight } from 'lucide-react'
+import { metaPagina } from '@/lib/catalogo'
 
-export const metadata: Metadata = {
-  title: 'Galería del día | Fábrica de Cortinas Girardot',
-  description: 'Cada día una idea nueva: persianas, pérgolas metálicas, toldos y estructuras para el clima de Girardot. Imágenes de referencia y datos técnicos.',
-}
+export const metadata = metaPagina(
+  '/galeria-del-dia',
+  'Galería del día',
+  'Cada día una idea nueva: persianas, pérgolas metálicas, toldos y estructuras para el clima de Girardot. Imágenes de referencia y datos técnicos.',
+)
 
 export default async function GaleriaDelDiaPage() {
   const dias = await cargarGaleriaDia()
