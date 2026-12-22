@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import FondoIA from '@/components/FondoIA'
 import { AUTOR, EMPRESA, ZONAS, fechaGuia, formularioGuia, guias, guiasDe, whatsappGuia, type Fuente, type Guia, type PreguntaFrecuente, type VideoGuia } from '@/lib/guias'
 import { preguntasDeProducto, rutaPregunta } from '@/lib/preguntas'
+import Reproductor from './Reproductor'
 import styles from './guia.module.css'
 
 export { styles as estilosGuia }
@@ -54,9 +55,7 @@ export function Indice({ items }: { items: { id: string; titulo: string }[] }) {
 export function VideoDeGuia({ video, pie, ancho }: { video: VideoGuia; pie?: string; /** Video horizontal (16:9). */ ancho?: boolean }) {
   return (
     <figure className={ancho ? `${styles.video} ${styles.videoAncho}` : styles.video}>
-      <video controls playsInline preload="none" poster={video.poster} aria-label={video.nombre}>
-        <source src={video.archivo} type="video/mp4" />
-      </video>
+      <Reproductor src={video.archivo} poster={video.poster} nombre={video.nombre} />
       <figcaption>{pie || video.nombre}</figcaption>
       <details>
         <summary>Leer lo que dice el video</summary>
