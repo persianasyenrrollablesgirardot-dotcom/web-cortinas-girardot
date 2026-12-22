@@ -29,6 +29,8 @@ const sistemasGrupos: GrupoFormulario[] = [
     grupo: f.nombre,
     items: f.productos.map((prod) => ({ nombre: prod.nombre, tipos: tiposDeFichas[prod.href] || prod.tipos || [] })),
   })),
+  // Quien llega con un daño no busca un producto: busca que se lo revisen.
+  { grupo: 'Servicio técnico', items: [{ nombre: 'Reparación o mantenimiento', tipos: ['La persiana se baja sola o no se sostiene', 'Cadena o mando dañado', 'Se desprendió la tela', 'Motor o control', 'Limpieza y mantenimiento'] }] },
   { grupo: 'No estoy seguro', items: OPCIONES_ASESORIA.map((nombre) => ({ nombre, tipos: [] })) },
 ]
 
@@ -51,8 +53,10 @@ const beneficios = [
   { Icon: Phone,       t: 'Sin compromiso',   d: 'Recibe la cotización detallada. Usted decide sin presiones.' },
 ]
 
-export default async function CotizarPage({ searchParams }: { searchParams: Promise<{ sistema?: string }> }) {
-  const { sistema } = await searchParams
+export default async function CotizarPage({ searchParams }: { searchParams: Promise<{ sistema?: string; origen?: string }> }) {
+  const { sistema, origen } = await searchParams
+  // De qué guía llegó: viaja con la solicitud para saber qué página la produjo.
+  const llegoPor = typeof origen === 'string' && /^[a-z0-9-]{1,40}$/.test(origen) ? origen : ''
   const inicial = resolver(sistema)
   return (
     <div className="page-top">
@@ -94,7 +98,7 @@ export default async function CotizarPage({ searchParams }: { searchParams: Prom
 
           {/* Formulario */}
           <div className="card-glass cot-form" style={{ padding: '36px' }}>
-            <CotizarForm sistemasGrupos={sistemasGrupos} sistemaInicial={inicial.producto} tipoInicial={inicial.tipo} />
+            <CotizarForm sistemasGrupos={sistemasGrupos} sistemaInicial={inicial.producto} tipoInicial={inicial.tipo} origen={llegoPor} />
           </div>
 
         </div>

@@ -7,6 +7,7 @@ import { getImagesConfig } from '@/lib/getImagesConfig'
 import GaleriaFotos from '@/components/GaleriaFotos'
 import Migas from '@/components/Migas'
 import { buscarProducto, metaProducto } from '@/lib/catalogo'
+import { GuiasRelacionadas } from '@/components/guia/Guia'
 
 const RUTA = '/productos/enrollables'
 export const metadata = metaProducto(RUTA)
@@ -410,6 +411,9 @@ export default async function EnrollablesPage() {
             )}
           </div>
         )}
+
+        {/* Guías que conducen a este producto */}
+        <div style={{ marginBottom: '32px' }}><GuiasRelacionadas href={RUTA} /></div>
 
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>

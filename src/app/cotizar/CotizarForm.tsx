@@ -9,9 +9,11 @@ interface CotizarFormProps {
   sistemasGrupos: GrupoFormulario[]
   sistemaInicial?: string
   tipoInicial?: string
+  /** Guía desde la que llegó el cliente (por ejemplo «guia-ventanal»). */
+  origen?: string
 }
 
-export default function CotizarForm({ sistemasGrupos, sistemaInicial = '', tipoInicial = '' }: CotizarFormProps) {
+export default function CotizarForm({ sistemasGrupos, sistemaInicial = '', tipoInicial = '', origen = '' }: CotizarFormProps) {
   const [formData, setFormData] = useState({
     nombre: '',
     whatsapp: '',
@@ -61,7 +63,9 @@ export default function CotizarForm({ sistemasGrupos, sistemaInicial = '', tipoI
       producto ? `Sistema: ${producto}` : '',
       formData.ventanas ? `Ventanas: ${formData.ventanas}` : '',
       formData.motorizacion ? `Motorización: ${formData.motorizacion}` : '',
-      formData.notas ? `Notas: ${formData.notas}` : ''
+      formData.notas ? `Notas: ${formData.notas}` : '',
+      // Al final, para no mover lo que ya lee la bandeja.
+      origen ? `Origen: ${origen}` : ''
     ].filter(Boolean).join(' · ')
 
     const r = await enviarSolicitud({
@@ -90,7 +94,7 @@ export default function CotizarForm({ sistemasGrupos, sistemaInicial = '', tipoI
 - *Sistema:* ${producto || 'No especificado'}
 - *Ventanas:* ${formData.ventanas || 'No especificado'}
 - *Motorización:* ${formData.motorizacion || 'No especificado'}
-- *Notas:* ${formData.notas || 'Ninguna'}
+- *Notas:* ${formData.notas || 'Ninguna'}${origen ? `\n- *Llegué por:* ${origen}` : ''}
 
 Quedo atento a su respuesta.`
 

@@ -15,6 +15,7 @@ const cols: { title: string; links: [string, string][]; extra?: string }[] = [
     links: [
       ['Nosotros',  '/nosotros'],
       ['Proyectos', '/proyectos'],
+      ['Guías', '/guias'],
       ['Galería del día', '/galeria-del-dia'],
       ['Contacto',  '/contacto'],
     ],

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { totalAccesorios, totalSistemas } from '@/lib/sistemas-accesorios'
 import Catalogo from './Catalogo'
 import { metaProducto } from '@/lib/catalogo'
+import { GuiasRelacionadas } from '@/components/guia/Guia'
 import styles from './accesorios.module.css'
 
 export const metadata = metaProducto('/productos/accesorios-pel')
@@ -25,6 +26,7 @@ export default function AccesoriosPelPage() {
           <Link className="btn-primary" href="/cotizar">Solicitar cotización <ArrowRight size={16} /></Link>
         </header>
         <Catalogo />
+        <GuiasRelacionadas href="/productos/accesorios-pel" titulo="¿Su persiana presenta una falla?" />
         <aside className={styles.help}>
           <h2>¿Necesita ayuda para identificar una pieza?</h2>
           <p>Envíenos una foto del accesorio y otra del sitio donde va instalado. Le ayudaremos a confirmar la referencia, el acabado y la disponibilidad.</p>

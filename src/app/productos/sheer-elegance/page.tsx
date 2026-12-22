@@ -7,6 +7,7 @@ import { getImagesConfig } from '@/lib/getImagesConfig'
 import GaleriaFotos from '@/components/GaleriaFotos'
 import Migas from '@/components/Migas'
 import { buscarProducto, metaProducto } from '@/lib/catalogo'
+import { GuiasRelacionadas } from '@/components/guia/Guia'
 
 const RUTA = '/productos/sheer-elegance'
 export const metadata = metaProducto(RUTA)
@@ -187,7 +188,7 @@ export default async function SheerElegancePage() {
             { nombre: 'Sheer Screen Fina', sub: '70% PVC · 30% PES · 310 g/m² · UV 99% · Solidez 8 GRADE SGS · Anti-insecto · Ignifugo', src: '/telas/sheer-elegance/sheer-screen-fina.png' },
             { nombre: 'Sheer Screen Elite', sub: '65% PVC · 35% PES · 265 g/m² · 2.20 m · Solidez 8 GRADE SGS · REACH NPS', src: '/telas/sheer-elegance/sheer-screen-elite.png' },
             { nombre: 'Sheer Screen Silver', sub: '70% PVC · 30% PES · 276 g/m² · UV 99% · Solidez 8 GRADE SGS · Anti-insecto · Ignifugo', src: '/telas/sheer-elegance/sheer-screen-silver.png' },
-            { nombre: 'Sheer Screen Parma', sub: 'PVC 85% · PES 35% · 250 g/m² · 3.00 m · Solidez 8 GRADE SGS · REACH NPS', src: '/telas/sheer-elegance/sheer-screen-parma.png' },
+            { nombre: 'Sheer Screen Parma', sub: 'PVC 65% · PES 35% · 250 g/m² · 3.00 m · Solidez 8 GRADE SGS · REACH NPS', src: '/telas/sheer-elegance/sheer-screen-parma.png' },
             { nombre: 'Sheer Screen Emely', sub: 'PVC 65% · PES 35% · 275 g/m² · Solidez 8 GRADE SGS · Anti-insecto · REACH NPS', src: '/telas/sheer-elegance/sheer-screen-emely.png' },
             { nombre: 'Sheer Screen Combi', sub: '70% PVC · 30% PES · 310 g/m² · UV 99% · Solidez 8 GRADE SGS · Anti-insecto · Ignifugo', src: '/telas/sheer-elegance/sheer-screen-combi.png' },
             { nombre: 'Sheer Screen Japónica', sub: '65% PVC · 35% PES · 267 g/m² · UV 99% · Solidez 8 GRADE SGS · Anti-insecto · REACH NPS', src: '/telas/sheer-elegance/sheer-screen-japonica.png' },
@@ -247,6 +248,9 @@ export default async function SheerElegancePage() {
             </div>
           </div>
         </div>
+
+        {/* Guías que conducen a este producto */}
+        <div style={{ marginBottom: '32px' }}><GuiasRelacionadas href={RUTA} /></div>
 
         {/* CTA */}
         {/* Galería de instalaciones */}

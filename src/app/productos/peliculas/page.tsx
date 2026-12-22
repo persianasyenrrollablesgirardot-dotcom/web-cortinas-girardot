@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { getImagesConfig } from '@/lib/getImagesConfig'
 import Migas from '@/components/Migas'
 import { buscarProducto, metaProducto } from '@/lib/catalogo'
+import { GuiasRelacionadas } from '@/components/guia/Guia'
 
 const RUTA = '/productos/peliculas'
 export const metadata = metaProducto(RUTA)
@@ -167,6 +168,9 @@ export default async function PeliculasPage() {
             <strong style={{ color: 'var(--gold)' }}>Nota para pedidos por m²:</strong> El corte es <strong>transversal</strong>. Debe tener en cuenta el ancho del rollo (1.52 m o 1.82 m) al hacer el cálculo. El largo del corte se toma perpendicular al enrollado. Ejemplo: para una ventana de 1.20 m de alto y 0.90 m de ancho, necesita 1.20 m lineal del rollo de 1.52 m.
           </p>
         </div>
+
+        {/* Guías que conducen a este producto */}
+        <div style={{ marginBottom: '32px' }}><GuiasRelacionadas href={RUTA} /></div>
 
         {/* CTA */}
         <div style={{ background: 'linear-gradient(135deg, rgba(184,145,42,0.08) 0%, rgba(184,145,42,0.03) 100%)', border: '1px solid rgba(184,145,42,0.22)', borderRadius: '16px', padding: '28px 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>

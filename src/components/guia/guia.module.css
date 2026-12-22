@@ -1,0 +1,146 @@
+/* Guías: página de lectura. Texto oscuro y grande: aquí se viene a leer, no a mirar un catálogo. */
+
+.cabecera { padding-bottom: 44px; }
+.cabecera .dentro { position: relative; z-index: 1; max-width: 800px; }
+.ruta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 18px; color: rgba(243,239,230,0.6); }
+.ruta a { color: rgba(243,239,230,0.78); text-decoration: none; }
+.ruta a:hover { color: #E8C76A; }
+.cabecera h1 { font-size: clamp(27px, 4.4vw, 46px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; margin: 14px 0 18px; text-wrap: balance; }
+.firma { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: rgba(243,239,230,0.72); }
+.firma b { color: #F3EFE6; font-weight: 600; }
+
+.cuerpo { max-width: 800px; padding-top: 36px; padding-bottom: 72px; }
+.cuerpo p, .cuerpo li { font-size: 17px; line-height: 1.72; color: var(--text-2); }
+.cuerpo p { margin: 0 0 16px; }
+.cuerpo strong { color: var(--text); font-weight: 650; }
+.cuerpo a { color: var(--gold-dark); text-decoration: underline; text-decoration-color: rgba(184,145,42,0.45); text-underline-offset: 3px; }
+.cuerpo a:hover { color: var(--gold); }
+.cuerpo h2 { font-size: clamp(22px, 2.8vw, 29px); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; color: var(--text); margin: 52px 0 16px; scroll-margin-top: 100px; text-wrap: balance; }
+.cuerpo h3 { font-size: 19px; font-weight: 700; color: var(--text); margin: 28px 0 10px; }
+.cuerpo ul, .cuerpo ol { margin: 0 0 18px; padding-left: 24px; }
+.cuerpo ul { list-style: disc; }
+.cuerpo ol { list-style: decimal; }
+.cuerpo li { margin-bottom: 8px; }
+.cuerpo li::marker { color: var(--gold); font-weight: 700; }
+
+/* Respuesta corta: lo primero que se lee y lo que un buscador o una IA puede citar. */
+.respuesta { background: var(--surface); border: 1px solid var(--border-gold); border-left: 5px solid var(--gold); border-radius: 14px; padding: 22px 24px 8px; box-shadow: 0 10px 30px rgba(26,24,22,0.05); }
+.respuesta .rotulo { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 10px; }
+.respuesta p { font-size: 18px; line-height: 1.65; color: var(--text); }
+
+.indice { margin: 26px 0 0; padding: 18px 22px; background: var(--surface2); border-radius: 12px; }
+.indice b { display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
+.indice ol { margin: 0; padding-left: 20px; }
+.indice li { font-size: 16px; margin-bottom: 4px; }
+
+.nota, .aviso { border-radius: 12px; padding: 16px 20px; margin: 20px 0; }
+.nota { background: rgba(184,145,42,0.08); border: 1px solid rgba(184,145,42,0.25); }
+.aviso { background: rgba(190,74,42,0.07); border: 1px solid rgba(190,74,42,0.32); }
+.nota p, .aviso p { margin: 0; font-size: 16px; }
+.aviso p strong { color: #8E3418; }
+
+/* Tabla que en el celular se vuelve tarjetas: nadie desliza una tabla de lado para leerla. */
+.tabla { width: 100%; border-collapse: collapse; margin: 18px 0 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.tabla th, .tabla td { text-align: left; vertical-align: top; padding: 13px 16px; font-size: 15.5px; line-height: 1.5; border-bottom: 1px solid var(--border); color: var(--text-2); }
+.tabla thead th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); background: var(--surface2); }
+.tabla tbody th { color: var(--text); font-weight: 700; width: 24%; }
+.tabla tr:last-child td, .tabla tr:last-child th { border-bottom: 0; }
+
+.figura { margin: 26px 0; }
+.figura img, .figura svg { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+.figura figcaption, .video figcaption { font-size: 14px; line-height: 1.5; color: var(--text-3); margin-top: 9px; }
+
+.video { margin: 24px auto; max-width: 340px; }
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #0b1220; border: 1px solid var(--border); }
+.video details { margin-top: 10px; font-size: 15px; }
+.video summary { cursor: pointer; color: var(--gold-dark); font-weight: 600; }
+.video details p { font-size: 15px; line-height: 1.65; margin: 10px 0 0; }
+
+.cuerpo ol.pasos { counter-reset: paso; list-style: none; padding: 0; margin: 18px 0 24px; }
+.pasos li { counter-increment: paso; position: relative; padding: 2px 0 14px 50px; margin: 0; }
+.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #D4A94A 0%, #B8912A 100%); color: #fff; font-weight: 800; font-size: 16px; }
+
+.casos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 24px; }
+.caso { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.caso b { display: block; color: var(--text); font-size: 16.5px; line-height: 1.35; margin-bottom: 6px; }
+.caso span { font-size: 15.5px; line-height: 1.55; color: var(--text-2); }
+.caso em { display: block; font-style: normal; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 6px; font-weight: 700; }
+
+.preguntas details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px 18px; margin-bottom: 10px; }
+.preguntas summary { cursor: pointer; font-size: 17px; font-weight: 650; color: var(--text); padding: 12px 0; }
+.preguntas details p { margin: 0 0 14px; font-size: 16.5px; }
+
+/* Cierre: dónde atendemos y cómo pedirlo. */
+.cierre { margin: 52px 0 0; border-radius: 18px; padding: 30px 30px 28px; background: #0f1826; color: #F3EFE6; border: 1px solid rgba(232,199,106,0.25); }
+.cierre h2 { color: #fff; margin: 0 0 10px; font-size: clamp(21px, 2.6vw, 27px); }
+.cierre p { color: rgba(243,239,230,0.82); font-size: 16.5px; }
+.cierre .zonas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; padding: 0; list-style: none; }
+.cierre .zonas li { margin: 0; font-size: 14px; color: #F3DC8E; border: 1px solid rgba(232,199,106,0.4); border-radius: 999px; padding: 5px 13px; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.botones a { text-decoration: none; }
+.wa { display: inline-flex; align-items: center; gap: 9px; background: #25D366; color: #fff !important; font-weight: 700; font-size: 16px; padding: 13px 22px; border-radius: 999px; }
+.wa:hover { background: #1fb959; }
+.sec { display: inline-flex; align-items: center; gap: 8px; color: #F3EFE6 !important; font-weight: 600; font-size: 16px; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(232,199,106,0.5); background: rgba(255,255,255,0.06); }
+.sec:hover { background: rgba(232,199,106,0.16); border-color: #E8C76A; }
+.pie { font-size: 14px !important; color: rgba(243,239,230,0.6) !important; margin: 16px 0 0 !important; }
+
+.fuentes { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border); }
+.fuentes h2 { font-size: 18px; margin: 0 0 12px; }
+.fuentes li, .fuentes p { font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
+
+.siguientes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; }
+.siguientes a { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--text); font-weight: 650; font-size: 16px; }
+.siguientes a:hover { border-color: var(--border-gold); color: var(--gold-dark); }
+.siguientes small { display: block; font-weight: 400; font-size: 13px; color: var(--text-3); margin-bottom: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Centro de guías */
+.lista { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tarjeta { display: flex; flex-direction: column; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color .2s ease, transform .2s ease; }
+.tarjeta:hover { border-color: var(--border-gold); transform: translateY(-2px); }
+.tarjeta img { width: 100%; height: 190px; object-fit: cover; display: block; background: #0f1826; }
+.tarjeta div { padding: 18px 20px 20px; }
+.tarjeta em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dark); }
+.tarjeta h2 { font-size: 20px; line-height: 1.25; font-weight: 750; color: var(--text); margin: 8px 0 8px; }
+.tarjeta p { font-size: 15.5px; line-height: 1.6; color: var(--text-2); margin: 0; }
+
+/* Bloque de guías dentro de una página de producto */
+.relacionadas { margin: 44px 0 0; padding: 22px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-gold); }
+.relacionadas h2 { font-size: 19px; font-weight: 750; color: var(--text); margin: 0 0 12px; }
+.relacionadas ul { list-style: none; margin: 0; padding: 0; }
+.relacionadas li { border-top: 1px solid var(--border); }
+.relacionadas li:first-child { border-top: 0; }
+.relacionadas a { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; text-decoration: none; color: var(--text); font-size: 16.5px; font-weight: 600; line-height: 1.4; }
+.relacionadas a:hover { color: var(--gold-dark); }
+.relacionadas a svg { flex-shrink: 0; color: var(--gold); }
+
+@media (max-width: 760px) {
+  .cuerpo p, .cuerpo li { font-size: 16.5px; }
+  .respuesta { padding: 18px 18px 4px; }
+  .respuesta p { font-size: 17px; }
+  .casos, .lista { grid-template-columns: 1fr; }
+  .cierre { padding: 24px 20px; }
+  .botones a { width: 100%; justify-content: center; }
+  .tabla, .tabla tbody, .tabla tr, .tabla td, .tabla th { display: block; width: 100%; }
+  .tabla { border: 0; background: transparent; }
+  .tabla thead { display: none; }
+  .tabla tr { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; padding: 6px 0; }
+  .tabla tbody th { width: 100%; font-size: 17px; border-bottom: 0; padding-bottom: 4px; }
+  .tabla td { border-bottom: 0; padding: 5px 16px; }
+  .tabla td::before { content: attr(data-rotulo); display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 1px; }
+}
+
+/* Dibujos en pareja (de día / de noche, por dentro / por fuera): en el celular van uno debajo del otro. */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 26px; }
+.panel { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.panel svg { display: block; width: 100%; height: auto; }
+.panel figcaption { padding: 12px 16px 14px; font-size: 15.5px; line-height: 1.5; color: var(--text-2); }
+.panel figcaption b { display: block; color: var(--text); font-size: 16.5px; margin-bottom: 2px; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+/* Tabla de pocas columnas: en el celular sigue siendo tabla. */
+.tablita { width: 100%; border-collapse: collapse; margin: 18px 0 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.tablita th, .tablita td { text-align: left; padding: 11px 14px; font-size: 15.5px; line-height: 1.4; border-bottom: 1px solid var(--border); color: var(--text-2); }
+.tablita thead th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--surface2); }
+.tablita tbody th { color: var(--text); font-weight: 700; white-space: nowrap; }
+.tablita td:last-child { font-weight: 650; color: var(--text); white-space: nowrap; }
+.tablita tr:last-child td, .tablita tr:last-child th { border-bottom: 0; }
