@@ -6,6 +6,7 @@ import type { DiaGaleria } from '@/lib/galeriaDia'
 import GaleriaDiaCarrusel from '@/components/GaleriaDiaCarrusel'
 import FondoIA from '@/components/FondoIA'
 import { familias } from '@/lib/catalogo'
+import { preguntas, preguntasDe, temas } from '@/lib/preguntas'
 
 /* ─── DATOS ─────────────────────────────────────────── */
 
@@ -158,6 +159,31 @@ export default function HomeDashboard({ cfg, dias = [] }: { cfg: ImagesConfig; d
         </div>
       </section>
 
+      {/* ══════════ GUÍAS: ENTRAR POR EL PROBLEMA ══════════ */}
+      <section className="section-sm" style={{ borderTop: '1px solid var(--border)', paddingTop: '36px' }}>
+        <div className="container-site">
+          <div className="hd-guias-cab">
+            <div>
+              <span className="badge" style={{ marginBottom: '12px', display: 'inline-flex' }}>Guías</span>
+              <h2 className="hd-guias-titulo">¿Qué le pasa en su ventana?</h2>
+              <p className="hd-guias-texto">Encuentre su caso: {preguntas.length} preguntas respondidas en pocas frases. Cada una dice qué hacer y en qué se apoya.</p>
+            </div>
+            <Link href="/guias" className="btn-secondary" style={{ fontSize: '15px', padding: '11px 22px', whiteSpace: 'nowrap' }}>
+              Ver todas las guías <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="hd-guias">
+            {temas.map((t) => (
+              <Link key={t.slug} href={`/guias/tema/${t.slug}`} className="hd-guia">
+                <b>{t.titulo}</b>
+                <span>{t.pista}</span>
+                <em>{preguntasDe(t.slug).length} preguntas <ArrowRight size={13} /></em>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ══════════ GALERÍA DEL DÍA (rota sola) ══════════ */}
       <GaleriaDiaCarrusel dias={dias} />
 
@@ -227,7 +253,17 @@ export default function HomeDashboard({ cfg, dias = [] }: { cfg: ImagesConfig; d
         .hd-conf-item { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
         .hd-conf-ico { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, rgba(232,199,106,0.25), rgba(184,145,42,0.08)); color: var(--gold-dark); box-shadow: inset 0 0 0 1px rgba(184,145,42,0.25), 0 0 18px rgba(232,199,106,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .hd-cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 32px; flex-wrap: wrap; }
+        .hd-guias-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+        .hd-guias-titulo { font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); margin-bottom: 8px; }
+        .hd-guias-texto { font-size: 16px; line-height: 1.6; color: var(--text-2); max-width: 560px; }
+        .hd-guias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .hd-guia { display: flex; flex-direction: column; gap: 6px; min-height: 124px; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 14px; padding: 16px 18px; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+        .hd-guia:hover { border-color: var(--border-gold); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.06); }
+        .hd-guia b { font-size: 18px; line-height: 1.25; font-weight: 750; color: var(--text); }
+        .hd-guia span { font-size: 14px; line-height: 1.45; color: var(--text-2); }
+        .hd-guia em { margin-top: auto; font-style: normal; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--gold-dark); }
         @media (max-width: 900px) {
+          .hd-guias { grid-template-columns: 1fr 1fr; }
           .hd-grid { grid-template-columns: 1fr; grid-template-rows: none; }
           .hd-tile { height: 250px; }
           .hd-tile-grande { grid-row: auto; height: 320px; }

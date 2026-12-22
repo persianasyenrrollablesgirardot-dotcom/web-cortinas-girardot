@@ -4,28 +4,56 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
 import { Menu, X, ChevronDown } from 'lucide-react'
-import { familias, sinAncla, type Familia } from '@/lib/catalogo'
+import { familias } from '@/lib/catalogo'
+import { temas } from '@/lib/temasGuia'
 
 /**
- * La barra de arriba: las cinco familias del catálogo y Proyectos.
+ * La barra de arriba: las cinco familias del catálogo, las guías y Proyectos.
  *
  * Antes había un solo «Productos» que abría 26 enlaces de una vez (3,6 pantallas de
  * celular). Ahora cada familia abre solo lo suyo, como máximo diez enlaces, y los
  * nombres y el orden salen de `@/lib/catalogo`, igual que en el inicio, el pie, el
- * catálogo y el formulario.
+ * catálogo y el formulario. «Guías» abre los seis problemas del centro de guías.
  */
-type Entrada = { clave: string; label: string; href: string; familia: Familia | null; submenu: boolean }
+type Item = { href: string; nombre: string; menu: string }
+type Entrada = {
+  clave: string
+  /** Nombre corto, para la barra del computador. */
+  label: string
+  /** Nombre completo, para el celular. */
+  nombre: string
+  href: string
+  /** Lo que abre. Vacío = enlace directo, sin desplegable. */
+  items: Item[]
+  /** Enlace al final del desplegable. */
+  verTodo: string
+  otro?: { href: string; label: string }
+  /** Páginas que cuentan como «estoy en esta entrada». */
+  paginas: string[]
+  /** El desplegable se abre hacia la izquierda (entradas del final de la barra). */
+  aLaDerecha?: boolean
+}
 
 const entradas: Entrada[] = [
-  ...familias.map((f) => ({
+  ...familias.map((f): Entrada => ({
     clave: f.slug,
     label: f.corto,
+    nombre: f.nombre,
     href: f.href,
-    familia: f,
     // Una familia de una sola página (estructuras) no necesita desplegable.
-    submenu: f.productos.length > 1,
+    items: f.productos.length > 1 ? f.productos.map((p) => ({ href: p.href, nombre: p.nombre, menu: p.menu })) : [],
+    verTodo: `Ver ${f.nombre.toLowerCase()} →`,
+    otro: { href: '/productos', label: 'Todos los productos' },
+    paginas: f.productos.map((p) => p.href),
   })),
-  { clave: 'proyectos', label: 'Proyectos', href: '/proyectos', familia: null, submenu: false },
+  {
+    clave: 'guias', label: 'Guías', nombre: 'Guías', href: '/guias',
+    items: temas.map((t) => ({ href: `/guias/tema/${t.slug}`, nombre: t.titulo, menu: t.pista })),
+    verTodo: 'Ver todas las guías →',
+    paginas: [],
+    aLaDerecha: true,
+  },
+  { clave: 'proyectos', label: 'Proyectos', nombre: 'Proyectos', href: '/proyectos', items: [], verTodo: '', paginas: [] },
 ]
 
 // Fuera de la barra principal: van al pie y, en el celular, al final del menú.
@@ -82,9 +110,8 @@ export default function Navbar() {
   const sobreOscuro = isHome && !scrolled
 
   const activa = (e: Entrada) => {
-    if (e.familia) {
-      return e.familia.productos.some((p) => p.href === pathname)
-        || (!e.href.includes('#') && pathname === e.href)
+    if (e.paginas.length) {
+      return e.paginas.includes(pathname) || (!e.href.includes('#') && pathname === e.href)
     }
     return pathname === e.href || pathname.startsWith(`${e.href}/`)
   }
@@ -107,9 +134,9 @@ export default function Navbar() {
       <div className="container-site" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '84px', gap: '12px' }}>
 
         {/* Barra del computador */}
-        <nav ref={navRef} aria-label="Familias de producto" style={{ display: 'flex', alignItems: 'center', gap: '0' }} className="hidden-mobile">
+        <nav ref={navRef} aria-label="Productos y guías" style={{ display: 'flex', alignItems: 'center', gap: '0' }} className="hidden-mobile">
           {entradas.map((e) =>
-            e.submenu && e.familia ? (
+            e.items.length ? (
               <div
                 key={e.clave}
                 style={{ position: 'relative' }}
@@ -143,10 +170,10 @@ export default function Navbar() {
 
                 {/* Desplegable — paddingTop crea el espacio visual sin perder el paso del mouse */}
                 <div style={{
-                  position: 'absolute', top: '100%', left: '-8px',
+                  position: 'absolute', top: '100%', ...(e.aLaDerecha ? { right: '-8px' } : { left: '-8px' }),
                   transform: sub === e.clave ? 'translateY(0)' : 'translateY(6px)',
                   paddingTop: '12px',
-                  width: e.familia.productos.length > 5 ? '560px' : '320px',
+                  width: e.items.length > 5 ? '560px' : '320px',
                   opacity: sub === e.clave ? 1 : 0,
                   visibility: sub === e.clave ? 'visible' : 'hidden',
                   transition: 'opacity 0.18s ease, transform 0.18s ease, visibility 0.18s',
@@ -162,8 +189,8 @@ export default function Navbar() {
                     maxHeight: 'calc(100vh - 110px)',
                     overflowY: 'auto',
                   }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: e.familia.productos.length > 5 ? '1fr 1fr' : '1fr', gap: '2px 8px' }}>
-                      {e.familia.productos.map((item) => (
+                    <div style={{ display: 'grid', gridTemplateColumns: e.items.length > 5 ? '1fr 1fr' : '1fr', gap: '2px 8px' }}>
+                      {e.items.map((item) => (
                         <Link
                           key={item.href}
                           href={item.href}
@@ -188,11 +215,13 @@ export default function Navbar() {
 
                     <div style={{ marginTop: '8px', paddingTop: '10px', borderTop: '1px solid rgba(0,0,0,0.07)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', padding: '10px 10px 0' }}>
                       <Link href={e.href} onClick={() => setSub(null)} style={{ fontSize: '13px', fontWeight: 600, color: 'var(--gold)', textDecoration: 'none' }}>
-                        Ver {e.familia.nombre.toLowerCase()} →
+                        {e.verTodo}
                       </Link>
-                      <Link href="/productos" onClick={() => setSub(null)} style={{ fontSize: '12px', color: 'var(--text-3)', textDecoration: 'none' }}>
-                        Todos los productos
-                      </Link>
+                      {e.otro && (
+                        <Link href={e.otro.href} onClick={() => setSub(null)} style={{ fontSize: '12px', color: 'var(--text-3)', textDecoration: 'none' }}>
+                          {e.otro.label}
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -269,7 +298,7 @@ export default function Navbar() {
             const abierta = movilSub === e.clave
             return (
               <div key={e.clave} style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
-                {e.submenu && e.familia ? (
+                {e.items.length ? (
                   <>
                     <button
                       type="button"
@@ -283,7 +312,7 @@ export default function Navbar() {
                         fontWeight: activa(e) || abierta ? 600 : 400,
                       }}
                     >
-                      {e.familia.nombre}
+                      {e.nombre}
                       <ChevronDown size={18} color="var(--text-3)" style={{ transform: abierta ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s', flexShrink: 0 }} />
                     </button>
                     <div style={{
@@ -294,7 +323,7 @@ export default function Navbar() {
                       margin: '0 -24px',
                       padding: abierta ? '6px 24px 12px' : '0 24px',
                     }}>
-                      {e.familia.productos.map((item) => (
+                      {e.items.map((item) => (
                         <Link key={item.href} href={item.href} onClick={() => setOpen(false)} style={{
                           display: 'block', padding: '10px 12px', fontSize: '15px', borderRadius: '8px',
                           color: pathname === item.href ? 'var(--gold-dark)' : 'var(--text-2)',
@@ -306,7 +335,7 @@ export default function Navbar() {
                         </Link>
                       ))}
                       <Link href={e.href} onClick={() => setOpen(false)} style={{ display: 'block', padding: '12px', color: 'var(--gold)', fontWeight: 600, fontSize: '14px', textDecoration: 'none', borderTop: '1px solid rgba(0,0,0,0.05)', marginTop: '6px' }}>
-                        Ver {e.familia.nombre.toLowerCase()} →
+                        {e.verTodo}
                       </Link>
                     </div>
                   </>
@@ -321,7 +350,7 @@ export default function Navbar() {
                       fontWeight: activa(e) ? 600 : 400,
                     }}
                   >
-                    {e.familia ? e.familia.nombre : e.label}
+                    {e.nombre}
                   </Link>
                 )}
               </div>
