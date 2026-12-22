@@ -77,6 +77,20 @@ export const guias: Guia[] = [
     origen: 'guia-baja-sola',
     imagen: '/guias/r16-como-se-sostiene.jpg',
   },
+  {
+    slug: 'blackout-hilo-de-luz',
+    ruta: '/guias/blackout-hilo-de-luz',
+    tipo: 'Elegir',
+    pregunta: 'Pedí blackout y me entra un hilo de luz por la orilla, ¿es normal?',
+    titulo: 'Blackout con un hilo de luz: por dónde entra y qué hacer',
+    resumen:
+      'Si su blackout deja ver una raya de luz, primero ubíquela: borde, costura o paño. Qué es normal, qué se corrige con cenefa o tapaluz y cómo lo revisamos.',
+    publicada: '2026-12-21',
+    revisada: '2026-12-21',
+    lleva: [{ href: '/productos/enrollables', label: 'Enrollables' }],
+    origen: 'guia-blackout',
+    imagen: '/guias/blackout-con-y-sin-cenefa.jpg',
+  },
 ]
 
 export const buscarGuia = (slug: string) => guias.find((g) => g.slug === slug)!

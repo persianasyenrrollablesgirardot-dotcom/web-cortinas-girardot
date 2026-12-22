@@ -51,7 +51,7 @@ const telas = [
   {
     nombre: 'Screen',
     sub: 'Vista al exterior + privacidad diurna',
-    desc: 'Permite ver el exterior sin que desde afuera lo vean durante el día. Filtra hasta el 90% de los rayos UV sin perder luminosidad.',
+    desc: 'Deja ver el exterior y, de día, reduce la vista desde afuera hacia adentro. Filtra hasta el 90% de los rayos UV sin perder luminosidad.',
     ideal: 'Salas · Oficinas · Con vista panorámica',
   },
   {

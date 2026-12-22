@@ -9,7 +9,7 @@ const indice = [
   { id: 'preguntas-clave', titulo: 'Tres preguntas que cambian la respuesta' },
   { id: 'opciones', titulo: 'Las opciones y qué resuelve cada una' },
   { id: 'apertura', titulo: 'Cómo influye la apertura de la tela' },
-  { id: 'noche', titulo: 'Qué pasa con la privacidad de noche' },
+  { id: 'privacidad', titulo: 'Privacidad: de día y de noche' },
   { id: 'exterior', titulo: 'Por dentro o por fuera del vidrio' },
   { id: 'casos', titulo: 'Qué recomendamos según el caso' },
   { id: 'clima', titulo: 'Lo que cambia en clima cálido' },
@@ -21,7 +21,7 @@ const opciones = [
   { nombre: 'Dúo: screen + blackout', href: '/productos/enrollables', vista: 'Sí, de día, con el screen abajo.', sol: 'Lo mismo del screen, y oscuridad cuando baja el blackout.', noche: 'Sí, con el blackout abajo.', cuando: 'Alcobas y salas de televisión con ventanal.' },
   { nombre: 'Sheer Elegance', href: '/productos/sheer-elegance', vista: 'Sí, al alinear las franjas de malla.', sol: 'Gradúa la luz. No es una solución de oscuridad total.', noche: 'Más privacidad al cerrar las franjas; no es privacidad absoluta.', cuando: 'Salas donde quiere graduar la luz con un acabado más decorativo.' },
   { nombre: 'Película solar', href: '/productos/peliculas', vista: 'Sí, siempre: no hay nada colgado.', sol: 'Según la referencia: de la más clara a la que más calor y resplandor corta.', noche: 'La de efecto espejo da privacidad de día.', cuando: 'Si no quiere nada colgado, o como complemento de la persiana.' },
-  { nombre: 'Screen exterior con guaya', href: '/exteriores', vista: 'Sí: es la misma tela screen.', sol: 'Detiene el sol antes de que toque el vidrio.', noche: 'No: es tela screen.', cuando: 'Balcones, terrazas y ventanales con alero donde se pueda anclar.' },
+  { nombre: 'Screen exterior con guaya', href: '/exteriores', vista: 'Sí, con una tela screen apta para exterior.', sol: 'Detiene el sol antes de que toque el vidrio.', noche: 'No: es tela screen.', cuando: 'Balcones, terrazas y ventanales con alero donde se pueda anclar.' },
 ]
 
 const casos = [
@@ -35,9 +35,9 @@ const casos = [
 
 const faq: PreguntaFrecuente[] = [
   { p: '¿Un screen de 5 % bloquea el 95 % del calor?', r: 'No. La apertura mide los huecos del tejido, no el calor que pasa. En una medición de laboratorio, una tela screen clara de 5 % de apertura dejó pasar el 16 % de la energía del sol y devolvió el 75 %. La cifra que importa está en la ficha técnica de cada tela.' },
-  { p: '¿Con una persiana screen me ven desde afuera?', r: 'De día no. De noche, con la luz encendida, sí se ve hacia adentro. Si necesita privacidad de noche, el screen se acompaña con un blackout en la misma ventana.' },
+  { p: '¿Con una persiana screen me ven desde afuera?', r: 'De día suele verse menos hacia adentro, porque afuera hay más luz: depende de la luz de cada lado, de qué tan cerrado es el tejido y de qué tan cerca está quien mira. De noche, con la luz encendida, sí se ve hacia adentro. Si necesita privacidad de noche, el screen se acompaña con un blackout en la misma ventana.' },
   { p: '¿Qué rinde más contra el calor: el screen por dentro o por fuera?', r: 'Por fuera rinde más, porque frena el sol antes de que caliente el vidrio. Se puede cuando hay balcón, terraza o alero donde anclar la persiana exterior con guaya.' },
-  { p: '¿El blackout sirve para el calor de la tarde?', r: 'El blackout es para oscurecer y dar privacidad. En una ventana con sol directo, el fabricante de la tela pide acompañarlo con una película solar. En un ventanal de sala lo usamos junto con un screen, para bajarlo cuando se necesita oscuridad.' },
+  { p: '¿El blackout sirve para el calor de la tarde?', r: 'El blackout es para oscurecer y dar privacidad. En un ventanal de sala, el dúo le permite usar el screen de día y bajar el blackout cuando necesita oscuridad. Si el blackout va a recibir sol directo, el fabricante de la tela pide acompañarlo con una película solar; lo revisamos según la referencia.' },
   { p: '¿Instalan en Peñalisa y en el resto de Ricaurte?', r: 'Sí. Atendemos Ricaurte, incluidos los condominios de la zona de Peñalisa, y también Girardot, Flandes y Melgar. La visita para medir y la cotización no tienen costo.' },
 ]
 
@@ -64,7 +64,7 @@ function DiaNoche({ noche }: { noche?: boolean }) {
   const adentro = noche ? '#FFE7A3' : '#ECE5D8'
   const tinta = noche ? '#F3EFE6' : '#1A1816'
   return (
-    <svg viewBox="0 0 380 210" role="img" aria-label={noche ? 'De noche, con la luz encendida, desde afuera se ve hacia adentro' : 'De día se ve hacia afuera y desde afuera no se ve hacia adentro'}>
+    <svg viewBox="0 0 380 210" role="img" aria-label={noche ? 'De noche, con la luz encendida, desde afuera se ve hacia adentro' : 'De día, con más luz afuera, se ve hacia afuera y desde afuera se ve menos hacia adentro'}>
       <rect x="0" y="0" width="190" height="210" fill={afuera} />
       <rect x="190" y="0" width="190" height="210" fill={adentro} />
       <rect x="0" y="178" width="380" height="32" fill={noche ? '#0E1726' : '#B9CFAE'} opacity={noche ? 1 : 0.7} />
@@ -190,8 +190,8 @@ export default function GuiaVentanal() {
           </tbody>
         </table>
         <p>
-          El <strong>blackout</strong> solo, sin screen, es para oscurecer y dar privacidad: alcobas y salas de cine. En una ventana con sol directo, el fabricante de la tela pide acompañarlo con una película solar.
-          Por eso, en un ventanal con sol de la tarde, el blackout va con película o como segunda persiana de un dúo: se baja cuando hace falta oscuridad y no queda todo el día al sol.
+          El <strong>blackout</strong> solo, sin screen, es para oscurecer y dar privacidad: alcobas y salas de cine. El <strong>dúo</strong> le permite usar el screen de día y bajar el blackout cuando necesita oscuridad.
+          Si el blackout va a recibir sol directo, el fabricante de la tela pide acompañarlo con una película solar; eso lo revisamos según la referencia.
         </p>
 
         <h2 id="apertura">Cómo influye la apertura de la tela</h2>
@@ -215,14 +215,22 @@ export default function GuiaVentanal() {
           </p>
         </div>
 
-        <h2 id="noche">Qué pasa con la privacidad de noche</h2>
+        <h2 id="privacidad">Privacidad: de día y de noche</h2>
         <p>
-          El screen da privacidad de día, no de noche. De día hay más luz afuera que adentro: usted ve el paisaje y desde la calle no se ve el interior. De noche, con la luz encendida, la relación se invierte y desde afuera sí se ve hacia adentro. Se lo decimos antes de vender, no después de instalar.
+          <strong>De día</strong> suele verse menos hacia adentro, porque afuera hay más luz que adentro. Cuánto menos depende de tres cosas:
+        </p>
+        <ul>
+          <li><strong>La luz de cada lado.</strong> Entre más luz haya afuera y menos adentro, menos se ve hacia adentro. En un día oscuro, o con las luces encendidas adentro, la diferencia se reduce.</li>
+          <li><strong>Qué tan cerrado es el tejido.</strong> Una tela de 1 % a 3 % de apertura da más privacidad; una de 5 % a 10 % deja ver más en los dos sentidos.</li>
+          <li><strong>Qué tan cerca está quien mira.</strong> Si su ventana da a un pasillo o a un vecino cercano, conviene comprobar la privacidad desde ese punto, con la muestra de la tela puesta en la ventana.</li>
+        </ul>
+        <p>
+          <strong>De noche</strong>, con la luz encendida, la relación se invierte y desde afuera sí se ve hacia adentro. Se lo decimos antes de vender, no después de instalar.
         </p>
         <div className={s.duo}>
           <figure className={s.panel}>
             <DiaNoche />
-            <figcaption><b>De día</b>Desde adentro se ve el paisaje. Desde afuera no se ve el interior.</figcaption>
+            <figcaption><b>De día, con más luz afuera</b>Desde adentro se ve el paisaje. Desde afuera se ve menos hacia adentro.</figcaption>
           </figure>
           <figure className={s.panel}>
             <DiaNoche noche />
@@ -235,7 +243,7 @@ export default function GuiaVentanal() {
 
         <h2 id="exterior">Por dentro o por fuera del vidrio</h2>
         <p>
-          La misma tela screen rinde distinto según el lado del vidrio en el que se instale. Por dentro, el sol ya calentó el vidrio cuando llega a la tela, y parte de ese calor queda en el cuarto. Por fuera, la tela lo frena antes.
+          Una tela screen rinde distinto según el lado del vidrio en el que se instale. Por dentro, el sol ya calentó el vidrio cuando llega a la tela, y parte de ese calor queda en el cuarto. Por fuera, la tela lo frena antes.
         </p>
         <div className={s.duo}>
           <figure className={s.panel}>
@@ -252,8 +260,8 @@ export default function GuiaVentanal() {
           Es otro clima y otra construcción, así que no son las cifras de su casa. Lo que sí se mantiene es el orden: lo que se detiene afuera no hay que sacarlo después con ventilador o aire acondicionado.
         </p>
         <p>
-          La <strong>persiana exterior con guaya</strong> es un enrollable de tela screen guiado por un cable de acero a cada lado, que mantiene la tela en su sitio. Manual se fabrica hasta 4 m de alto y 4,20 m de ancho; de ahí en adelante se motoriza.
-          En fachadas altas o muy abiertas al viento se especifican soportes reforzados, y eso se define antes de vender.
+          La <strong>persiana exterior con guaya</strong> es un enrollable de tela screen guiado por un cable de acero a cada lado, que mantiene la tela en su sitio. En nuestras instalaciones, la manual va hasta 4 m de alto y 4,20 m de ancho; por encima de esas medidas va motorizada.
+          En cada caso confirmamos dimensiones, accionamiento, exposición al viento y anclajes antes de vender; en fachadas altas o muy abiertas se especifican soportes reforzados.
         </p>
         <VideoDeGuia video={reel} pie="Screen exterior con guaya en un balcón (19 segundos, sin voz)." />
 

@@ -12,7 +12,7 @@ export const metadata = metaPagina(
 const info = [
   { Icon: MessageCircle, label: 'WhatsApp principal', value: '320 238 1865', href: 'https://wa.me/573202381865', action: 'Abrir chat' },
   { Icon: Phone,         label: 'WhatsApp alterno',   value: '322 366 3825', href: 'https://wa.me/573223663825', action: 'Abrir chat' },
-  { Icon: MapPin,        label: 'Ubicación',           value: 'Girardot, Cundinamarca', href: '#', action: null },
+  { Icon: MapPin,        label: 'Local en Girardot',   value: 'Carrera 5 # 35-186, frente a Homecenter', href: '#', action: null },
   { Icon: Clock,         label: 'Horario de atención', value: 'Lun – Sáb: 8 am – 6 pm', href: '#', action: null },
 ]
 

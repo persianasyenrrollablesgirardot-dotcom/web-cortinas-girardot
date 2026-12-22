@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import FondoIA from '@/components/FondoIA'
 import { AUTOR, EMPRESA, ZONAS, fechaGuia, formularioGuia, guias, guiasDe, whatsappGuia, type Fuente, type Guia, type PreguntaFrecuente, type VideoGuia } from '@/lib/guias'
+import { preguntasDeProducto, rutaPregunta } from '@/lib/preguntas'
 import styles from './guia.module.css'
 
 export { styles as estilosGuia }
@@ -50,9 +51,9 @@ export function Indice({ items }: { items: { id: string; titulo: string }[] }) {
 }
 
 /** Video con su texto debajo: el video explica; el texto es lo que un buscador puede leer. */
-export function VideoDeGuia({ video, pie }: { video: VideoGuia; pie?: string }) {
+export function VideoDeGuia({ video, pie, ancho }: { video: VideoGuia; pie?: string; /** Video horizontal (16:9). */ ancho?: boolean }) {
   return (
-    <figure className={styles.video}>
+    <figure className={ancho ? `${styles.video} ${styles.videoAncho}` : styles.video}>
       <video controls playsInline preload="none" poster={video.poster} aria-label={video.nombre}>
         <source src={video.archivo} type="video/mp4" />
       </video>
@@ -146,7 +147,9 @@ export function DatosEstructurados({ datos }: { datos: unknown }) {
 /** Bloque para las páginas de producto: las guías que conducen a ese producto. */
 export function GuiasRelacionadas({ href, titulo = 'Guías relacionadas' }: { href: string; titulo?: string }) {
   const lista = guiasDe(href)
-  if (!lista.length) return null
+  // Preguntas del mismo producto que no son ya una guía completa de la lista.
+  const sueltas = preguntasDeProducto(href, 8).filter((q) => !lista.some((g) => g.ruta === q.guia)).slice(0, 5)
+  if (!lista.length && !sueltas.length) return null
   return (
     <aside className={styles.relacionadas}>
       <h2>{titulo}</h2>
@@ -155,6 +158,17 @@ export function GuiasRelacionadas({ href, titulo = 'Guías relacionadas' }: { hr
           <li key={g.slug}><Link href={g.ruta}>{g.pregunta} <ArrowRight size={16} /></Link></li>
         ))}
       </ul>
+      {sueltas.length > 0 && (
+        <>
+          <h3>Preguntas frecuentes</h3>
+          <ul>
+            {sueltas.map((q) => (
+              <li key={q.id}><Link href={rutaPregunta(q)}>{q.p} <ArrowRight size={16} /></Link></li>
+            ))}
+          </ul>
+          <p style={{ margin: '10px 0 0', fontSize: '15px' }}><Link href="/guias" style={{ color: 'var(--gold-dark)', fontWeight: 600 }}>Ver todas las guías</Link></p>
+        </>
+      )}
     </aside>
   )
 }

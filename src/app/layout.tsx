@@ -12,10 +12,16 @@ const localBusinessSchema = {
   '@type': 'LocalBusiness',
   '@id': `${SITE_URL}/#business`,
   name: 'Fábrica de Cortinas Girardot',
+  // El nombre con el que la empresa opera ante sus clientes y se presenta en sus videos.
+  alternateName: 'Persianas y Enrollables Girardot',
   description:
     'Instalación profesional de persianas enrollables, Sheer Elegance, panel japonés, romanas, verticales y sistemas motorizados en Girardot y la región. Garantía por escrito.',
   url: SITE_URL,
   telephone: '+573202381865',
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: '+573202381865', contactType: 'customer service', availableLanguage: 'es' },
+    { '@type': 'ContactPoint', telephone: '+573223663825', contactType: 'customer service', availableLanguage: 'es' },
+  ],
   email: 'fabricadecortinasgirardot@gmail.com',
   image: `${SITE_URL}${IMAGEN_SITIO}`,
   logo: `${SITE_URL}${IMAGEN_SITIO}`,
@@ -24,7 +30,7 @@ const localBusinessSchema = {
   paymentAccepted: 'Efectivo, Transferencia, Nequi, Daviplata',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Girardot',
+    streetAddress: 'Carrera 5 # 35-186, frente a Homecenter',
     addressLocality: 'Girardot',
     addressRegion: 'Cundinamarca',
     postalCode: '252431',
